@@ -1,0 +1,15 @@
+{
+  "_comment": "강화 확률표. level 은 '현재' 강화 단계(+N 에서 +N+1 로 시도). success 는 구간 시작~끝 값을 선형 보간합니다. 실패 시 downgradeChance 확률로 downgradeAmount 만큼 단계가 내려갑니다. overrides 로 특정 단계만 개별 지정할 수 있습니다.",
+  "bands": [
+    { "from": 0,  "to": 4,  "successFrom": 1.00,  "successTo": 1.00,  "downgradeChance": 0,    "downgradeAmount": 0 },
+    { "from": 5,  "to": 9,  "successFrom": 0.95,  "successTo": 0.75,  "downgradeChance": 0,    "downgradeAmount": 0 },
+    { "from": 10, "to": 14, "successFrom": 0.70,  "successTo": 0.56,  "downgradeChance": 0,    "downgradeAmount": 0 },
+    { "from": 15, "to": 20, "successFrom": 0.52,  "successTo": 0.40,  "downgradeChance": 0,    "downgradeAmount": 0 },
+    { "from": 21, "to": 30, "successFrom": 0.38,  "successTo": 0.25,  "downgradeChance": 0.30, "downgradeAmount": 1 },
+    { "from": 31, "to": 50, "successFrom": 0.24,  "successTo": 0.12,  "downgradeChance": 0.40, "downgradeAmount": 1 },
+    { "from": 51, "to": 70, "successFrom": 0.11,  "successTo": 0.06,  "downgradeChance": 0.50, "downgradeAmount": 1 },
+    { "from": 71, "to": 90, "successFrom": 0.055, "successTo": 0.03,  "downgradeChance": 0.60, "downgradeAmount": 1 },
+    { "from": 91, "to": 99, "successFrom": 0.025, "successTo": 0.01,  "downgradeChance": 0.70, "downgradeAmount": 1 }
+  ],
+  "overrides": {}
+}

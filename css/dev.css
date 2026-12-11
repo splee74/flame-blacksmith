@@ -1,0 +1,44 @@
+/* 개발자 패널 (개발 모드에서만 로드) */
+.dev-toggle {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  right: max(8px, calc(50vw - 232px));
+  z-index: 60;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #2a7a9a;
+  background: rgba(8, 30, 40, 0.85);
+  color: #7ad7ff;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
+}
+.dev-panel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 96px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 420px);
+  max-height: 70vh;
+  overflow: auto;
+  z-index: 61;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #2a7a9a;
+  background: rgba(6, 18, 24, 0.97);
+  color: #d8f3ff;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  -webkit-user-select: text; user-select: text;
+}
+.dev-head { display: flex; justify-content: space-between; align-items: center; }
+.dev-head button { border: none; background: none; color: #7ad7ff; font-size: 16px; padding: 4px 8px; }
+.dev-note { margin: 4px 0 10px; color: #7fa7b8; font-size: 11px; }
+.dev-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(122, 215, 255, 0.12); }
+.dev-label { flex: none; color: #9fc9da; }
+.dev-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dev-panel button:not(.dev-head button), .dev-panel input, .dev-panel select {
+  padding: 6px 10px; border-radius: 6px;
+  border: 1px solid #2a7a9a; background: #0c2a36; color: #d8f3ff; font: inherit;
+}
+.dev-panel input { width: 72px; }
+.dev-stats { font-size: 11px; color: #9fc9da; text-align: right; }
+.dev-panel .dev-danger { width: 100%; border-color: #9a3a2a !important; background: #3a120c !important; color: #ffb4a8 !important; }

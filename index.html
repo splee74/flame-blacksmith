@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#120d0a" />
+  <meta name="description" content="불꽃 대장장이 - 무기를 벼리고 강화하는 대장간 성장 게임" />
+  <title>불꽃 대장장이</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- 상단 정보 바 -->
+    <header class="topbar">
+      <div class="smith">
+        <div class="smith-emblem" aria-hidden="true"></div>
+        <div class="smith-info">
+          <div class="smith-grade" id="smith-grade">견습 대장장이</div>
+          <div class="smith-level-row">
+            <span class="smith-level" id="smith-level">Lv.1</span>
+            <div class="exp-bar" role="progressbar" aria-label="대장장이 경험치"><div class="exp-fill" id="smith-exp"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="currencies">
+        <div class="currency gold" title="골드">
+          <span class="currency-icon" data-asset="icons.gold" aria-hidden="true"></span>
+          <span class="currency-value" id="gold">0</span>
+        </div>
+        <div class="currency gem" title="보석">
+          <span class="currency-icon" data-asset="icons.gem" aria-hidden="true"></span>
+          <span class="currency-value" id="gems">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 대장간 화면 -->
+    <main class="screen" id="screen-forge" data-screen="forge">
+      <section class="stage" id="stage" aria-label="대장간">
+        <div class="forge-bg" id="forge-bg" aria-hidden="true">
+          <div class="forge-mouth"><div class="forge-fire"></div></div>
+          <div class="embers"></div>
+        </div>
+        <div class="weapon-wrap" id="weapon-wrap">
+          <div class="weapon-aura" aria-hidden="true"></div>
+          <div class="weapon-rays" aria-hidden="true"></div>
+          <div class="weapon" id="weapon"></div>
+        </div>
+        <div class="anvil" id="anvil" aria-hidden="true"></div>
+        <div class="hammer" id="hammer" aria-hidden="true"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+        <div class="result-banner" id="result-banner" aria-live="polite"></div>
+      </section>
+
+      <section class="weapon-panel">
+        <div class="weapon-title">
+          <span class="weapon-grade" id="weapon-grade">일반</span>
+          <h1 class="weapon-name"><span id="weapon-level">+0</span> <span id="weapon-name">장검</span></h1>
+        </div>
+        <dl class="stat-grid">
+          <div class="stat stat-wide">
+            <dt>공격력</dt>
+            <dd><span id="attack">100</span><span class="stat-next" id="attack-next"></span></dd>
+          </div>
+          <div class="stat">
+            <dt>성공 확률</dt>
+            <dd id="success-rate">100%</dd>
+          </div>
+          <div class="stat">
+            <dt>강화 비용</dt>
+            <dd class="cost" id="cost">300</dd>
+          </div>
+          <div class="stat">
+            <dt>실패 시 하락</dt>
+            <dd id="fail-info">없음</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="action-area">
+        <button type="button" class="enhance-btn" id="enhance-btn">
+          <span class="enhance-label" id="enhance-label">강화하기</span>
+          <span class="enhance-sub" id="enhance-sub"></span>
+        </button>
+      </div>
+    </main>
+
+    <!-- 미구현 메뉴 -->
+    <main class="screen placeholder" id="screen-placeholder" data-screen="placeholder" hidden>
+      <div class="placeholder-card">
+        <div class="placeholder-icon" id="placeholder-icon" aria-hidden="true"></div>
+        <h2 id="placeholder-title">준비 중</h2>
+        <p>이 기능은 아직 준비 중입니다.<br />다음 업데이트를 기다려 주세요.</p>
+      </div>
+    </main>
+
+    <!-- 하단 고정 메뉴 -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="주 메뉴">
+      <button type="button" class="nav-item active" data-menu="forge">
+        <span class="nav-icon" data-icon="forge"></span><span class="nav-label">대장간</span>
+      </button>
+      <button type="button" class="nav-item" data-menu="hunt" data-soon="1">
+        <span class="nav-icon" data-icon="hunt"></span><span class="nav-label">사냥터</span><span class="soon">준비 중</span>
+      </button>
+      <button type="button" class="nav-item" data-menu="bag" data-soon="1">
+        <span class="nav-icon" data-icon="bag"></span><span class="nav-label">가방</span><span class="soon">준비 중</span>
+      </button>
+      <button type="button" class="nav-item" data-menu="codex" data-soon="1">
+        <span class="nav-icon" data-icon="codex"></span><span class="nav-label">도감</span><span class="soon">준비 중</span>
+      </button>
+      <button type="button" class="nav-item" data-menu="rank" data-soon="1">
+        <span class="nav-icon" data-icon="rank"></span><span class="nav-label">랭킹</span><span class="soon">준비 중</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="boot-error" id="boot-error" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

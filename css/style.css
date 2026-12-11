@@ -1,0 +1,511 @@
+/* 불꽃 대장장이 - 기본 레이아웃 / 테마 */
+:root {
+  --bg-0: #0b0806;
+  --bg-1: #160f0a;
+  --bg-2: #22170f;
+  --wood: #3a2414;
+  --gold: #e8b85a;
+  --gold-hi: #ffe3a0;
+  --gold-lo: #8a5a1c;
+  --ember: #ff7a1a;
+  --text: #f1e4c8;
+  --text-dim: #a8957a;
+  --danger: #ff5a4a;
+  --ok: #8fe07a;
+  --font-title: 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', 'AppleMyungjo', serif;
+  --font-body: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, #2a1a0e 0%, var(--bg-0) 70%) fixed, var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: linear-gradient(180deg, #120c08 0%, #0d0907 100%);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+/* ───────── 상단 바 ───────── */
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(var(--safe-top) + 8px) 10px 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 210, 140, 0.06), transparent 60%),
+    linear-gradient(180deg, #2b1c11, #1a110b);
+  border-bottom: 1px solid var(--gold-lo);
+  box-shadow: 0 1px 0 rgba(255, 220, 150, 0.12) inset, 0 4px 12px rgba(0, 0, 0, 0.6);
+  z-index: 5;
+}
+
+.smith { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.smith-emblem { flex: none; width: 38px; height: 38px; filter: drop-shadow(0 0 6px rgba(255, 140, 40, 0.35)); }
+.smith-emblem svg { width: 100%; height: 100%; display: block; }
+.smith-info { min-width: 0; }
+.smith-grade {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gold-hi);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0 #000;
+}
+.smith-level-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.smith-level { font-size: 12px; color: var(--text-dim); font-weight: 700; }
+.exp-bar {
+  width: 64px; height: 5px; border-radius: 3px;
+  background: #0b0705; border: 1px solid #4a3218; overflow: hidden;
+}
+.exp-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff8a2a, var(--gold-hi)); transition: width 0.4s ease; }
+
+.currencies { display: flex; gap: 6px; flex: none; }
+.currency {
+  display: flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 10px 0 4px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #0e0906, #1c130c);
+  border: 1px solid #5a3d1a;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.currency-icon { width: 22px; height: 22px; display: block; }
+.currency-icon svg, .currency-icon img { width: 100%; height: 100%; display: block; }
+.currency-value { font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 2.5em; text-align: right; }
+.currency.gold .currency-value { color: var(--gold-hi); }
+.currency.gem .currency-value { color: #9feaff; }
+
+/* ───────── 화면 ───────── */
+.screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* 대장간 무대 */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 170px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  /* 무대 크기에 맞춰 모루/무기/망치 크기를 함께 결정 (작은 화면에서 겹침 방지) */
+  --anvil-w: min(74cqw, 300px, 58cqh);
+  --anvil-top: calc(2cqh + var(--anvil-w) * 0.42); /* 모루 윗면 높이 */
+  --weapon-h: min(calc((100cqh - var(--anvil-top) - 4cqh) / 0.74), 82cqh);
+}
+
+.forge-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 72%, rgba(255, 120, 30, 0.28), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 34px, rgba(0, 0, 0, 0.45) 34px 36px),
+    repeating-linear-gradient(90deg, transparent 0 70px, rgba(0, 0, 0, 0.35) 70px 72px),
+    linear-gradient(180deg, #1d140e 0%, #2a1b12 55%, #1a100a 100%);
+  background-size: cover;
+  background-position: center;
+}
+.forge-bg.has-image > * { display: none; }
+.forge-bg::after { /* 비네팅 */
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+}
+.forge-mouth {
+  position: absolute; left: 50%; top: 6%;
+  width: 66%; height: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 6px 6px / 42% 42% 6px 6px;
+  background: radial-gradient(ellipse at 50% 100%, #3a1606 0%, #120804 70%);
+  border: 6px solid #2c2018;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 0 0 2px #0e0906, 0 10px 40px rgba(255, 100, 20, 0.15);
+  overflow: hidden;
+}
+.forge-fire {
+  position: absolute; left: 0; right: 0; bottom: -10%; height: 70%;
+  background:
+    radial-gradient(ellipse 30% 60% at 30% 100%, rgba(255, 210, 90, 0.9), transparent 70%),
+    radial-gradient(ellipse 35% 70% at 65% 100%, rgba(255, 140, 30, 0.9), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 50% 100%, rgba(220, 60, 10, 0.85), transparent 75%);
+  filter: blur(4px);
+  animation: fireFlicker 1.6s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+@keyframes fireFlicker {
+  0% { transform: scaleY(0.92) scaleX(1); opacity: 0.85; }
+  40% { transform: scaleY(1.06) scaleX(0.97); opacity: 1; }
+  70% { transform: scaleY(0.97) scaleX(1.03); opacity: 0.9; }
+  100% { transform: scaleY(1.08) scaleX(0.98); opacity: 1; }
+}
+.embers { position: absolute; inset: 0; pointer-events: none; }
+.embers::before, .embers::after {
+  content: ''; position: absolute; left: 50%; top: 58%;
+  width: 3px; height: 3px; border-radius: 50%;
+  background: #ffb347;
+  box-shadow:
+    -60px 0 0 #ff8a2a, 40px -20px 0 #ffd27a, -20px -40px 0 #ff9a3a, 70px -10px 0 #ff7a1a,
+    -90px -30px 0 #ffc46a, 10px -70px 0 #ff8a2a, 100px -60px 0 #ffb347, -40px -90px 0 #ffd27a;
+  animation: emberRise 5s linear infinite;
+  opacity: 0;
+}
+.embers::after { animation-delay: 2.5s; transform: translateX(15px); }
+@keyframes emberRise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-160px) translateX(20px); opacity: 0; }
+}
+
+/* 무기 */
+.weapon-wrap {
+  --glow: 0;
+  --glow-color: #b8b0a2;
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--anvil-top) - var(--weapon-h) * 0.26);
+  height: var(--weapon-h);
+  aspect-ratio: 1 / 3;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.weapon {
+  position: relative;
+  width: 100%; height: 100%;
+  animation: weaponFloat 3.2s ease-in-out infinite;
+  z-index: 2;
+}
+.weapon svg, .weapon img {
+  width: 100%; height: 100%; display: block; object-fit: contain;
+  filter:
+    drop-shadow(0 0 calc(2px + var(--glow) * 18px) var(--glow-color))
+    drop-shadow(0 0 calc(var(--glow) * 34px) var(--glow-color))
+    brightness(calc(1 + var(--glow) * 0.25));
+  transition: filter 0.6s ease;
+}
+@keyframes weaponFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.weapon-aura {
+  position: absolute; left: 50%; top: 50%;
+  width: 320%; height: 110%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, var(--glow-color) 0%, transparent 62%);
+  opacity: calc(0.05 + var(--glow) * 0.55);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  animation: auraPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes auraPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); }
+  50% { transform: translate(-50%, -50%) scale(1.06); }
+}
+.weapon-rays {
+  position: absolute; left: 50%; top: 45%;
+  width: 360%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, var(--glow-color) 0deg 4deg, transparent 4deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 65%);
+  mask: radial-gradient(circle, #000 0%, transparent 65%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: raysSpin 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.weapon-wrap[data-tier='3'] .weapon-rays { opacity: 0.18; }
+.weapon-wrap[data-tier='4'] .weapon-rays { opacity: 0.3; animation-duration: 12s; }
+.weapon-wrap[data-tier='5'] .weapon-rays { opacity: 0.45; animation-duration: 8s; }
+.weapon-wrap[data-tier='4'] .weapon-aura,
+.weapon-wrap[data-tier='5'] .weapon-aura { animation-duration: 1.4s; }
+@keyframes raysSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* 모루 / 망치 */
+.anvil {
+  position: absolute; left: 50%; bottom: 2%;
+  width: var(--anvil-w);
+  transform: translateX(-50%);
+  z-index: 3;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8));
+}
+.anvil svg, .anvil img { width: 100%; height: auto; display: block; }
+.hammer {
+  position: absolute; right: 9%; bottom: calc(var(--anvil-top) - 6cqh);
+  width: min(22cqw, 104px, 34cqh);
+  transform-origin: 50% 96%;
+  transform: rotate(28deg);
+  z-index: 4;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+.hammer svg { width: 100%; height: auto; display: block; }
+
+.fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+
+/* 결과 배너 */
+.result-banner {
+  position: absolute; left: 50%; top: 7%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  z-index: 7;
+  pointer-events: none;
+  text-shadow: 0 2px 0 #000, 0 0 12px currentColor;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.7) 20%, rgba(0, 0, 0, 0.7) 80%, transparent);
+}
+.result-banner.success { color: var(--gold-hi); }
+.result-banner.fail { color: #ff8a7a; }
+.result-banner.downgrade { color: var(--danger); }
+
+/* ───────── 무기 정보 패널 ───────── */
+.weapon-panel {
+  position: relative;
+  flex: none;
+  margin: 8px 12px 0;
+  padding: 10px 14px 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 160, 0.06), transparent 40%),
+    linear-gradient(180deg, #24180f, #160e09);
+  border: 1px solid #6b4a22;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(0, 0, 0, 0.6), 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+.weapon-panel::before, .weapon-panel::after { /* 모서리 장식 */
+  content: ''; position: absolute; top: -1px; width: 18px; height: 18px;
+  border-top: 2px solid var(--gold);
+}
+.weapon-panel::before { left: -1px; border-left: 2px solid var(--gold); border-top-left-radius: 10px; }
+.weapon-panel::after { right: -1px; border-right: 2px solid var(--gold); border-top-right-radius: 10px; }
+
+.weapon-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.weapon-grade {
+  --grade-color: #b8b0a2;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px; font-weight: 800;
+  color: var(--grade-color);
+  border: 1px solid var(--grade-color);
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--grade-color) 40%, transparent);
+}
+.weapon-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 22px; font-weight: 800;
+  color: var(--gold-hi);
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(255, 170, 60, 0.35);
+  white-space: nowrap;
+}
+#weapon-level { color: #fff; }
+
+.stat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 6px 10px;
+  margin: 8px 0 0;
+}
+.stat {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+  padding: 5px 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  border: 1px solid rgba(140, 100, 50, 0.25);
+  min-width: 0;
+}
+.stat dt { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.stat dd {
+  margin: 0; font-size: 14px; font-weight: 800; text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.stat-next { color: var(--ok); font-size: 11px; font-weight: 700; }
+.stat dd.cost { color: var(--gold-hi); }
+.stat dd.insufficient { color: var(--danger); }
+.stat dd.danger { color: #ff9a7a; }
+.stat dd.dev-override { color: #7ad7ff; }
+.stat:not(.stat-wide) { flex-direction: column; align-items: center; gap: 1px; }
+.stat:not(.stat-wide) dd { text-align: center; max-width: 100%; }
+.stat-wide { grid-column: 1 / -1; }
+
+/* ───────── 강화 버튼 ───────── */
+.action-area { flex: none; padding: 10px 12px 10px; }
+.enhance-btn {
+  position: relative;
+  width: 100%;
+  height: 66px;
+  border: none;
+  border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  color: #2a1505;
+  background: linear-gradient(180deg, #ffe7a6 0%, #f0b94a 45%, #c27e1c 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -4px 0 rgba(90, 45, 0, 0.55),
+    0 0 0 2px #4a2a08,
+    0 0 0 3px #c9963b,
+    0 8px 18px rgba(0, 0, 0, 0.7),
+    0 0 26px rgba(255, 150, 40, 0.35);
+  transition: transform 0.08s ease, filter 0.2s ease;
+  overflow: hidden;
+}
+.enhance-btn::after { /* 광택 스윕 */
+  content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  animation: btnShine 3.5s ease-in-out infinite;
+}
+@keyframes btnShine { 0%, 60% { left: -40%; } 100% { left: 130%; } }
+.enhance-btn:active:not(:disabled) { transform: translateY(2px) scale(0.99); }
+.enhance-label { font-family: var(--font-title); font-size: 22px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.1; }
+.enhance-sub { font-size: 12px; font-weight: 800; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.enhance-btn:disabled { cursor: default; filter: saturate(0.6) brightness(0.8); }
+.enhance-btn:disabled::after { display: none; }
+.enhance-btn.insufficient { filter: grayscale(0.85) brightness(0.7); }
+.enhance-btn.insufficient::after { display: none; }
+.enhance-btn.maxed {
+  filter: none;
+  color: #fff8de;
+  background: linear-gradient(180deg, #ff9b5a, #b5321c);
+}
+
+/* ───────── 준비 중 화면 ───────── */
+.placeholder { align-items: center; justify-content: center; padding: 24px; }
+.placeholder-card {
+  text-align: center;
+  padding: 28px 24px;
+  border: 1px solid #6b4a22;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #22170f, #140d08);
+  max-width: 320px;
+}
+.placeholder-icon { width: 56px; height: 56px; margin: 0 auto 10px; color: var(--gold); opacity: 0.8; }
+.placeholder-icon svg { width: 100%; height: 100%; }
+.placeholder-card h2 { margin: 0 0 8px; font-family: var(--font-title); color: var(--gold-hi); font-size: 20px; }
+.placeholder-card p { margin: 0; color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+/* ───────── 하단 메뉴 ───────── */
+.bottom-nav {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: calc(var(--nav-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: linear-gradient(180deg, #24180f, #120b07);
+  border-top: 1px solid var(--gold-lo);
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.6);
+  z-index: 5;
+}
+.nav-item {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: none; background: none;
+  color: var(--text-dim);
+  padding: 4px 0;
+}
+.nav-icon { width: 24px; height: 24px; display: block; }
+.nav-icon svg { width: 100%; height: 100%; display: block; }
+.nav-label { font-size: 11px; font-weight: 700; }
+.nav-item.active { color: var(--gold-hi); }
+.nav-item.active::before {
+  content: ''; position: absolute; top: 0; left: 22%; right: 22%; height: 2px;
+  background: var(--gold); box-shadow: 0 0 8px var(--ember);
+}
+.nav-item[data-soon] .nav-icon, .nav-item[data-soon] .nav-label { opacity: 0.55; }
+.nav-item[data-soon] { gap: 1px; }
+.nav-item[data-soon] .nav-icon { width: 20px; height: 20px; }
+.soon {
+  font-size: 8.5px; font-weight: 800; line-height: 1;
+  padding: 2px 3px; border-radius: 3px;
+  background: #4a2d14; color: #f0c98a;
+  border: 1px solid #7a5222;
+  white-space: nowrap;
+}
+
+/* ───────── 토스트 ───────── */
+.toast {
+  position: absolute; left: 50%; bottom: calc(var(--nav-h) + var(--safe-bottom) + 92px);
+  transform: translate(-50%, 10px);
+  max-width: 88%;
+  padding: 9px 16px;
+  border-radius: 20px;
+  background: rgba(10, 6, 4, 0.92);
+  border: 1px solid #6b4a22;
+  color: var(--text);
+  font-size: 13px; text-align: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 50;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.boot-error {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+  background: var(--bg-0);
+}
+.boot-error h2 { font-family: var(--font-title); color: var(--gold-hi); }
+.boot-error p { color: var(--text-dim); max-width: 360px; line-height: 1.6; }
+
+/* ───────── 작은 화면 보정 ───────── */
+@media (max-height: 680px) {
+  :root { --nav-h: 60px; }
+  .nav-item[data-soon] .nav-icon { width: 18px; height: 18px; }
+  .topbar { padding-top: calc(var(--safe-top) + 6px); padding-bottom: 6px; }
+  .weapon-panel { padding: 8px 12px; margin-top: 6px; }
+  .weapon-name { font-size: 19px; }
+  .stat-grid { margin-top: 6px; gap: 4px 8px; }
+  .stat { padding: 3px 7px; }
+  .action-area { padding: 8px 12px; }
+  .enhance-btn { height: 58px; }
+  .enhance-label { font-size: 20px; }
+}
+@media (max-height: 580px) {
+  .stat dt { font-size: 10px; }
+  .stat dd { font-size: 13px; }
+  .enhance-btn { height: 52px; }
+  .result-banner { font-size: 17px; }
+}
+@media (max-width: 350px) {
+  .exp-bar { width: 44px; }
+  .smith-grade { font-size: 12px; }
+  .currency { padding-right: 7px; }
+  .currency-value { font-size: 12px; min-width: 2em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weapon, .weapon-aura, .weapon-rays, .forge-fire, .embers::before, .embers::after, .enhance-btn::after {
+    animation: none !important;
+  }
+}

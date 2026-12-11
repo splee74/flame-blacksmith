@@ -1,0 +1,45 @@
+{
+  "_comment": "게임 밸런스 수치. 모든 값은 이 파일에서 수정합니다. 강화 확률은 enhance_rates.json 에 있습니다.",
+  "startingGold": 100000,
+  "startingGems": 0,
+  "maxEnhanceLevel": 100,
+
+  "enhance": {
+    "attackGrowthPerLevel": 0.12,
+    "baseCost": 300,
+    "costGrowthPerLevel": 0.09
+  },
+
+  "weapons": {
+    "longsword": {
+      "name": "장검",
+      "baseAttack": 100
+    }
+  },
+  "startingWeaponId": "longsword",
+
+  "weaponGrades": [
+    { "minLevel": 0,   "name": "일반", "color": "#b8b0a2" },
+    { "minLevel": 10,  "name": "고급", "color": "#6fcf6a" },
+    { "minLevel": 20,  "name": "희귀", "color": "#4fa8ff" },
+    { "minLevel": 40,  "name": "영웅", "color": "#b46cff" },
+    { "minLevel": 60,  "name": "전설", "color": "#ffb02e" },
+    { "minLevel": 80,  "name": "신화", "color": "#ff5a4a" },
+    { "minLevel": 100, "name": "초월", "color": "#fff3b0" }
+  ],
+
+  "smith": {
+    "expPerAttempt": 10,
+    "expPerSuccessBonus": 5,
+    "expToNextBase": 100,
+    "expToNextGrowth": 0.15,
+    "maxLevel": 99,
+    "grades": [
+      { "minLevel": 1,  "name": "견습 대장장이" },
+      { "minLevel": 10, "name": "숙련 대장장이" },
+      { "minLevel": 25, "name": "장인 대장장이" },
+      { "minLevel": 45, "name": "명장" },
+      { "minLevel": 70, "name": "전설의 명장" }
+    ]
+  }
+}
