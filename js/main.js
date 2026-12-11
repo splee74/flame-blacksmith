@@ -3,6 +3,7 @@ import { isDevMode } from './config/env.js';
 import { GameController } from './game/controller.js';
 import { loadGameData } from './services/dataLoader.js';
 import { LocalEnhanceService } from './services/enhanceService.js';
+import { registerServiceWorker } from './services/pwa.js';
 import { getBrowserStorage, SaveStore } from './services/storage.js';
 import { Effects } from './ui/effects.js';
 import { ForgeView } from './ui/forgeView.js';
@@ -58,3 +59,4 @@ async function boot() {
 }
 
 boot().catch(showBootError);
+registerServiceWorker();

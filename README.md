@@ -25,6 +25,9 @@ npm test        # = node --test "tests/*.test.js"  (Node 18+ , 외부 패키지 
 
 ```text
 index.html                 화면 뼈대
+manifest.webmanifest       PWA 매니페스트 (앱 이름, 아이콘, 세로 고정)
+sw.js                      서비스 워커 (오프라인 실행, 업데이트 즉시 반영)
+assets/icons/              앱 아이콘 (icon.svg 원본 + PNG)
 css/
   style.css                레이아웃 · 중세 대장간 테마 · 반응형
   effects.css              강화 연출 (망치, 불티, 불꽃, 연기, 진동, 플래시)
@@ -42,6 +45,7 @@ js/
   services/enhanceService.js  강화 판정 서비스 (현재 Local, 추후 Firebase로 교체)
   services/storage.js      localStorage 저장 (버전 · 체크섬 · 백업 슬롯)
   services/dataLoader.js   JSON 로드 및 검증
+  services/pwa.js          서비스 워커 등록
   ui/forgeView.js          대장간 화면
   ui/shell.js              상단 바 · 하단 메뉴 · 토스트
   ui/effects.js            연출 제어
@@ -83,6 +87,8 @@ tests/                     Node 내장 테스트 러너용 테스트
 
 ## 개발자 모드
 
+현재 저장소는 **production** 으로 설정되어 있습니다. 개발 중에는 `BUILD_MODE = 'development'` 로 바꿔 쓰고, 이 변경은 커밋하지 마세요.
+
 - `js/config/env.js` 의 `BUILD_MODE = 'development'` 이고, **localhost 접속** 또는 **URL 에 `?dev=1`** 일 때 우측 상단 `DEV` 버튼이 나타납니다.
 - 기능: 골드 추가, 강화 단계 변경, 성공률 고정(100/50/10/0%), 저장 초기화, 통계 확인.
 - 개발자 기능을 쓰면 저장 데이터에 `meta.devModified = true` 가 남습니다 (추후 랭킹 제외용).
@@ -91,3 +97,24 @@ tests/                     Node 내장 테스트 러너용 테스트
 ## 이미지 교체
 
 `js/config/assets.js` 의 `src` 에 경로를 적으면 해당 이미지가 임시 그래픽 대신 표시됩니다. `null` 이면 요청 자체를 하지 않으므로 이미지가 없어도 404·콘솔 오류가 나지 않습니다. 이미지 안에는 글자를 넣지 않습니다.
+
+## PWA / 배포
+
+- 서비스 워커는 **네트워크 우선** 전략입니다. 온라인이면 항상 서버의 최신 파일을 확인하므로 배포 직후에도 새로고침 한 번이면 새 버전이 보이고, 오프라인이거나 응답이 4초 이상 늦으면 마지막으로 받은 버전으로 실행됩니다.
+- 휴대폰 크롬에서 사이트를 열고 메뉴의 **홈 화면에 추가 / 앱 설치**를 누르면 주소창 없는 앱처럼 실행됩니다.
+
+### 배포 체크리스트
+
+1. 버전 올리기: `package.json` 의 `version`, `js/config/env.js` 의 `GAME_VERSION`, `sw.js` 의 `VERSION` (세 값이 다르면 테스트 실패)
+2. 게임 파일을 추가/삭제했다면 `sw.js` 의 `PRECACHE` 목록 수정 (빠지면 테스트 실패)
+3. `BUILD_MODE` 가 `'production'` 인지 확인
+4. `npm test` 통과 후 `git push` → GitHub Pages 가 1분 안팎으로 자동 반영
+
+### 안드로이드 TWA 출시 시 주의
+
+TWA 는 Play 스토어 앱과 사이트를 연결하는 `/.well-known/assetlinks.json` 파일이 **도메인 최상위**에 있어야 합니다. 현재 주소 `splee74.github.io/flame-blacksmith/` 는 하위 경로라 이 저장소만으로는 둘 수 없습니다. 출시 전에 다음 중 하나가 필요합니다.
+
+- 사용자 지정 도메인 연결 (권장, 예: `flameblacksmith.com`)
+- 또는 `splee74.github.io` 라는 이름의 저장소를 따로 만들어 그 최상위에 `assetlinks.json` 배치
+
+TWA 앱 생성은 Bubblewrap(`npx @bubblewrap/cli init --manifest <주소>/manifest.webmanifest`) 또는 PWABuilder 를 사용합니다.

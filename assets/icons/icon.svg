@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 앱 아이콘 원본. 글자 없음. 내용은 마스커블 안전 영역(중앙 80%) 안에 배치. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="62%" r="70%">
+      <stop offset="0" stop-color="#6a300c"/>
+      <stop offset="0.45" stop-color="#2a150a"/>
+      <stop offset="1" stop-color="#0d0806"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="0" x2="0" y1="1" y2="0">
+      <stop offset="0" stop-color="#ff4a10"/>
+      <stop offset="0.6" stop-color="#ff8a1a"/>
+      <stop offset="1" stop-color="#ffc040"/>
+    </linearGradient>
+    <linearGradient id="flameInner" x1="0" x2="0" y1="1" y2="0">
+      <stop offset="0" stop-color="#fff6c8"/>
+      <stop offset="1" stop-color="#ffd34a"/>
+    </linearGradient>
+    <linearGradient id="anvil" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffe3a0"/>
+      <stop offset="0.35" stop-color="#e0a540"/>
+      <stop offset="1" stop-color="#7a4a10"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="256" cy="290" rx="190" ry="120" fill="url(#glow)"/>
+  <path d="M256 104 C270 150 330 180 334 236 C338 286 302 316 256 316 C210 316 174 286 178 236 C181 196 212 176 222 140 C236 166 244 176 248 196 C256 160 252 132 256 104 Z"
+        fill="url(#flameOuter)"/>
+  <path d="M256 186 C266 214 296 228 296 262 C296 292 278 310 256 310 C234 310 216 292 216 262 C216 236 240 224 246 204 C250 220 254 226 256 232 C260 214 258 200 256 186 Z"
+        fill="url(#flameInner)"/>
+  <g transform="translate(118 272) scale(1.15)">
+    <path d="M14 24 Q40 16 74 18 L206 18 L226 22 L226 42 L186 46 Q164 52 164 64 L164 80 L196 92 L196 112 L52 112 L52 92 L84 80 L84 64 Q84 52 66 48 Q36 42 14 32 Z"
+          fill="url(#anvil)" stroke="#3a2006" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M20 24 Q42 18 74 20 L206 20 L222 24" stroke="#fff4cf" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>
