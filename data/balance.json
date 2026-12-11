@@ -10,10 +10,55 @@
     "costGrowthPerLevel": 0.09
   },
 
+  "_weapons_comment": "무기 목록(표시 순서 = 작성 순서). craftCost: 제작 골드, unlockSmithLevel: 제작 가능 대장장이 레벨, enhanceCostMultiplier: 강화 비용 배율",
   "weapons": {
     "longsword": {
       "name": "장검",
-      "baseAttack": 100
+      "baseAttack": 100,
+      "craftCost": 0,
+      "unlockSmithLevel": 1,
+      "enhanceCostMultiplier": 1,
+      "description": "견습 대장장이가 처음 벼려 내는 곧은 양날검."
+    },
+    "battleaxe": {
+      "name": "전투 도끼",
+      "baseAttack": 160,
+      "craftCost": 20000,
+      "unlockSmithLevel": 3,
+      "enhanceCostMultiplier": 1.25,
+      "description": "두꺼운 날로 방패째 쪼개는 북방 전사의 도끼."
+    },
+    "spear": {
+      "name": "기사의 창",
+      "baseAttack": 240,
+      "craftCost": 60000,
+      "unlockSmithLevel": 5,
+      "enhanceCostMultiplier": 1.5,
+      "description": "붉은 술을 단 왕국 기사단의 기병창."
+    },
+    "greatsword": {
+      "name": "대검",
+      "baseAttack": 380,
+      "craftCost": 200000,
+      "unlockSmithLevel": 8,
+      "enhanceCostMultiplier": 2,
+      "description": "두 손으로도 버거운 무게를 지닌 거대한 검."
+    },
+    "runeblade": {
+      "name": "룬 블레이드",
+      "baseAttack": 600,
+      "craftCost": 1000000,
+      "unlockSmithLevel": 12,
+      "enhanceCostMultiplier": 2.5,
+      "description": "고대 문양이 새겨져 푸른빛을 머금은 마법검."
+    },
+    "dragonfang": {
+      "name": "용아검",
+      "baseAttack": 1000,
+      "craftCost": 5000000,
+      "unlockSmithLevel": 18,
+      "enhanceCostMultiplier": 3,
+      "description": "고룡의 송곳니를 벼려 만든 전설의 곡검."
     }
   },
   "startingWeaponId": "longsword",

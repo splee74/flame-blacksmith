@@ -4,6 +4,7 @@ import { BUSY } from '../game/controller.js';
 import { anvilArt, backgroundSrc, hammerSvg, weaponArt } from './art.js';
 import { wait } from './effects.js';
 import { formatNumber, formatPercent } from './format.js';
+import { navigate } from './shell.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -49,6 +50,7 @@ export class ForgeView {
       el.forgeBg.classList.add('has-image');
     }
     el.btn.addEventListener('click', () => this.onEnhance());
+    document.querySelector('.weapon-title').addEventListener('click', () => navigate('bag'));
     this.controller.subscribe(() => this.render());
     this.render();
   }

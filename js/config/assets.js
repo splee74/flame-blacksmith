@@ -15,7 +15,14 @@ export const ASSETS = {
   },
   weapons: {
     // key 는 data/balance.json 의 weapons key 와 동일
-    longsword: { src: null }, // 권장 512x1024 PNG(투명 배경), 칼끝이 위를 향하도록
+    // 공통 권장: 512x1536 PNG(투명 배경, 1:3), 칼끝/날이 위, 손잡이 끝이 아래.
+    // 아래쪽 약 25% 는 모루에 가려지므로 손잡이·자루가 오도록 배치한다.
+    longsword: { src: null },
+    battleaxe: { src: null },
+    spear: { src: null },
+    greatsword: { src: null },
+    runeblade: { src: null },
+    dragonfang: { src: null },
   },
   icons: {
     gold: { src: null },

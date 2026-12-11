@@ -2,11 +2,14 @@
 import { isDevMode } from './config/env.js';
 import { GameController } from './game/controller.js';
 import { loadGameData } from './services/dataLoader.js';
-import { LocalEnhanceService } from './services/enhanceService.js';
+import { LocalGameService } from './services/gameService.js';
 import { registerServiceWorker } from './services/pwa.js';
 import { getBrowserStorage, SaveStore } from './services/storage.js';
+import { CollectionView } from './ui/collectionView.js';
 import { Effects } from './ui/effects.js';
 import { ForgeView } from './ui/forgeView.js';
+import { HuntView } from './ui/huntView.js';
+import { formatNumber } from './ui/format.js';
 import { mountNav, mountTopBar, toast } from './ui/shell.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,7 +33,7 @@ async function boot() {
 
   const backend = getBrowserStorage();
   const store = new SaveStore(backend, balance);
-  const service = new LocalEnhanceService({ balance, rates });
+  const service = new LocalGameService({ balance, rates });
   const devEnabled = isDevMode();
   const controller = new GameController({ balance, rates, store, service, devEnabled });
   const loaded = controller.init();
@@ -46,11 +49,20 @@ async function boot() {
     banner: $('result-banner'),
   });
   new ForgeView({ controller, effects, toast }).mount();
+  new CollectionView({ controller, toast, effects }).mount();
+  new HuntView({ controller, toast }).mount();
 
   if (!backend) toast('저장 공간을 사용할 수 없어 진행 상황이 저장되지 않습니다.', 4000);
   else if (loaded.source === 'backup') toast('저장 데이터가 손상되어 백업본으로 복구했습니다.', 3500);
   else if (loaded.corrupted) toast('저장 데이터가 손상되어 새 게임으로 시작합니다.', 3500);
   else if (loaded.repaired.length > 0) toast('비정상 저장 값을 보정했습니다.', 3000);
+  else if (loaded.notes.some((n) => n.startsWith('migrated'))) toast('저장 데이터를 새 버전으로 옮겼습니다.', 3000);
+
+  // 자리를 비운 동안 쌓인 사냥 보상 안내 (1분치 이상일 때)
+  const hv = controller.getHuntView();
+  if (!loaded.corrupted && hv.zone && hv.pending >= Math.max(1, hv.zone.goldPerMinute)) {
+    setTimeout(() => toast(`자리를 비운 동안 ${formatNumber(hv.pending)} 골드를 모았습니다. 사냥터에서 받으세요.`, 4000), 3600);
+  }
 
   if (devEnabled) {
     const { mountDevPanel } = await import('./dev/devPanel.js');

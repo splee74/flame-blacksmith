@@ -52,3 +52,10 @@ test('매니페스트 아이콘 파일이 존재하고 192/512/maskable 을 포�
   assert.equal(m.display, 'standalone');
   assert.equal(m.start_url, './');
 });
+
+test('index.html 의 CSS 링크에 현재 버전 쿼리가 붙어 있다 (탭 새로고침 시 옛 CSS 방지)', () => {
+  const html = readFileSync(join(root, 'index.html'), 'utf8');
+  const links = [...html.matchAll(/href="(css\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length > 0);
+  for (const href of links) assert.ok(href.endsWith(`?v=${GAME_VERSION}`), href);
+});

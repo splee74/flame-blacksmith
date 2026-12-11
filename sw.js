@@ -7,7 +7,7 @@
 // 배포 시: 파일을 추가/삭제하면 PRECACHE 목록을 고친다 (tests/pwa.test.js 가 누락을 검사).
 //          VERSION 은 js/config/env.js 의 GAME_VERSION 과 같아야 한다 (테스트가 검사).
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const CACHE_PREFIX = 'flame-blacksmith-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -18,8 +18,11 @@ const PRECACHE = [
   'manifest.webmanifest',
   'css/style.css',
   'css/effects.css',
+  'css/collection.css',
+  'css/hunt.css',
   'data/balance.json',
   'data/enhance_rates.json',
+  'data/hunt.json',
   'js/main.js',
   'js/config/env.js',
   'js/config/assets.js',
@@ -27,10 +30,14 @@ const PRECACHE = [
   'js/core/state.js',
   'js/game/controller.js',
   'js/services/dataLoader.js',
-  'js/services/enhanceService.js',
+  'js/services/gameService.js',
+  'js/core/inventory.js',
+  'js/core/hunt.js',
   'js/services/storage.js',
   'js/services/pwa.js',
   'js/ui/art.js',
+  'js/ui/collectionView.js',
+  'js/ui/huntView.js',
   'js/ui/effects.js',
   'js/ui/forgeView.js',
   'js/ui/format.js',

@@ -454,8 +454,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ───────── 토스트 ───────── */
 .toast {
-  position: absolute; left: 50%; bottom: calc(var(--nav-h) + var(--safe-bottom) + 92px);
-  transform: translate(-50%, 10px);
+  position: absolute; left: 50%; top: calc(var(--safe-top) + 66px);
+  transform: translate(-50%, -8px);
+  width: max-content;
   max-width: 88%;
   padding: 9px 16px;
   border-radius: 20px;

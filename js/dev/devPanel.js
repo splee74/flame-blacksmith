@@ -2,12 +2,13 @@
 // main.js 가 개발 모드일 때만 동적 import 한다. production 빌드에서는 로드되지 않는다.
 // 컨트롤러의 dev* 메서드도 devEnabled 가 아니면 예외를 던진다 (이중 차단).
 
+import { GAME_VERSION } from '../config/env.js';
 import { formatNumber } from '../ui/format.js';
 
 export function mountDevPanel(controller, toast) {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/dev.css';
+  link.href = `css/dev.css?v=${GAME_VERSION}`;
   document.head.appendChild(link);
 
   const toggle = document.createElement('button');
@@ -29,10 +30,22 @@ export function mountDevPanel(controller, toast) {
         <button type="button" data-gold="10000000000">+100억</button>
       </div>
     </div>
-    <div class="dev-row"><span class="dev-label">강화 단계</span>
+    <div class="dev-row"><span class="dev-label">강화 단계<br/><small>(장착 무기)</small></span>
       <div class="dev-btns">
         <input type="number" min="0" max="100" step="1" inputmode="numeric" data-input="level" />
         <button type="button" data-act="set-level">적용</button>
+      </div>
+    </div>
+    <div class="dev-row"><span class="dev-label">대장장이 Lv</span>
+      <div class="dev-btns">
+        <input type="number" min="1" max="99" step="1" inputmode="numeric" data-input="smith" />
+        <button type="button" data-act="set-smith">적용</button>
+      </div>
+    </div>
+    <div class="dev-row"><span class="dev-label">사냥 시간</span>
+      <div class="dev-btns">
+        <button type="button" data-hunt="1">+1시간</button>
+        <button type="button" data-hunt="8">+8시간</button>
       </div>
     </div>
     <div class="dev-row"><span class="dev-label">성공률</span>
@@ -54,11 +67,13 @@ export function mountDevPanel(controller, toast) {
 
   const levelInput = panel.querySelector('[data-input="level"]');
   const rateSelect = panel.querySelector('[data-input="rate"]');
+  const smithInput = panel.querySelector('[data-input="smith"]');
   const statsOut = panel.querySelector('[data-out="stats"]');
 
   const refresh = () => {
     const v = controller.getView();
     if (document.activeElement !== levelInput) levelInput.value = String(v.level);
+    if (document.activeElement !== smithInput) smithInput.value = String(v.smithLevel);
     const s = v.stats;
     statsOut.textContent = `시도 ${formatNumber(s.attempts)} · 성공 ${formatNumber(s.successes)} · 하락 ${formatNumber(s.downgrades)} · 최고 +${s.highestLevel}`;
   };
@@ -75,6 +90,11 @@ export function mountDevPanel(controller, toast) {
   panel.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
+    if (btn.dataset.hunt) {
+      if (controller.devPassHuntTime(Number(btn.dataset.hunt))) toast(`사냥 시간 +${btn.dataset.hunt}시간`);
+      else busyMsg();
+      return;
+    }
     if (btn.dataset.gold) {
       if (controller.devAddGold(Number(btn.dataset.gold))) toast(`골드 +${formatNumber(Number(btn.dataset.gold))}`);
       else busyMsg();
@@ -88,6 +108,13 @@ export function mountDevPanel(controller, toast) {
         const lv = Number(levelInput.value);
         if (!Number.isFinite(lv)) return toast('숫자를 입력하세요.');
         if (controller.devSetLevel(lv)) toast(`강화 단계 +${controller.getView().level} 로 변경`);
+        else busyMsg();
+        break;
+      }
+      case 'set-smith': {
+        const lv = Number(smithInput.value);
+        if (!Number.isFinite(lv)) return toast('숫자를 입력하세요.');
+        if (controller.devSetSmithLevel(lv)) toast(`대장장이 Lv.${controller.getView().smithLevel} 로 변경`);
         else busyMsg();
         break;
       }

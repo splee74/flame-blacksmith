@@ -32,25 +32,39 @@ export function mountTopBar(controller) {
   render();
 }
 
-const MENU_TITLES = { hunt: '사냥터', bag: '가방', codex: '도감', rank: '랭킹' };
+const MENU_TITLES = { rank: '랭킹' };
+const SCREENS = ['forge', 'hunt', 'bag', 'codex', 'placeholder'];
+const showHandlers = new Map();
+let currentMenu = 'forge';
+
+/** 화면이 보일 때마다 호출할 함수 등록 (목록 화면 갱신용) */
+export function onScreenShow(menu, fn) {
+  showHandlers.set(menu, fn);
+}
+
+export function currentScreen() {
+  return currentMenu;
+}
+
+/** 메뉴 이동. 구현되지 않은 메뉴는 '준비 중' 화면으로 보낸다. */
+export function navigate(menu) {
+  const nav = $('bottom-nav');
+  const target = SCREENS.includes(menu) ? menu : 'placeholder';
+  currentMenu = menu;
+  for (const n of nav.querySelectorAll('.nav-item')) n.classList.toggle('active', n.dataset.menu === menu);
+  for (const name of SCREENS) $(`screen-${name}`).hidden = name !== target;
+  if (target === 'placeholder') {
+    $('placeholder-title').textContent = `${MENU_TITLES[menu] ?? ''} · 준비 중`;
+    $('placeholder-icon').innerHTML = navIconSvg(menu);
+  }
+  showHandlers.get(menu)?.();
+}
 
 export function mountNav() {
   const nav = $('bottom-nav');
-  for (const icon of nav.querySelectorAll('[data-icon]')) icon.innerHTML = navIconSvg(icon.dataset.icon);
-  const forge = $('screen-forge');
-  const placeholder = $('screen-placeholder');
-
+  for (const icon of document.querySelectorAll('[data-icon]')) icon.innerHTML = navIconSvg(icon.dataset.icon);
   nav.addEventListener('click', (e) => {
     const item = e.target.closest('.nav-item');
-    if (!item) return;
-    const menu = item.dataset.menu;
-    for (const n of nav.querySelectorAll('.nav-item')) n.classList.toggle('active', n === item);
-    const isForge = menu === 'forge';
-    forge.hidden = !isForge;
-    placeholder.hidden = isForge;
-    if (!isForge) {
-      $('placeholder-title').textContent = `${MENU_TITLES[menu] ?? ''} · 준비 중`;
-      $('placeholder-icon').innerHTML = navIconSvg(menu);
-    }
+    if (item) navigate(item.dataset.menu);
   });
 }

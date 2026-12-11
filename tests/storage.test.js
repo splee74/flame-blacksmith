@@ -9,8 +9,8 @@ const balance = loadBalance();
 describe('저장 / 불러오기', () => {
   test('저장 후 다시 불러오면 동일한 상태 (새로고침 시나리오)', () => {
     const mem = new MemoryStorage();
-    const s = { ...createDefaultState(balance), gold: 4242, weapon: { id: 'longsword', level: 37 } };
-    s.stats = { ...s.stats, highestLevel: 37 };
+    const s = { ...createDefaultState(balance), gold: 4242, weapons: { longsword: { level: 37, bestLevel: 40 } } };
+    s.stats = { ...s.stats, highestLevel: 40 };
     new SaveStore(mem, balance).save(s);
     const loaded = new SaveStore(mem, balance).load();
     assert.equal(loaded.source, 'main');
@@ -79,7 +79,8 @@ describe('비정상 데이터 보정', () => {
         gold: -500,
         gems: 'abc',
         smith: { level: 0, exp: -3 },
-        weapon: { id: 'unknown', level: 250 },
+        weapons: { unknown: { level: 3 }, longsword: { level: 250, bestLevel: 1 } },
+        equipped: 'unknown',
         stats: { attempts: 1.7, successes: null },
       },
       balance,
@@ -88,11 +89,13 @@ describe('비정상 데이터 보정', () => {
     assert.equal(state.gems, 0);
     assert.equal(state.smith.level, 1);
     assert.equal(state.smith.exp, 0);
-    assert.equal(state.weapon.id, 'longsword');
-    assert.equal(state.weapon.level, 100);
+    assert.deepEqual(Object.keys(state.weapons), ['longsword'], '존재하지 않는 무기 제거');
+    assert.equal(state.equipped, 'longsword');
+    assert.equal(state.weapons.longsword.level, 100);
+    assert.equal(state.weapons.longsword.bestLevel, 100, '최고 기록은 현재 단계 이상');
     assert.equal(state.stats.attempts, 1);
     assert.equal(state.stats.highestLevel, 100);
-    for (const f of ['gold', 'gems', 'weapon.id', 'weapon.level', 'stats.attempts']) {
+    for (const f of ['gold', 'gems', 'weapons.unknown', 'weapons.longsword.level', 'equipped', 'stats.attempts']) {
       assert.ok(repaired.includes(f), f);
     }
   });

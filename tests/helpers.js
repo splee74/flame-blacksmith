@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
 
-export const loadBalance = () => load('balance.json');
+/** 실제 게임과 같이 hunt.json 을 balance.hunt 로 붙여서 반환 */
+export const loadBalance = () => ({ ...load('balance.json'), hunt: load('hunt.json') });
 export const loadRates = () => load('enhance_rates.json');
 
 /** 재현 가능한 난수 (mulberry32) */

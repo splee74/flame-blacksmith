@@ -1,0 +1,94 @@
+/* 사냥터 */
+
+.nav-item .nav-dot {
+  position: absolute; top: 8px; left: calc(50% + 8px);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ff4a2a; box-shadow: 0 0 6px #ff4a2a;
+}
+
+.hunt-arena {
+  position: relative;
+  flex: none;
+  height: 200px;
+  border-radius: 12px;
+  border: 1px solid #6b4a22;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 88%, rgba(255, 140, 40, 0.18), transparent 70%),
+    linear-gradient(180deg, #1a2416 0%, #22170f 60%, #140d08 100%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+.hunt-zone-name {
+  position: absolute; left: 12px; top: 10px; z-index: 2;
+  display: flex; flex-direction: column;
+  font-family: var(--font-title); font-weight: 800; font-size: 17px; color: var(--gold-hi);
+  text-shadow: 0 2px 0 #000;
+}
+.hunt-zone-name small { font-family: var(--font-body); font-size: 11px; color: var(--text-dim); font-weight: 700; }
+.hunt-monster {
+  position: absolute; left: 50%; bottom: 22px;
+  width: 140px; height: 140px;
+  transform: translateX(-50%);
+  animation: monsterIdle 2.2s ease-in-out infinite;
+}
+.hunt-monster svg { width: 100%; height: 100%; display: block; }
+.hunt-monster.hit svg { animation: monsterHit 0.25s ease; }
+@keyframes monsterIdle { 0%, 100% { transform: translateX(-50%) scaleY(1); } 50% { transform: translateX(-50%) scaleY(0.97); } }
+@keyframes monsterHit {
+  0% { transform: translateX(0); filter: brightness(1); }
+  30% { transform: translateX(6px); filter: brightness(2) saturate(0.3); }
+  100% { transform: translateX(0); filter: brightness(1); }
+}
+.hunt-hp {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  width: 150px; height: 7px; border-radius: 4px;
+  background: #0b0705; border: 1px solid #4a3218; overflow: hidden;
+}
+.hunt-hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #b8201a, #ff5a3a); }
+.hunt-fx { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.hunt-float {
+  position: absolute; top: 38%;
+  transform: translateX(-50%);
+  font-family: var(--font-title); font-weight: 900; font-size: 18px;
+  text-shadow: 0 2px 0 #000;
+  animation: huntFloat 1.1s ease-out forwards;
+  white-space: nowrap;
+}
+.hunt-float.dmg { color: #fff; }
+.hunt-float.gold { color: var(--gold-hi); top: 30%; }
+.hunt-float.big { font-size: 26px; }
+@keyframes huntFloat {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, 0) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -50px) scale(1); }
+}
+
+.hunt-stats { margin: 10px 0 0; }
+
+.hunt-reward {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #6b4a22;
+  background: linear-gradient(180deg, #24180f, #160e09);
+}
+.hunt-reward-row { display: flex; justify-content: space-between; align-items: baseline; }
+.hunt-reward-label { font-size: 12px; color: var(--text-dim); font-weight: 700; }
+.hunt-reward-value { font-size: 14px; color: var(--text-dim); }
+.hunt-reward-value span {
+  font-family: var(--font-title); font-size: 24px; font-weight: 900; color: var(--gold-hi);
+  font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(255, 170, 60, 0.35);
+}
+.idle-bar { height: 5px; margin: 6px 0 4px; border-radius: 3px; background: #0b0705; border: 1px solid #4a3218; overflow: hidden; }
+.idle-fill { height: 100%; width: 0; background: linear-gradient(90deg, #6a8a3a, #c9d65a); }
+.idle-fill.full { background: linear-gradient(90deg, #ff8a2a, #ff4a2a); }
+.hunt-reward-note { margin: 0 0 8px; font-size: 11px; color: var(--text-dim); }
+.claim-btn { height: 52px; }
+.claim-btn .enhance-label { font-size: 19px; }
+
+.zone-header { margin-top: 16px; }
+.zone-art { flex: none; width: 52px; height: 52px; }
+.zone-art svg { width: 100%; height: 100%; display: block; }
+.zone-art.silhouette svg { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 200, 120, 0.5)); opacity: 0.7; }
+.weapon-list + .list-header { margin-top: 16px; }
+#zone-list { padding-bottom: 8px; }

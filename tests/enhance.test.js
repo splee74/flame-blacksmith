@@ -18,7 +18,7 @@ const rates = loadRates();
 const ctx = { balance, rates };
 const withLevel = (level, gold = balance.startingGold) => {
   const s = createDefaultState(balance);
-  return { ...s, gold, weapon: { ...s.weapon, level }, stats: { ...s.stats, highestLevel: level } };
+  return { ...s, gold, weapons: { longsword: { level, bestLevel: level } }, stats: { ...s.stats, highestLevel: level } };
 };
 
 describe('데이터 파일', () => {
@@ -113,9 +113,9 @@ describe('강화 시도 - 골드 차감', () => {
     assert.equal(r.ok, true);
     assert.equal(r.outcome, ENHANCE_OUTCOME.SUCCESS);
     assert.equal(r.state.gold, 100000 - 300);
-    assert.equal(r.state.weapon.level, 1);
+    assert.equal(r.state.weapons.longsword.level, 1);
     assert.equal(s.gold, 100000, '원본 state 는 변경되지 않는다');
-    assert.equal(s.weapon.level, 0);
+    assert.equal(s.weapons.longsword.level, 0);
   });
 
   test('실패해도 비용은 차감되고 단계는 유지 (+20 이하)', () => {
@@ -123,26 +123,26 @@ describe('강화 시도 - 골드 차감', () => {
     const r = attemptEnhance(s, ctx, fixedRng(0.9999));
     assert.equal(r.outcome, ENHANCE_OUTCOME.FAIL);
     assert.equal(r.state.gold, 100000 - getEnhanceCost(15, balance));
-    assert.equal(r.state.weapon.level, 15);
+    assert.equal(r.state.weapons.longsword.level, 15);
   });
 
   test('+21 이상 실패 시 하락 판정', () => {
     const cost = getEnhanceCost(30, balance);
     const down = attemptEnhance(withLevel(30), ctx, fixedRng(0.9999, 0.0));
     assert.equal(down.outcome, ENHANCE_OUTCOME.DOWNGRADE);
-    assert.equal(down.state.weapon.level, 29);
+    assert.equal(down.state.weapons.longsword.level, 29);
     assert.equal(down.state.gold, 100000 - cost);
     assert.equal(down.state.stats.downgrades, 1);
 
     const keep = attemptEnhance(withLevel(30), ctx, fixedRng(0.9999, 0.9999));
     assert.equal(keep.outcome, ENHANCE_OUTCOME.FAIL);
-    assert.equal(keep.state.weapon.level, 30);
+    assert.equal(keep.state.weapons.longsword.level, 30);
   });
 
   test('+20 에서 실패하면 하락하지 않는다', () => {
     const r = attemptEnhance(withLevel(20), ctx, fixedRng(0.9999, 0.0));
     assert.equal(r.outcome, ENHANCE_OUTCOME.FAIL);
-    assert.equal(r.state.weapon.level, 20);
+    assert.equal(r.state.weapons.longsword.level, 20);
   });
 
   test('골드가 비용보다 1 적으면 거부되고 상태가 바뀌지 않는다', () => {
@@ -191,7 +191,7 @@ describe('강화 시도 - 골드 차감', () => {
       }
       s = r.state;
     }
-    assert.equal(s.weapon.level, 100);
+    assert.equal(s.weapons.longsword.level, 100);
     assert.equal(s.stats.attempts, 100);
   });
 
@@ -209,8 +209,8 @@ describe('강화 시도 - 골드 차감', () => {
       const r = attemptEnhance(s, ctx, rng);
       if (!r.ok) break;
       s = r.state;
-      const expected = Math.floor(100 * 1.12 ** s.weapon.level);
-      assert.equal(getAttack(100, s.weapon.level, balance), expected);
+      const expected = Math.floor(100 * 1.12 ** s.weapons.longsword.level);
+      assert.equal(getAttack(100, s.weapons.longsword.level, balance), expected);
     }
   });
 });

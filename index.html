@@ -13,8 +13,10 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/effects.css" />
+  <link rel="stylesheet" href="css/style.css?v=0.3.0" />
+  <link rel="stylesheet" href="css/effects.css?v=0.3.0" />
+  <link rel="stylesheet" href="css/collection.css?v=0.3.0" />
+  <link rel="stylesheet" href="css/hunt.css?v=0.3.0" />
 </head>
 <body>
   <div id="app" class="app">
@@ -58,6 +60,9 @@
         <div class="hammer" id="hammer" aria-hidden="true"></div>
         <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
         <div class="result-banner" id="result-banner" aria-live="polite"></div>
+        <button type="button" class="stage-btn craft-open" id="craft-open">
+          <span class="stage-btn-icon" data-icon="hammer" aria-hidden="true"></span>무기 제작
+        </button>
       </section>
 
       <section class="weapon-panel">
@@ -93,6 +98,58 @@
       </div>
     </main>
 
+    <!-- 사냥터 -->
+    <main class="screen list-screen hunt-screen" id="screen-hunt" data-screen="hunt" hidden>
+      <section class="hunt-arena" id="hunt-arena">
+        <div class="hunt-zone-name"><span id="hunt-zone-name">고블린 숲</span><small id="hunt-monster-name"></small></div>
+        <div class="hunt-monster" id="hunt-monster"></div>
+        <div class="hunt-hp"><div class="hunt-hp-fill" id="hunt-hp"></div></div>
+        <div class="hunt-fx" id="hunt-fx" aria-hidden="true"></div>
+      </section>
+
+      <dl class="stat-grid hunt-stats">
+        <div class="stat stat-wide"><dt>공격력 <small id="hunt-weapon"></small></dt><dd id="hunt-attack">100</dd></div>
+        <div class="stat"><dt>처치 시간</dt><dd id="hunt-kill">-</dd></div>
+        <div class="stat"><dt>분당 골드</dt><dd class="cost" id="hunt-gpm">-</dd></div>
+        <div class="stat"><dt>누적 획득</dt><dd id="hunt-total">0</dd></div>
+      </dl>
+
+      <section class="hunt-reward">
+        <div class="hunt-reward-row">
+          <span class="hunt-reward-label">쌓인 보상</span>
+          <span class="hunt-reward-value"><span id="hunt-pending">0</span> 골드</span>
+        </div>
+        <div class="idle-bar" title="최대 누적 시간"><div class="idle-fill" id="hunt-idle"></div></div>
+        <p class="hunt-reward-note" id="hunt-note"></p>
+        <button type="button" class="enhance-btn claim-btn" id="hunt-claim">
+          <span class="enhance-label">보상 받기</span>
+        </button>
+      </section>
+
+      <header class="list-header zone-header"><h2>사냥터</h2><span class="list-sub">장착 무기 공격력으로 입장</span></header>
+      <div class="weapon-list" id="zone-list"></div>
+    </main>
+
+    <!-- 가방 -->
+    <main class="screen list-screen" id="screen-bag" data-screen="bag" hidden>
+      <header class="list-header">
+        <h2>가방</h2>
+        <span class="list-sub" id="bag-count"></span>
+      </header>
+      <p class="list-hint">무기를 누르면 장착합니다. 대장간에서는 장착한 무기를 강화합니다.</p>
+      <div class="weapon-list" id="bag-list"></div>
+    </main>
+
+    <!-- 도감 -->
+    <main class="screen list-screen" id="screen-codex" data-screen="codex" hidden>
+      <header class="list-header">
+        <h2>무기 도감</h2>
+        <span class="list-sub" id="codex-count"></span>
+      </header>
+      <div class="codex-progress"><div class="codex-progress-fill" id="codex-progress"></div></div>
+      <div class="weapon-list" id="codex-list"></div>
+    </main>
+
     <!-- 미구현 메뉴 -->
     <main class="screen placeholder" id="screen-placeholder" data-screen="placeholder" hidden>
       <div class="placeholder-card">
@@ -107,19 +164,31 @@
       <button type="button" class="nav-item active" data-menu="forge">
         <span class="nav-icon" data-icon="forge"></span><span class="nav-label">대장간</span>
       </button>
-      <button type="button" class="nav-item" data-menu="hunt" data-soon="1">
-        <span class="nav-icon" data-icon="hunt"></span><span class="nav-label">사냥터</span><span class="soon">준비 중</span>
+      <button type="button" class="nav-item" data-menu="hunt">
+        <span class="nav-icon" data-icon="hunt"></span><span class="nav-label">사냥터</span><span class="nav-dot" id="hunt-dot" hidden></span>
       </button>
-      <button type="button" class="nav-item" data-menu="bag" data-soon="1">
-        <span class="nav-icon" data-icon="bag"></span><span class="nav-label">가방</span><span class="soon">준비 중</span>
+      <button type="button" class="nav-item" data-menu="bag">
+        <span class="nav-icon" data-icon="bag"></span><span class="nav-label">가방</span>
       </button>
-      <button type="button" class="nav-item" data-menu="codex" data-soon="1">
-        <span class="nav-icon" data-icon="codex"></span><span class="nav-label">도감</span><span class="soon">준비 중</span>
+      <button type="button" class="nav-item" data-menu="codex">
+        <span class="nav-icon" data-icon="codex"></span><span class="nav-label">도감</span>
       </button>
       <button type="button" class="nav-item" data-menu="rank" data-soon="1">
         <span class="nav-icon" data-icon="rank"></span><span class="nav-label">랭킹</span><span class="soon">준비 중</span>
       </button>
     </nav>
+
+    <!-- 무기 제작 시트 -->
+    <div class="sheet-backdrop" id="craft-sheet" hidden>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="craft-title">
+        <header class="sheet-head">
+          <h2 id="craft-title">무기 제작</h2>
+          <button type="button" class="sheet-close" id="craft-close" aria-label="닫기">✕</button>
+        </header>
+        <p class="list-hint">골드를 내고 새 무기를 벼립니다. 제작한 무기는 +0 으로 시작하며 바로 장착됩니다.</p>
+        <div class="weapon-list" id="craft-list"></div>
+      </section>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>

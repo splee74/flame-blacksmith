@@ -1,0 +1,68 @@
+{
+  "_comment": "사냥터 밸런스. 기준: 사냥 1시간 ≈ 현재 단계 강화 15~30회분 골드. 장착 무기 공격력 × hitsPerSecond 가 초당 피해량. 처치 시간 = monsterHp / 초당 피해 (최소 minKillSeconds). requiredAttack: 입장 권장(필요) 공격력. maxIdleHours: 보상이 쌓이는 최대 시간.",
+  "hitsPerSecond": 1,
+  "maxIdleHours": 8,
+  "startingZoneId": "goblin_forest",
+  "zones": [
+    {
+      "id": "goblin_forest",
+      "name": "고블린 숲",
+      "monster": "고블린",
+      "monsterHp": 500,
+      "goldPerKill": 6,
+      "minKillSeconds": 2,
+      "requiredAttack": 0,
+      "art": { "body": "#5f8a3a", "accent": "#c9d65a", "shape": "goblin" }
+    },
+    {
+      "id": "wolf_canyon",
+      "name": "늑대 협곡",
+      "monster": "잿빛 늑대",
+      "monsterHp": 3000,
+      "goldPerKill": 42,
+      "minKillSeconds": 2,
+      "requiredAttack": 800,
+      "art": { "body": "#6a6e78", "accent": "#d8dde6", "shape": "beast" }
+    },
+    {
+      "id": "orc_fortress",
+      "name": "오크 요새",
+      "monster": "오크 전사",
+      "monsterHp": 20000,
+      "goldPerKill": 320,
+      "minKillSeconds": 2,
+      "requiredAttack": 6000,
+      "art": { "body": "#4a6a3a", "accent": "#e0b070", "shape": "brute" }
+    },
+    {
+      "id": "cursed_graveyard",
+      "name": "망자의 묘지",
+      "monster": "해골 기사",
+      "monsterHp": 150000,
+      "goldPerKill": 2700,
+      "minKillSeconds": 2,
+      "requiredAttack": 45000,
+      "art": { "body": "#c9c2ad", "accent": "#7af0ff", "shape": "skull" }
+    },
+    {
+      "id": "volcano_cave",
+      "name": "화산 동굴",
+      "monster": "용암 골렘",
+      "monsterHp": 1200000,
+      "goldPerKill": 24000,
+      "minKillSeconds": 2,
+      "requiredAttack": 350000,
+      "art": { "body": "#5a2a1a", "accent": "#ff7a1a", "shape": "brute" }
+    },
+    {
+      "id": "dragon_lair",
+      "name": "용의 둥지",
+      "monster": "고룡",
+      "monsterHp": 10000000,
+      "goldPerKill": 220000,
+      "minKillSeconds": 2,
+      "requiredAttack": 3000000,
+      "art": { "body": "#8a1a1a", "accent": "#ffd34a", "shape": "beast" }
+    }
+  ]
+}

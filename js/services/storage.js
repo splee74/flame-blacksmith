@@ -4,7 +4,7 @@
 // - 체크섬은 '손상 감지'용이지 위변조 방지용이 아니다. 랭킹/유료 재화가 붙는 시점에는
 //   서버(Firebase) 저장 + 서버 측 판정으로 전환해야 한다.
 
-import { SAVE_VERSION, sanitizeState } from '../core/state.js';
+import { MIGRATIONS, SAVE_VERSION, sanitizeState } from '../core/state.js';
 
 export const STORAGE_KEYS = Object.freeze({
   main: 'flameBlacksmith.save',
@@ -22,11 +22,7 @@ export function checksum(str) {
   return h.toString(16).padStart(8, '0');
 }
 
-// 버전별 마이그레이션: key = 원본 버전, 함수는 key+1 버전 형식의 데이터를 반환.
-const MIGRATIONS = {
-  // 0: (data) => ({ ...data, newField: 0 }),
-};
-
+// 마이그레이션 정의는 core/state.js 의 MIGRATIONS 에 있다.
 function migrate(data, fromVersion) {
   let v = fromVersion;
   let d = data;

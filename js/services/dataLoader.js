@@ -1,5 +1,6 @@
 // 밸런스 데이터(JSON) 로드 및 검증.
 import { validateRateTable } from '../core/enhance.js';
+import { validateHuntConfig } from '../core/hunt.js';
 
 async function fetchJson(url) {
   const res = await fetch(url, { cache: 'no-cache' });
@@ -23,11 +24,15 @@ export function validateBalance(balance) {
 }
 
 export async function loadGameData(base = './data/') {
-  const [balance, rates] = await Promise.all([
+  const [balance, rates, hunt] = await Promise.all([
     fetchJson(`${base}balance.json`),
     fetchJson(`${base}enhance_rates.json`),
+    fetchJson(`${base}hunt.json`),
   ]);
   validateBalance(balance);
   validateRateTable(rates, balance.maxEnhanceLevel);
+  validateHuntConfig(hunt);
+  // 사냥 설정은 별도 파일이지만 코드에서는 balance.hunt 로 접근한다.
+  balance.hunt = hunt;
   return { balance, rates };
 }

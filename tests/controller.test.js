@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { getEnhanceCost } from '../js/core/enhance.js';
 import { BUSY, GameController } from '../js/game/controller.js';
-import { LocalEnhanceService } from '../js/services/enhanceService.js';
+import { LocalGameService } from '../js/services/gameService.js';
 import { SaveStore } from '../js/services/storage.js';
 import { fixedRng, loadBalance, loadRates, MemoryStorage, seededRng } from './helpers.js';
 
@@ -10,7 +10,7 @@ const balance = loadBalance();
 const rates = loadRates();
 
 function make({ rng = fixedRng(0), dev = false, mem = new MemoryStorage(), delay = 0 } = {}) {
-  const service = new LocalEnhanceService({ balance, rates, rng });
+  const service = new LocalGameService({ balance, rates, rng });
   if (delay > 0) {
     // 서버 판정처럼 응답 지연이 있는 상황을 흉내 낸다
     const orig = service.enhance.bind(service);
@@ -40,7 +40,7 @@ describe('GameController', () => {
     assert.equal(ok.length, 1);
     assert.equal(busy.length, 19);
     assert.equal(c.state.gold, 100000 - getEnhanceCost(0, balance));
-    assert.equal(c.state.weapon.level, 1);
+    assert.equal(c.state.weapons.longsword.level, 1);
     assert.equal(c.state.stats.attempts, 1);
   });
 
@@ -53,11 +53,11 @@ describe('GameController', () => {
       await c.enhance();
     }
     assert.equal(c.state.gold, expectedGold);
-    assert.equal(c.state.weapon.level, 5);
+    assert.equal(c.state.weapons.longsword.level, 5);
 
     const { c: reloaded } = make({ mem });
     assert.equal(reloaded.state.gold, expectedGold);
-    assert.equal(reloaded.state.weapon.level, 5);
+    assert.equal(reloaded.state.weapons.longsword.level, 5);
   });
 
   test('무작위 강화 수천 회: 골드 ≥ 0, 단계 0~100, 공격력 연동', async () => {
@@ -91,9 +91,9 @@ describe('GameController', () => {
     assert.equal(c.state.meta.devModified, true);
 
     c.devSetLevel(150);
-    assert.equal(c.state.weapon.level, 100, '최대 단계로 제한');
+    assert.equal(c.state.weapons.longsword.level, 100, '최대 단계로 제한');
     c.devSetLevel(-5);
-    assert.equal(c.state.weapon.level, 0);
+    assert.equal(c.state.weapons.longsword.level, 0);
 
     c.devSetSuccessRate(0);
     assert.equal(service.successRateOverride, 0);
@@ -103,7 +103,7 @@ describe('GameController', () => {
 
     c.devResetSave();
     assert.equal(c.state.gold, 100000);
-    assert.equal(c.state.weapon.level, 0);
+    assert.equal(c.state.weapons.longsword.level, 0);
     assert.equal(c.state.meta.devModified, false);
     assert.equal(service.successRateOverride, null);
   });
@@ -117,4 +117,14 @@ describe('GameController', () => {
     assert.equal(c.state.gold, gold);
     assert.equal(c.getView().isMax, true);
   });
+});
+
+test('개발자 기능: 대장장이 레벨 변경 (1~최대 레벨로 제한)', () => {
+  const { c } = make({ dev: true });
+  c.devSetSmithLevel(12);
+  assert.equal(c.state.smith.level, 12);
+  c.devSetSmithLevel(500);
+  assert.equal(c.state.smith.level, balance.smith.maxLevel);
+  c.devSetSmithLevel(0);
+  assert.equal(c.state.smith.level, 1);
 });

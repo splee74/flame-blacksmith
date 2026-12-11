@@ -77,9 +77,10 @@ export function getAttack(baseAttack, level, balance) {
   return Math.floor(baseAttack * Math.pow(1 + balance.enhance.attackGrowthPerLevel, level));
 }
 
-/** 현재 단계에서 다음 단계로 강화하는 비용. */
-export function getEnhanceCost(level, balance) {
-  return Math.floor(balance.enhance.baseCost * Math.pow(1 + balance.enhance.costGrowthPerLevel, level));
+/** 현재 단계에서 다음 단계로 강화하는 비용. weaponDef 가 있으면 무기별 배율 적용. */
+export function getEnhanceCost(level, balance, weaponDef) {
+  const mult = weaponDef?.enhanceCostMultiplier ?? 1;
+  return Math.floor(balance.enhance.baseCost * mult * Math.pow(1 + balance.enhance.costGrowthPerLevel, level));
 }
 
 export function getWeaponGrade(level, balance) {
@@ -123,8 +124,15 @@ export function addSmithExp(smith, amount, balance) {
 export function attemptEnhance(state, ctx, rng) {
   const { balance, rates } = ctx;
   const maxLevel = balance.maxEnhanceLevel;
-  const level = state?.weapon?.level;
+  const weaponId = state?.equipped;
+  const owned = state?.weapons?.[weaponId];
+  const weaponDef = balance.weapons[weaponId];
+  const level = owned?.level;
   const gold = state?.gold;
+
+  if (!weaponDef || !owned) {
+    return { ok: false, reason: REJECT_REASON.INVALID_STATE };
+  }
 
   if (!Number.isInteger(level) || level < 0 || level > maxLevel || !Number.isSafeInteger(gold) || gold < 0) {
     return { ok: false, reason: REJECT_REASON.INVALID_STATE };
@@ -132,7 +140,7 @@ export function attemptEnhance(state, ctx, rng) {
   if (level >= maxLevel) {
     return { ok: false, reason: REJECT_REASON.MAX_LEVEL };
   }
-  const cost = getEnhanceCost(level, balance);
+  const cost = getEnhanceCost(level, balance, weaponDef);
   if (gold < cost) {
     return { ok: false, reason: REJECT_REASON.NOT_ENOUGH_GOLD, cost };
   }
@@ -160,7 +168,10 @@ export function attemptEnhance(state, ctx, rng) {
   const next = {
     ...state,
     gold: gold - cost,
-    weapon: { ...state.weapon, level: newLevel },
+    weapons: {
+      ...state.weapons,
+      [weaponId]: { ...owned, level: newLevel, bestLevel: Math.max(owned.bestLevel, newLevel) },
+    },
     smith: addSmithExp(state.smith, expGain, balance),
     stats: {
       ...stats,
@@ -175,6 +186,7 @@ export function attemptEnhance(state, ctx, rng) {
   return {
     ok: true,
     outcome,
+    weaponId,
     cost,
     successChance,
     levelBefore: level,
