@@ -41,7 +41,7 @@ export class EquipView {
       .map((s) => {
         const it = s.item;
         const inner = it
-          ? `<span class="tile-art">${itemArt(it.art, it.rarity.color)}</span>${it.enhance > 0 ? `<span class="tile-lv">+${it.enhance}</span>` : ''}${it.damaged ? '<span class="tile-mark dmg">!</span>' : ''}`
+          ? `<span class="tile-art">${itemArt(it.art, it.rarity.color, it.image)}</span>${it.enhance > 0 ? `<span class="tile-lv">+${it.enhance}</span>` : ''}${it.damaged ? '<span class="tile-mark dmg">!</span>' : ''}`
           : `<span class="slot-empty">${s.blockedByTwoHanded ? '양손 무기' : '비어 있음'}</span>`;
         return `<button type="button" class="slot tile ${it ? '' : 'empty'} ${s.blockedByTwoHanded ? 'blocked' : ''}" data-slot="${s.id}" style="grid-area:${s.id};--r:${it ? it.rarity.color : '#3a2a1c'}" aria-label="${esc(s.name)}${it ? ` ${esc(it.name)} +${it.enhance}` : ' 비어 있음'}">
           ${inner}<span class="slot-name">${esc(s.name)}</span></button>`;

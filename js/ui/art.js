@@ -273,6 +273,11 @@ const MONSTER_SHAPES = {
     <path d="M74 136 L74 150 M88 136 L88 150 M100 136 L100 150 M112 136 L112 150 M126 136 L126 150" stroke="#1a1a1e" stroke-width="3"/>`,
 };
 
+/** 사냥터 몬스터. 이미지가 있으면 이미지 (가장자리를 흐리게 처리), 없으면 코드 그래픽 */
+export function monsterArt(art, image = null) {
+  return image ? imgTag(image, 'art-monster-img') : monsterSvg(art);
+}
+
 export function monsterSvg(art = {}) {
   const g = nextId('mon');
   const body = art.body ?? '#6a5a4a';
@@ -362,16 +367,16 @@ function imgTag(src, cls) {
 }
 
 /** 대장간 무대용 세로 그래픽. 세로 그래픽이 없는 장비는 null (정사각 아이콘을 쓴다) */
-export function forgeArt(art, gemColor) {
-  const src = assetSrc('weapons', art);
+export function forgeArt(art, gemColor, image = null) {
+  const src = image ?? assetSrc('weapons', art);
   if (src) return imgTag(src, 'art-weapon');
   const fn = WEAPON_ART[art];
   return fn ? fn(gemColor) : null;
 }
 
 /** 장비 아이콘 (가방/장비창/도감). 이미지 경로가 있으면 이미지 */
-export function itemArt(art, color) {
-  const src = assetSrc('items', art);
+export function itemArt(art, color, image = null) {
+  const src = image ?? assetSrc('items', art);
   if (src) return imgTag(src, 'art-item');
   return itemIconSvg(art, color);
 }

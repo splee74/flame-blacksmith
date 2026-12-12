@@ -67,7 +67,7 @@ function renderItem(controller, uid) {
   const canDismantle = !v.equippedSlot && !v.locked;
   return `
     <div class="item-head" style="--r:${v.rarity.color}">
-      <div class="item-big">${itemArt(v.art, v.rarity.color)}</div>
+      <div class="item-big">${itemArt(v.art, v.rarity.color, v.image)}</div>
       <div class="item-head-body">
         <div class="item-title">${rarityChip(v.rarity)} <strong>${esc(v.name)}</strong> <span class="lv">+${v.enhance}</span></div>
         <div class="muted">${esc(v.kind)}${v.twoHanded ? ' · 양손' : ''} · ${v.tier}단계 (아이템 레벨 ${v.itemLevel}) · 강화 최대 +${v.maxEnhance}</div>

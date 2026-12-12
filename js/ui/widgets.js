@@ -18,7 +18,7 @@ export function itemTile(v, { extra = '', act = 'item', cls = '' } = {}) {
     v.equippedSlot ? '<span class="tile-mark eq" title="장착 중">E</span>' : '',
   ].join('');
   return `<button type="button" class="tile ${cls}${v.damaged ? ' damaged' : ''}" style="--r:${v.rarity.color}" data-act="${act}" data-uid="${esc(v.uid)}" aria-label="${esc(`${v.rarity.name} ${v.name} +${v.enhance}`)}">
-    <span class="tile-art">${itemArt(v.art, v.rarity.color)}</span>
+    <span class="tile-art">${itemArt(v.art, v.rarity.color, v.image)}</span>
     ${v.enhance > 0 ? `<span class="tile-lv">+${v.enhance}</span>` : ''}
     <span class="tile-tier">${v.tier}</span>
     ${marks}${extra}

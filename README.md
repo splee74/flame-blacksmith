@@ -87,6 +87,9 @@ js/
 sim/simulate.mjs           밸런스 시뮬레이터 (worker_threads, 시드 고정)
 sim/calibrate.mjs          몬스터·보스 수치 맞춤 도구
 sim/results/               시뮬레이션 결과 (.json / .txt)
+img/                       이미지 원본 (게임은 직접 읽지 않음)
+tools/build_images.py      img/ 원본 → assets/game/ WebP 변환 (Pillow 필요)
+assets/game/               게임이 읽는 이미지 (장비 아이콘·대장간 무기·배경·몬스터·인물)
 tests/                     Node 내장 테스트 러너용 테스트
 ```
 
@@ -180,17 +183,25 @@ tests/                     Node 내장 테스트 러너용 테스트
 - 개발자 기능을 쓰면 저장 데이터에 `meta.devModified = true` 가 남습니다 (추후 랭킹 제외용).
 - production 에서는 `?dev=1` 로도 켜지지 않고 `js/dev/` 모듈을 불러오지 않으며, 컨트롤러의 dev 메서드도 예외를 던집니다.
 
-## 이미지 교체
+## 이미지
 
-`js/config/assets.js` 의 `src` 에 경로를 적으면 임시 그래픽 대신 이미지가 표시됩니다. `null` 이면 요청하지 않으므로 이미지가 없어도 404·콘솔 오류가 없습니다. 이미지 안에는 글자를 넣지 않습니다 (이름·수치는 코드가 표시).
+원본은 `img/` 에 두고, 게임은 `assets/game/` 의 WebP 만 읽습니다 (원본 약 123MB → 약 1.9MB).
+원본을 바꾸거나 추가하면 `python tools/build_images.py` 를 다시 실행합니다. 이미지 안에는 글자를 넣지 않습니다 (이름·수치는 코드가 표시).
 
-| 그룹 | key | 권장 규격 |
+연결 규칙은 `js/config/assets.js` 에 있습니다.
+
+| 대상 | 연결 | 이미지가 없을 때 |
 | --- | --- | --- |
-| `weapons` (대장간 세로 무기) | longsword, greatsword, runeblade, dragonfang, battleaxe, spear, bow, dagger | 512×1536 PNG 투명, 날이 위 |
-| `items` (정사각 아이콘) | 위 8종 + shield, tome, quiver, helmet, armor, gloves, boots, belt, ring, necklace | 256×256 PNG 투명 |
-| `materials` | enhanceStone, essence, mat_t1~t6, conversionStone, refineStone, protectStone, restoreStone | 128×128 PNG 투명 |
-| `props` | anvil, character(장비창 인물) | 768×384 / 600×960 PNG 투명 |
-| `backgrounds` | forge | 1080×1920 세로 |
+| 장비 아이콘 | 단계 1~6 → iron, steel, ancient, mithril, glacier, dragon 세트. 계열 sword, shield, helmet, armor, gloves, boots, belt, ring(ring1), necklace | 도끼·대검·창·활·단검·마도서·화살통은 코드 그래픽 |
+| 대장간 세로 무기 | sword 계열 | 정사각 아이콘 또는 코드 그래픽 |
+| 대장간 배경 | forge_base | - |
+| 장비창 인물 | blacksmith_thumbs_up | - |
+| 사냥터 배경 | 고블린 숲=forest_ruins, 늑대 협곡=mine, 오크 요새=orc_fortress, 저주받은 묘지=abyss, 화산 동굴=volcano, 용의 둥지=glacier | - |
+| 사냥터 몬스터 | 고블린, 늑대, 오크, 어린 용(lava_dragon) | 해골 기사·화염 골렘은 코드 그래픽 |
+
+- 몬스터 원본은 투명 배경이 아닌 카드형 시안이라, 화면에서는 가장자리를 원형으로 흐리게 지워 표시합니다.
+- 아직 쓰지 않는 원본: abyss·divine 장비 세트, ring2, 보스·영웅·NPC 시안, 활·지팡이 카드, 대장장이 기본 자세, divine_temple 배경.
+- 재료·아이콘(`materials`, `icons`)과 모루(`props.anvil`)는 여전히 `ASSETS` 의 `src` 로 바꿀 수 있습니다 (`null` 이면 코드 그래픽).
 
 ## 저장 데이터 버전
 
@@ -230,6 +241,6 @@ TWA 는 `/.well-known/assetlinks.json` 이 **도메인 최상위**에 있어야 
 
 - **서버 검증 없음**: 모든 판정이 기기 안에서 이뤄지고 저장 데이터 위변조를 막지 못합니다. 랭킹·유료 재화 연결 전 서버 판정 전환이 필요합니다.
 - 사냥 보상은 기기 시계를 기준으로 합니다. 시계를 앞으로 돌리면 최대 8시간분을 미리 받을 수 있습니다.
-- 그래픽은 임시(코드로 그린 SVG)입니다. 장비 아이콘은 계열별로 같고 희귀도 색 테두리로만 구분됩니다.
+- 그래픽 일부는 아직 임시(코드로 그린 SVG)입니다: 검 이외의 무기, 마도서·화살통, 재료, 해골 기사·화염 골렘, 보스. 장비 원본 16개는 작은 원본을 확대한 것이라 출시 전 교체가 필요합니다 (`img/README_KO.txt`).
 - 시뮬레이터 봇은 단순한 규칙(장착 개선, 남는 골드로 강화, 이길 것 같을 때 보스 도전)으로 움직입니다. 실제 유저 행동과 다를 수 있으므로 결과는 상대 비교용입니다.
 - 이미 열려 있는 탭에서 새로고침하면 JS 파일은 잠시(최대 약 10분) 이전 버전이 쓰일 수 있습니다.

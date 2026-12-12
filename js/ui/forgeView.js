@@ -91,10 +91,10 @@ export class ForgeView {
       return;
     }
 
-    const artKey = `${v.art}|${v.rarity.color}`;
+    const artKey = `${v.art}|${v.rarity.color}|${v.image}`;
     if (artKey !== this._artKey) {
-      const tall = forgeArt(v.art, v.rarity.color);
-      el.weapon.innerHTML = tall ?? `<div class="forge-icon">${itemArt(v.art, v.rarity.color)}</div>`;
+      const tall = forgeArt(v.art, v.rarity.color, v.forgeImage);
+      el.weapon.innerHTML = tall ?? `<div class="forge-icon">${itemArt(v.art, v.rarity.color, v.image)}</div>`;
       el.weaponWrap.classList.toggle('square', !tall);
       this._artKey = artKey;
     }
@@ -280,7 +280,7 @@ export class ForgeView {
             if (!x.hasBlueprint) side = '<span class="wcard-tag locked-tag">도안<br/>없음</span>';
             else side = `<button type="button" class="wcard-btn ${x.ok ? '' : 'short'}" data-act="craft" data-id="${x.id}">제작<small>${formatCompact(x.cost.gold)}</small></button>`;
             return `<article class="wcard ${x.hasBlueprint ? '' : 'locked'}">
-              <div class="tile static" style="--r:#8a7a60"><span class="tile-art ${x.hasBlueprint ? '' : 'silhouette'}">${itemArt(x.art, '#c9b48a')}</span></div>
+              <div class="tile static" style="--r:#8a7a60"><span class="tile-art ${x.hasBlueprint ? '' : 'silhouette'}">${itemArt(x.art, '#c9b48a', x.image)}</span></div>
               <div class="wcard-body">
                 <div class="wcard-title"><strong>${esc(x.name)}</strong><span class="wcard-grade" style="--grade-color:#c9b48a">${esc(x.typeName)}</span></div>
                 <div class="wcard-stats"><span>${esc(x.main.name)} <b>${formatStat(x.main)}</b></span><span>Lv.${x.itemLevel}</span></div>

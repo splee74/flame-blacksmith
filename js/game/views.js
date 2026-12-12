@@ -8,6 +8,7 @@ import {
 import { bagCapacity, bagCount, bagUids, equippedUids, slotOfUid, sortItems } from '../core/equipment.js';
 import { getZone, isIdleCapped, isZoneUnlocked, pendingHunt, zoneFight } from '../core/hunt.js';
 import { baseStatsOf, enhanceCategory, getTemplate, rarityOf } from '../core/items.js';
+import { forgeImage, itemImage, zoneImages } from '../config/assets.js';
 import { seededRng } from '../core/random.js';
 import { computeStats, compareStats, powerScore } from '../core/stats.js';
 
@@ -47,6 +48,8 @@ export function itemView(state, data, uid) {
     name: t.name,
     family: t.family,
     art: t.art,
+    image: itemImage(t.family, t.tier),
+    forgeImage: forgeImage(t.family, t.tier),
     type: t.type,
     typeName: data.items.types[t.type].name,
     kind,
@@ -195,6 +198,7 @@ export function craftView(state, data) {
       id,
       name: t.name,
       art: t.art,
+      image: itemImage(t.family, t.tier),
       family: t.family,
       type: t.type,
       typeName: data.items.types[t.type].name,
@@ -219,6 +223,7 @@ export function codexView(state, data) {
       id,
       name: t.name,
       art: t.art,
+      image: itemImage(t.family, t.tier),
       family: t.family,
       type: t.type,
       typeName: data.items.types[t.type].name,
@@ -257,6 +262,7 @@ export function huntView(state, data, now) {
       name: z.name,
       tier: z.tier,
       art: z.art,
+      images: zoneImages(z.id),
       monster: z.monster,
       boss: {
         name: z.boss.name,

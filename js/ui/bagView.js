@@ -111,7 +111,7 @@ export class BagView {
           .map((x) => {
             const color = x.bestRarity?.color ?? '#3a2a1c';
             return `<div class="tile static codex-tile ${x.found ? '' : 'unknown'}" style="--r:${color}" title="${esc(x.found ? `${x.name} · 최고 ${x.bestRarity.name} +${x.bestEnhance}` : '미발견')}">
-              <span class="tile-art ${x.found ? '' : 'silhouette'}">${itemArt(x.art, color)}</span>
+              <span class="tile-art ${x.found ? '' : 'silhouette'}">${itemArt(x.art, color, x.image)}</span>
               ${x.found && x.bestEnhance > 0 ? `<span class="tile-lv">+${x.bestEnhance}</span>` : ''}
               ${x.hasBlueprint ? '<span class="tile-mark bp" title="도안 보유">도</span>' : ''}
               <span class="codex-name">${x.found ? esc(x.name) : '???'}</span>

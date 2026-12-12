@@ -36,6 +36,56 @@ export const ASSETS = {
   },
 };
 
+ASSETS.backgrounds.forge.src = 'assets/game/backgrounds/forge.webp';
+ASSETS.props.character.src = 'assets/game/characters/blacksmith.webp';
+
+// ── 장비 이미지 (assets/game/ 은 tools/build_images.py 가 img/ 원본으로 만든다) ──
+// 장비 단계(1~6) → 이미지 세트. 남는 세트(abyss, divine)는 나중 단계용.
+const ITEM_SETS = ['iron', 'steel', 'ancient', 'mithril', 'glacier', 'dragon'];
+// 장비 계열(data/items.json families) → 이미지 이름. 없는 계열은 코드 그래픽을 쓴다.
+const ITEM_PARTS = {
+  sword: 'sword', shield: 'shield', helmet: 'helmet', armor: 'armor', gloves: 'gloves',
+  boots: 'boots', belt: 'belt', ring: 'ring', necklace: 'necklace',
+};
+// 대장간 무대에 세워 보여줄 세로 이미지가 있는 계열
+const FORGE_PARTS = new Set(['sword']);
+
+function itemSet(family, tier) {
+  const set = ITEM_SETS[tier - 1];
+  return set && ITEM_PARTS[family] ? `${set}_${ITEM_PARTS[family]}` : null;
+}
+
+/** 장비 아이콘 경로 (가방·장비창·도감). 없으면 null */
+export function itemImage(family, tier) {
+  const k = itemSet(family, tier);
+  return k ? `assets/game/items/${k}.webp` : null;
+}
+
+/** 대장간 무대용 세로 이미지 경로. 없으면 null */
+export function forgeImage(family, tier) {
+  const k = FORGE_PARTS.has(family) ? itemSet(family, tier) : null;
+  return k ? `assets/game/forge/${k}.webp` : null;
+}
+
+// 사냥터(data/hunt.json zones[].id) → 배경 / 몬스터 이미지. monster 가 없으면 코드 그래픽.
+const ZONES = {
+  goblin_forest: { background: 'hunt_forest_ruins', monster: 'goblin' },
+  wolf_canyon: { background: 'hunt_mine', monster: 'wolf' },
+  orc_fortress: { background: 'hunt_orc_fortress', monster: 'orc' },
+  cursed_graveyard: { background: 'hunt_abyss', monster: null },
+  volcano_cave: { background: 'hunt_volcano', monster: null },
+  dragon_lair: { background: 'hunt_glacier', monster: 'lava_dragon' },
+};
+
+/** 사냥터 이미지 경로 { background, monster } (없는 항목은 null) */
+export function zoneImages(zoneId) {
+  const z = ZONES[zoneId] ?? {};
+  return {
+    background: z.background ? `assets/game/backgrounds/${z.background}.webp` : null,
+    monster: z.monster ? `assets/game/monsters/${z.monster}.webp` : null,
+  };
+}
+
 /** 경로가 지정된 에셋만 반환. 없으면 null. */
 export function assetSrc(group, key) {
   return ASSETS[group]?.[key]?.src ?? null;

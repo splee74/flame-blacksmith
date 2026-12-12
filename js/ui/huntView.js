@@ -2,7 +2,7 @@
 // 실제 보상은 시간 기반 계산(core/hunt.js)이고, 몬스터 HP 바·타격 숫자는
 // 그 계산에 맞춘 시각 연출일 뿐이다. 드랍(재료·장비·도안)은 '받기' 때 결정된다.
 import { BUSY } from '../game/controller.js';
-import { monsterSvg } from './art.js';
+import { monsterArt } from './art.js';
 import { esc, formatCompact, formatNumber, formatSeconds } from './format.js';
 import { materialsText } from './itemSheet.js';
 import { currentScreen, onScreenShow } from './shell.js';
@@ -36,6 +36,7 @@ export class HuntView {
       idle: $('hunt-idle'),
       note: $('hunt-note'),
       claim: $('hunt-claim'),
+      arena: $('hunt-arena'),
       boss: $('boss-card'),
       zoneList: $('zone-list'),
       dot: $('hunt-dot'),
@@ -95,7 +96,9 @@ export class HuntView {
     const z = v.zone;
     if (!z) return;
     if (z.id !== this._zoneKey) {
-      el.monster.innerHTML = monsterSvg(z.art);
+      el.monster.innerHTML = monsterArt(z.art, z.images.monster);
+      el.arena.style.backgroundImage = z.images.background ? `url("${z.images.background}")` : '';
+      el.arena.classList.toggle('has-image', !!z.images.background);
       this._zoneKey = z.id;
     }
     el.zoneName.textContent = z.name;
@@ -146,7 +149,7 @@ export class HuntView {
             : '<span class="need">지금 능력치로는 이길 수 없습니다</span>';
         return `
       <article class="wcard zone ${z.current ? 'equipped' : ''} ${z.unlocked ? '' : 'locked'}" data-id="${z.id}">
-        <div class="zone-art${z.unlocked ? '' : ' silhouette'}">${monsterSvg(z.art)}</div>
+        <div class="zone-art${z.unlocked ? '' : ' silhouette'}">${monsterArt(z.art, z.images.monster)}</div>
         <div class="wcard-body">
           <div class="wcard-title"><strong>${esc(z.name)}</strong>${z.cleared ? '<span class="wcard-grade" style="--grade-color:#8fe07a">보스 처치</span>' : ''}</div>
           <div class="wcard-stats"><span>${esc(z.monster.name)} Lv.${z.monster.level}</span><span>처치당 <b>${formatCompact(z.goldPerKill)}</b>G</span></div>
