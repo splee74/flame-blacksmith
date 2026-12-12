@@ -67,22 +67,24 @@ export function forgeImage(family, tier) {
   return k ? `assets/game/forge/${k}.webp` : null;
 }
 
-// 사냥터(data/hunt.json zones[].id) → 배경 / 몬스터 이미지. monster 가 없으면 코드 그래픽.
+// 사냥터(data/hunt.json zones[].id) → 배경 / 몬스터 / 보스 이미지. null 이면 코드 그래픽.
+// 보스 이미지: img/bosses/<이름>.png 를 넣고 tools/build_images.py 실행 → 아래 boss 에 <이름> 을 적는다.
 const ZONES = {
-  goblin_forest: { background: 'hunt_forest_ruins', monster: 'goblin' },
-  wolf_canyon: { background: 'hunt_mine', monster: 'wolf' },
-  orc_fortress: { background: 'hunt_orc_fortress', monster: 'orc' },
-  cursed_graveyard: { background: 'hunt_abyss', monster: null },
-  volcano_cave: { background: 'hunt_volcano', monster: null },
-  dragon_lair: { background: 'hunt_glacier', monster: 'lava_dragon' },
+  goblin_forest: { background: 'hunt_forest_ruins', monster: 'goblin', boss: null }, // 고블린 족장
+  wolf_canyon: { background: 'hunt_mine', monster: 'wolf', boss: null }, // 늑대 우두머리
+  orc_fortress: { background: 'hunt_orc_fortress', monster: 'orc', boss: 'orc_warlord' }, // 오크 대족장
+  cursed_graveyard: { background: 'hunt_abyss', monster: null, boss: null }, // 묘지기 리치
+  volcano_cave: { background: 'hunt_volcano', monster: null, boss: null }, // 용암 거인
+  dragon_lair: { background: 'hunt_glacier', monster: 'lava_dragon', boss: 'fire_dragon' }, // 고룡 이그니스
 };
 
-/** 사냥터 이미지 경로 { background, monster } (없는 항목은 null) */
+/** 사냥터 이미지 경로 { background, monster, boss } (없는 항목은 null) */
 export function zoneImages(zoneId) {
   const z = ZONES[zoneId] ?? {};
   return {
     background: z.background ? `assets/game/backgrounds/${z.background}.webp` : null,
     monster: z.monster ? `assets/game/monsters/${z.monster}.webp` : null,
+    boss: z.boss ? `assets/game/bosses/${z.boss}.webp` : null,
   };
 }
 

@@ -278,6 +278,11 @@ export function monsterArt(art, image = null) {
   return image ? imgTag(image, 'art-monster-img') : monsterSvg(art);
 }
 
+/** 보스 초상. 이미지가 없으면 그 사냥터 몬스터 그래픽을 보스 색으로 */
+export function bossArt(art, image = null) {
+  return image ? imgTag(image, 'art-boss-img') : `<div class="boss-fallback">${monsterSvg(art)}</div>`;
+}
+
 export function monsterSvg(art = {}) {
   const g = nextId('mon');
   const body = art.body ?? '#6a5a4a';

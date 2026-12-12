@@ -198,9 +198,10 @@ tests/                     Node 내장 테스트 러너용 테스트
 | 장비창 인물 | blacksmith_thumbs_up | - |
 | 사냥터 배경 | 고블린 숲=forest_ruins, 늑대 협곡=mine, 오크 요새=orc_fortress, 저주받은 묘지=abyss, 화산 동굴=volcano, 용의 둥지=glacier | - |
 | 사냥터 몬스터 | 고블린, 늑대, 오크, 어린 용(lava_dragon) | 해골 기사·화염 골렘은 코드 그래픽 |
+| 보스 초상 (보스 카드) | 오크 대족장=orc_warlord, 고룡 이그니스=fire_dragon. 새 이미지는 `img/bosses/<이름>.png` 에 넣고 변환한 뒤 `ZONES[].boss` 에 이름 적기 | 그 사냥터 몬스터 그래픽을 붉게 |
 
 - 몬스터 원본은 투명 배경이 아닌 카드형 시안이라, 화면에서는 가장자리를 원형으로 흐리게 지워 표시합니다.
-- 아직 쓰지 않는 원본: abyss·divine 장비 세트, ring2, 보스·영웅·NPC 시안, 활·지팡이 카드, 대장장이 기본 자세, divine_temple 배경.
+- 아직 쓰지 않는 원본: abyss·divine 장비 세트, ring2, 보스 시안 4종(abyss_lord, celestial_guardian, crystal_golem, ice_queen)·영웅·NPC 시안, 활·지팡이 카드, 대장장이 기본 자세, divine_temple 배경.
 - 재료·아이콘(`materials`, `icons`)과 모루(`props.anvil`)는 여전히 `ASSETS` 의 `src` 로 바꿀 수 있습니다 (`null` 이면 코드 그래픽).
 
 ## 저장 데이터 버전

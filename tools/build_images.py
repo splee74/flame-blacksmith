@@ -38,6 +38,9 @@ BACKGROUNDS = {
     'hunt_divine_temple': ('backgrounds/hunt_divine_temple.png', 768),
 }
 MONSTERS = ['goblin', 'wolf', 'orc', 'lava_dragon', 'golem', 'spider']
+# 보스: 시안(previews/bosses) + img/bosses/*.png (같은 이름이면 img/bosses 가 우선)
+BOSS_PREVIEWS = ['orc_warlord', 'fire_dragon']
+BOSS_SIZE = 256      # 보스 카드 초상 (화면 84px)
 
 ICON_SIZE = 192      # 가방·장비창 칸 (화면 약 50~70px × 기기 배율)
 FORGE_HEIGHT = 720   # 대장간 무대의 세로 무기
@@ -90,6 +93,18 @@ def main():
     for m in MONSTERS:
         im = Image.open(SRC / 'previews' / 'monsters' / f'{m}.png').convert('RGB')
         total += save(im.resize((MONSTER_SIZE, MONSTER_SIZE), Image.LANCZOS), f'monsters/{m}.webp', 80)
+        count += 1
+    bosses = {name: SRC / 'previews' / 'bosses' / f'{name}.png' for name in BOSS_PREVIEWS}
+    bosses.update({p.stem: p for p in sorted((SRC / 'bosses').glob('*.png'))})
+    for name, path in bosses.items():
+        im = Image.open(path).convert('RGBA')
+        if im.getchannel('A').getextrema()[0] < 255:
+            im = square(trim(im), BOSS_SIZE, 0.02)  # 투명 배경이면 여백을 잘라 가운데 맞춤
+        else:
+            side = min(im.size)  # 불투명이면 가운데를 정사각으로 자름
+            im = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width + side) // 2, (im.height + side) // 2))
+            im = im.resize((BOSS_SIZE, BOSS_SIZE), Image.LANCZOS)
+        total += save(im, f'bosses/{name}.webp', 82)
         count += 1
     im = trim(Image.open(SRC / 'characters' / 'blacksmith_thumbs_up.png').convert('RGBA'))
     total += save(im.resize((round(im.width * 600 / im.height), 600), Image.LANCZOS), 'characters/blacksmith.webp', 85)

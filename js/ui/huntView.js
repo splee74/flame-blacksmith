@@ -2,7 +2,7 @@
 // 실제 보상은 시간 기반 계산(core/hunt.js)이고, 몬스터 HP 바·타격 숫자는
 // 그 계산에 맞춘 시각 연출일 뿐이다. 드랍(재료·장비·도안)은 '받기' 때 결정된다.
 import { BUSY } from '../game/controller.js';
-import { monsterArt } from './art.js';
+import { bossArt, monsterArt } from './art.js';
 import { esc, formatCompact, formatNumber, formatSeconds } from './format.js';
 import { materialsText } from './itemSheet.js';
 import { currentScreen, onScreenShow } from './shell.js';
@@ -128,9 +128,14 @@ export class HuntView {
       .filter(Boolean)
       .join(' · ');
     el.boss.innerHTML = `
+      <div class="boss-main">
+      <div class="boss-portrait${b.final ? ' final' : ''}">${bossArt(z.art, z.images.boss)}</div>
+      <div class="boss-info">
       <div class="boss-head"><strong>${b.final ? '최종 보스 · ' : ''}${esc(b.name)}</strong><span>Lv.${b.level}${b.element ? ` · ${esc(b.element)}` : ''}</span></div>
       <div class="boss-stats"><span>HP <b>${formatCompact(b.hp)}</b></span><span>공격 <b>${formatCompact(b.attack)}</b></span><span>예상 승률 <b class="${wr >= 0.5 ? 'up' : 'need'}">${Math.round(wr * 100)}%</b></span></div>
       <p class="boss-reward">첫 처치: ${esc(reward)}${b.final ? '' : ' · 다음 사냥터 개방'}</p>
+      </div>
+      </div>
       <p class="muted">${esc(z.name)} 보스 · 제한 시간 안에 쓰러뜨려야 합니다. 전투 결과는 매번 달라집니다.</p>
       <button type="button" class="wcard-btn boss-btn" data-act="boss" data-id="${z.id}" data-wait="${wait}" ${wait > 0 || this._fighting ? 'disabled' : ''}>${wait > 0 ? `재도전 ${wait}초` : '보스 도전'}</button>`;
   }

@@ -278,3 +278,17 @@
 #fail-info small { color: #ff9a7a; font-size: 10.5px; }
 #cost { white-space: normal; line-height: 1.15; }
 .protect > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* 보스 초상 (이미지: js/config/assets.js ZONES[].boss) */
+.boss-main { display: flex; gap: 10px; align-items: center; }
+.boss-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.boss-portrait {
+  flex: none; width: 84px; height: 84px;
+  border-radius: 10px; border: 1px solid #c0582a; overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, rgba(160, 40, 15, 0.55), #140906 75%);
+  box-shadow: 0 0 12px rgba(255, 80, 30, 0.35), inset 0 0 12px rgba(0, 0, 0, 0.7);
+}
+.boss-portrait.final { border-color: #ffb02e; box-shadow: 0 0 16px rgba(255, 176, 46, 0.5), inset 0 0 12px rgba(0, 0, 0, 0.7); }
+.art-boss-img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.boss-fallback { width: 100%; height: 100%; padding: 6px; }
+.boss-fallback svg { width: 100%; height: 100%; display: block; filter: hue-rotate(-25deg) saturate(1.4) drop-shadow(0 0 6px rgba(255, 60, 20, 0.7)); }
