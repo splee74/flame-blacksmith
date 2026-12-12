@@ -1,11 +1,13 @@
 {
   "name": "flame-blacksmith",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
-  "description": "불꽃 대장장이 - 모바일 세로형 무기 강화 성장 게임 (프로토타입)",
+  "description": "불꽃 대장장이 - 모바일 세로형 장비 강화·수집 RPG (프로토타입)",
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
-    "serve": "python -m http.server 8080"
+    "serve": "python -m http.server 8080",
+    "sim": "node sim/simulate.mjs",
+    "calibrate": "node sim/calibrate.mjs"
   }
 }

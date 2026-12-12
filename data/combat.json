@@ -1,0 +1,58 @@
+{
+  "_comment": "전투 능력치 정의와 상한. 퍼센트 단위 값은 모두 '퍼센트 숫자'(5 = 5%)로 저장한다.",
+
+  "base": {
+    "maxHp": 500,
+    "critChance": 5,
+    "critDamage": 150,
+    "unarmedAttack": 10,
+    "unarmedInterval": 1.0
+  },
+
+  "caps": {
+    "critChance": 75,
+    "critDamage": 400,
+    "attacksPerSecond": 3,
+    "damageReduction": 80,
+    "resist": 75,
+    "dodge": 60,
+    "block": 60,
+    "lifesteal": 10
+  },
+
+  "_formula_comment": "물리 피해 감소 = 방어력 / (방어력 + defenseConstant × (몬스터 레벨 + defenseLevelOffset)). 막기에 성공하면 피해의 blockDamageTaken 만 받는다.",
+  "defenseConstant": 12,
+  "defenseLevelOffset": 8,
+  "blockDamageTaken": 0.3,
+  "battleTimeLimitSeconds": 60,
+
+  "_stats_comment": "kind: flat(고정 수치, 단계·희귀도 배율 적용) / percent(퍼센트 수치, 배율 미적용). unit: 표시 단위",
+  "stats": {
+    "weaponAttack":    { "name": "무기 공격력",   "kind": "flat" },
+    "attack":          { "name": "공격력",        "kind": "flat" },
+    "attackPct":       { "name": "공격력",        "kind": "percent", "unit": "%" },
+    "attackSpeedPct":  { "name": "공격 속도",     "kind": "percent", "unit": "%" },
+    "critChance":      { "name": "치명타 확률",   "kind": "percent", "unit": "%p" },
+    "critChancePct":   { "name": "치명타 확률",   "kind": "percent", "unit": "%" },
+    "critDamage":      { "name": "치명타 배율",   "kind": "percent", "unit": "%p" },
+    "maxHp":           { "name": "최대 체력",     "kind": "flat" },
+    "maxHpPct":        { "name": "최대 체력",     "kind": "percent", "unit": "%" },
+    "defense":         { "name": "방어력",        "kind": "flat" },
+    "defensePct":      { "name": "방어력",        "kind": "percent", "unit": "%" },
+    "dodge":           { "name": "회피율",        "kind": "percent", "unit": "%p" },
+    "block":           { "name": "막기",          "kind": "percent", "unit": "%p" },
+    "lifesteal":       { "name": "생명력 흡수",   "kind": "percent", "unit": "%p" },
+    "fireDamage":      { "name": "화염 피해",     "kind": "flat" },
+    "iceDamage":       { "name": "냉기 피해",     "kind": "flat" },
+    "lightningDamage": { "name": "번개 피해",     "kind": "flat" },
+    "fireRes":         { "name": "화염 저항",     "kind": "percent", "unit": "%p" },
+    "iceRes":          { "name": "냉기 저항",     "kind": "percent", "unit": "%p" },
+    "lightningRes":    { "name": "번개 저항",     "kind": "percent", "unit": "%p" }
+  },
+
+  "elements": {
+    "fire":      { "name": "화염", "damageStat": "fireDamage",      "resStat": "fireRes" },
+    "ice":       { "name": "냉기", "damageStat": "iceDamage",       "resStat": "iceRes" },
+    "lightning": { "name": "번개", "damageStat": "lightningDamage", "resStat": "lightningRes" }
+  }
+}

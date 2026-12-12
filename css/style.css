@@ -418,7 +418,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bottom-nav {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   height: calc(var(--nav-h) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
   background: linear-gradient(180deg, #24180f, #120b07);

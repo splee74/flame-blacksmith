@@ -1,68 +1,139 @@
 {
-  "_comment": "사냥터 밸런스. 기준: 사냥 1시간 ≈ 현재 단계 강화 15~30회분 골드. 장착 무기 공격력 × hitsPerSecond 가 초당 피해량. 처치 시간 = monsterHp / 초당 피해 (최소 minKillSeconds). requiredAttack: 입장 권장(필요) 공격력. maxIdleHours: 보상이 쌓이는 최대 시간.",
-  "hitsPerSecond": 1,
+  "_comment": "사냥터 설정. 자동 사냥은 장비 능력치로 몬스터와 싸운 결과(처치 시간, 받는 피해)로 계산한다. 이기지 못하는 사냥터에서는 보상이 쌓이지 않는다. 다음 사냥터는 이전 사냥터의 보스를 쓰러뜨리면 열린다.",
   "maxIdleHours": 8,
   "startingZoneId": "goblin_forest",
+  "bossRetrySeconds": 60,
+  "_drops_comment": "drops.materials: 처치당 chance 확률로 min~max 개. equipment.chance: 처치당 장비 드랍 확률, tier: 드랍 장비 단계, rarityWeights: 희귀도 가중치. blueprint: 처치당 도안 드랍 확률(tier 단계 중 미보유 도안).",
   "zones": [
     {
-      "id": "goblin_forest",
-      "name": "고블린 숲",
-      "monster": "고블린",
-      "monsterHp": 500,
-      "goldPerKill": 6,
-      "minKillSeconds": 2,
-      "requiredAttack": 0,
-      "art": { "body": "#5f8a3a", "accent": "#c9d65a", "shape": "goblin" }
+      "id": "goblin_forest", "name": "고블린 숲", "tier": 1, "goldPerKill": 100, "respawnSeconds": 3,
+      "monster": { "name": "고블린", "level": 1, "hp": 610, "attack": 44, "attackInterval": 1.5, "element": null, "elementRatio": 0, "damageReduction": 0, "resist": {} },
+      "drops": {
+        "materials": [
+          { "id": "mat_t1", "chance": 0.10, "min": 1, "max": 2 },
+          { "id": "enhanceStone", "chance": 0.10, "min": 1, "max": 1 },
+          { "id": "refineStone", "chance": 0.002, "min": 1, "max": 1 },
+          { "id": "restoreStone", "chance": 0.002, "min": 1, "max": 1 }
+        ],
+        "equipment": { "chance": 0.004, "tier": 1, "rarityWeights": [60, 28, 9, 2.5, 0.45, 0.05, 0, 0] },
+        "blueprint": { "chance": 0.00015, "tier": 2 }
+      },
+      "boss": {
+        "name": "고블린 족장", "level": 4, "hp": 13000, "attack": 53, "attackInterval": 1.4, "element": null, "elementRatio": 0, "damageReduction": 0.05, "resist": {},
+        "firstClear": { "gold": 30000, "materials": { "mat_t2": 10, "enhanceStone": 10 }, "blueprints": ["sword_t2", "armor_t2", "helmet_t2"] }
+      },
+      "art": { "body": "#5c8a3a", "accent": "#ffd23a", "shape": "goblin" }
     },
     {
-      "id": "wolf_canyon",
-      "name": "늑대 협곡",
-      "monster": "잿빛 늑대",
-      "monsterHp": 3000,
-      "goldPerKill": 42,
-      "minKillSeconds": 2,
-      "requiredAttack": 800,
-      "art": { "body": "#6a6e78", "accent": "#d8dde6", "shape": "beast" }
+      "id": "wolf_canyon", "name": "늑대 협곡", "tier": 2, "goldPerKill": 450, "respawnSeconds": 3,
+      "monster": { "name": "잿빛 늑대", "level": 10, "hp": 1400, "attack": 150, "attackInterval": 1.2, "element": null, "elementRatio": 0, "damageReduction": 0.05, "resist": {} },
+      "drops": {
+        "materials": [
+          { "id": "mat_t2", "chance": 0.10, "min": 1, "max": 2 },
+          { "id": "enhanceStone", "chance": 0.12, "min": 1, "max": 2 },
+          { "id": "essence", "chance": 0.03, "min": 1, "max": 2 },
+          { "id": "refineStone", "chance": 0.003, "min": 1, "max": 1 },
+          { "id": "conversionStone", "chance": 0.002, "min": 1, "max": 1 },
+          { "id": "restoreStone", "chance": 0.003, "min": 1, "max": 1 },
+          { "id": "protectStone", "chance": 0.002, "min": 1, "max": 1 }
+        ],
+        "equipment": { "chance": 0.004, "tier": 2, "rarityWeights": [55, 30, 10, 3.5, 0.8, 0.15, 0.02, 0] },
+        "blueprint": { "chance": 0.00015, "tier": 3 }
+      },
+      "boss": {
+        "name": "늑대 우두머리", "level": 14, "hp": 46000, "attack": 140, "attackInterval": 1.1, "element": null, "elementRatio": 0, "damageReduction": 0.1, "resist": {},
+        "firstClear": { "gold": 200000, "materials": { "mat_t3": 12, "enhanceStone": 25 }, "blueprints": ["sword_t3", "armor_t3", "helmet_t3"] }
+      },
+      "art": { "body": "#6f7480", "accent": "#ff5a3a", "shape": "beast" }
     },
     {
-      "id": "orc_fortress",
-      "name": "오크 요새",
-      "monster": "오크 전사",
-      "monsterHp": 20000,
-      "goldPerKill": 320,
-      "minKillSeconds": 2,
-      "requiredAttack": 6000,
-      "art": { "body": "#4a6a3a", "accent": "#e0b070", "shape": "brute" }
+      "id": "orc_fortress", "name": "오크 요새", "tier": 3, "goldPerKill": 1700, "respawnSeconds": 3,
+      "monster": { "name": "오크 전사", "level": 20, "hp": 4900, "attack": 570, "attackInterval": 1.4, "element": null, "elementRatio": 0, "damageReduction": 0.12, "resist": {} },
+      "drops": {
+        "materials": [
+          { "id": "mat_t3", "chance": 0.10, "min": 1, "max": 2 },
+          { "id": "enhanceStone", "chance": 0.14, "min": 1, "max": 2 },
+          { "id": "essence", "chance": 0.05, "min": 1, "max": 3 },
+          { "id": "refineStone", "chance": 0.004, "min": 1, "max": 1 },
+          { "id": "conversionStone", "chance": 0.003, "min": 1, "max": 1 },
+          { "id": "restoreStone", "chance": 0.004, "min": 1, "max": 1 },
+          { "id": "protectStone", "chance": 0.003, "min": 1, "max": 1 }
+        ],
+        "equipment": { "chance": 0.004, "tier": 3, "rarityWeights": [50, 30, 13, 5, 1.4, 0.3, 0.04, 0] },
+        "blueprint": { "chance": 0.00015, "tier": 4 }
+      },
+      "boss": {
+        "name": "오크 대족장", "level": 24, "hp": 130000, "attack": 310, "attackInterval": 1.3, "element": "fire", "elementRatio": 0.3, "damageReduction": 0.15, "resist": {},
+        "firstClear": { "gold": 1500000, "materials": { "mat_t4": 14, "enhanceStone": 50 }, "blueprints": ["sword_t4", "armor_t4", "helmet_t4"] }
+      },
+      "art": { "body": "#4a6a2a", "accent": "#ff8a2a", "shape": "brute" }
     },
     {
-      "id": "cursed_graveyard",
-      "name": "망자의 묘지",
-      "monster": "해골 기사",
-      "monsterHp": 150000,
-      "goldPerKill": 2700,
-      "minKillSeconds": 2,
-      "requiredAttack": 45000,
-      "art": { "body": "#c9c2ad", "accent": "#7af0ff", "shape": "skull" }
+      "id": "cursed_graveyard", "name": "저주받은 묘지", "tier": 4, "goldPerKill": 5000, "respawnSeconds": 3,
+      "monster": { "name": "해골 기사", "level": 35, "hp": 14000, "attack": 940, "attackInterval": 1.3, "element": "ice", "elementRatio": 0.4, "damageReduction": 0.18, "resist": { "ice": 40 } },
+      "drops": {
+        "materials": [
+          { "id": "mat_t4", "chance": 0.10, "min": 1, "max": 2 },
+          { "id": "enhanceStone", "chance": 0.16, "min": 1, "max": 3 },
+          { "id": "essence", "chance": 0.07, "min": 2, "max": 4 },
+          { "id": "refineStone", "chance": 0.005, "min": 1, "max": 1 },
+          { "id": "conversionStone", "chance": 0.004, "min": 1, "max": 1 },
+          { "id": "restoreStone", "chance": 0.005, "min": 1, "max": 1 },
+          { "id": "protectStone", "chance": 0.004, "min": 1, "max": 1 }
+        ],
+        "equipment": { "chance": 0.004, "tier": 4, "rarityWeights": [45, 31, 15, 6.5, 2, 0.45, 0.06, 0] },
+        "blueprint": { "chance": 0.00015, "tier": 5 }
+      },
+      "boss": {
+        "name": "묘지기 리치", "level": 40, "hp": 450000, "attack": 760, "attackInterval": 1.3, "element": "ice", "elementRatio": 0.6, "damageReduction": 0.2, "resist": { "ice": 50 },
+        "firstClear": { "gold": 10000000, "materials": { "mat_t5": 16, "enhanceStone": 90 }, "blueprints": ["sword_t5", "armor_t5", "helmet_t5"] }
+      },
+      "art": { "body": "#d8d4c4", "accent": "#6af0ff", "shape": "skull" }
     },
     {
-      "id": "volcano_cave",
-      "name": "화산 동굴",
-      "monster": "용암 골렘",
-      "monsterHp": 1200000,
-      "goldPerKill": 24000,
-      "minKillSeconds": 2,
-      "requiredAttack": 350000,
-      "art": { "body": "#5a2a1a", "accent": "#ff7a1a", "shape": "brute" }
+      "id": "volcano_cave", "name": "화산 동굴", "tier": 5, "goldPerKill": 11000, "respawnSeconds": 3,
+      "monster": { "name": "화염 골렘", "level": 50, "hp": 45000, "attack": 3500, "attackInterval": 1.6, "element": "fire", "elementRatio": 0.5, "damageReduction": 0.25, "resist": { "fire": 60 } },
+      "drops": {
+        "materials": [
+          { "id": "mat_t5", "chance": 0.10, "min": 1, "max": 2 },
+          { "id": "enhanceStone", "chance": 0.18, "min": 2, "max": 3 },
+          { "id": "essence", "chance": 0.09, "min": 2, "max": 5 },
+          { "id": "refineStone", "chance": 0.006, "min": 1, "max": 1 },
+          { "id": "conversionStone", "chance": 0.005, "min": 1, "max": 1 },
+          { "id": "restoreStone", "chance": 0.006, "min": 1, "max": 1 },
+          { "id": "protectStone", "chance": 0.005, "min": 1, "max": 1 }
+        ],
+        "equipment": { "chance": 0.004, "tier": 5, "rarityWeights": [40, 31, 17, 8, 3, 0.7, 0.1, 0.01] },
+        "blueprint": { "chance": 0.00015, "tier": 6 }
+      },
+      "boss": {
+        "name": "용암 거인", "level": 56, "hp": 1300000, "attack": 2000, "attackInterval": 1.5, "element": "fire", "elementRatio": 0.6, "damageReduction": 0.28, "resist": { "fire": 70 },
+        "firstClear": { "gold": 70000000, "materials": { "mat_t6": 18, "enhanceStone": 150 }, "blueprints": ["sword_t6", "armor_t6", "helmet_t6"] }
+      },
+      "art": { "body": "#5a2a1a", "accent": "#ffb02a", "shape": "brute" }
     },
     {
-      "id": "dragon_lair",
-      "name": "용의 둥지",
-      "monster": "고룡",
-      "monsterHp": 10000000,
-      "goldPerKill": 220000,
-      "minKillSeconds": 2,
-      "requiredAttack": 3000000,
-      "art": { "body": "#8a1a1a", "accent": "#ffd34a", "shape": "beast" }
+      "id": "dragon_lair", "name": "용의 둥지", "tier": 6, "goldPerKill": 22000, "respawnSeconds": 3,
+      "monster": { "name": "어린 용", "level": 70, "hp": 130000, "attack": 8500, "attackInterval": 1.5, "element": "lightning", "elementRatio": 0.5, "damageReduction": 0.3, "resist": { "lightning": 50 } },
+      "drops": {
+        "materials": [
+          { "id": "mat_t6", "chance": 0.10, "min": 1, "max": 2 },
+          { "id": "enhanceStone", "chance": 0.20, "min": 2, "max": 4 },
+          { "id": "essence", "chance": 0.11, "min": 3, "max": 6 },
+          { "id": "refineStone", "chance": 0.007, "min": 1, "max": 1 },
+          { "id": "conversionStone", "chance": 0.006, "min": 1, "max": 1 },
+          { "id": "restoreStone", "chance": 0.007, "min": 1, "max": 1 },
+          { "id": "protectStone", "chance": 0.006, "min": 1, "max": 1 }
+        ],
+        "equipment": { "chance": 0.004, "tier": 6, "rarityWeights": [35, 31, 19, 9, 4, 1.2, 0.2, 0.03] },
+        "blueprint": { "chance": 0, "tier": 6 }
+      },
+      "boss": {
+        "name": "고룡 이그니스", "level": 80, "hp": 3600000, "attack": 16000, "attackInterval": 1.4, "element": "lightning", "elementRatio": 0.6, "damageReduction": 0.35, "resist": { "lightning": 60 },
+        "final": true,
+        "firstClear": { "gold": 500000000, "materials": { "essence": 2000 }, "blueprints": [] }
+      },
+      "art": { "body": "#8a1a1a", "accent": "#ffe23a", "shape": "beast" }
     }
   ]
 }

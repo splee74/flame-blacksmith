@@ -1,182 +1,153 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
+import { equipItem } from '../js/core/equipment.js';
 import {
-  claimHunt,
-  getEquippedAttack,
-  goldPerSecond,
-  HUNT_REJECT,
-  isIdleCapped,
-  killsPerSecond,
-  moveZone,
-  pendingGold,
-  settleHunt,
-  validateHuntConfig,
+  challengeBoss, claimHunt, HUNT_REJECT, isIdleCapped, isZoneUnlocked, moveZone, pendingHunt, rollDrops, settleHunt, zoneFight,
 } from '../js/core/hunt.js';
+import { binomial } from '../js/core/random.js';
 import { createDefaultState } from '../js/core/state.js';
-import { BUSY, GameController } from '../js/game/controller.js';
-import { LocalGameService } from '../js/services/gameService.js';
-import { SaveStore } from '../js/services/storage.js';
-import { fixedRng, loadBalance, loadRates, MemoryStorage } from './helpers.js';
+import { giveItem, loadData, seededRng } from './helpers.js';
 
-const balance = loadBalance();
-const rates = loadRates();
-const ctx = { balance };
-const hunt = balance.hunt;
-const zone = (id) => hunt.zones.find((z) => z.id === id);
+const data = loadData();
 const T0 = 1_700_000_000_000;
-const MIN = 60_000;
-const HOUR = 3_600_000;
+const H = 3600 * 1000;
+const started = () => ({ ...createDefaultState(data), hunt: { ...createDefaultState(data).hunt, lastSettleAt: T0 } });
+const zone0 = data.hunt.zones[0];
 
-/** 장검 +level, 사냥 시작 시각 T0 */
-const state = (level = 0, over = {}) => {
-  const s = createDefaultState(balance);
-  return {
-    ...s,
-    weapons: { longsword: { level, bestLevel: level } },
-    hunt: { ...s.hunt, lastSettleAt: T0 },
-    ...over,
-  };
-};
-
-describe('사냥 데이터', () => {
-  test('hunt.json 검증 통과, 사냥터는 권장 공격력 오름차순', () => {
-    assert.equal(validateHuntConfig(hunt), true);
-    for (let i = 1; i < hunt.zones.length; i++) {
-      assert.ok(hunt.zones[i].requiredAttack > hunt.zones[i - 1].requiredAttack);
-      const eff = (z) => z.goldPerKill / z.monsterHp;
-      assert.ok(eff(hunt.zones[i]) >= eff(hunt.zones[i - 1]), '상위 사냥터일수록 HP 대비 보상이 같거나 높다');
-    }
-    assert.equal(hunt.zones[0].requiredAttack, 0, '첫 사냥터는 누구나 입장');
-  });
-});
-
-describe('사냥 계산', () => {
-  test('초당 골드 = min(공격력/HP, 1/최소처치시간) × 처치 보상', () => {
-    const z = zone('goblin_forest'); // HP 500, 6G, 최소 2초
-    const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≈ ${b}`);
-    near(killsPerSecond(100, z, hunt), 0.2);
-    near(goldPerSecond(100, z, hunt), 1.2);
-    near(killsPerSecond(1e9, z, hunt), 0.5); // 최소 처치 시간 제한
-    near(goldPerSecond(1e9, z, hunt), 3);
+describe('자동 사냥 (시간 기반)', () => {
+  test('보상 = 처치 수 × 처치당 골드, 처치 시간은 전투 결과로 정한다', () => {
+    const s = started();
+    const f = zoneFight(s, data, zone0);
+    assert.ok(f.win);
+    const p = pendingHunt(s, T0 + H, data);
+    assert.ok(Math.abs(p.kills - 3600 * f.killsPerSecond) < 1e-6);
+    assert.equal(p.gold, Math.floor(p.kills * zone0.goldPerKill));
   });
 
-  test('밸런스 기준: 시작 무기로 사냥 1시간 ≈ +0 강화 10~20회분', () => {
-    const perHour = goldPerSecond(100, zone('goblin_forest'), hunt) * 3600;
-    const attempts = perHour / 300;
-    assert.ok(attempts >= 10 && attempts <= 20, `${attempts}회`);
+  test('이길 수 없는 사냥터에서는 보상이 쌓이지 않는다', () => {
+    const s = { ...started(), hunt: { ...started().hunt, zoneId: data.hunt.zones[5].id } };
+    assert.equal(zoneFight(s, data, data.hunt.zones[5]).win, false);
+    assert.equal(pendingHunt(s, T0 + H, data).gold, 0);
   });
 
-  test('장착 무기 공격력이 사냥에 쓰인다', () => {
-    assert.equal(getEquippedAttack(state(0), balance), 100);
-    assert.equal(getEquippedAttack(state(10), balance), Math.floor(100 * 1.12 ** 10));
+  test('최대 8시간까지만 쌓인다', () => {
+    const s = started();
+    assert.equal(pendingHunt(s, T0 + 8 * H, data).gold, pendingHunt(s, T0 + 30 * H, data).gold);
+    assert.ok(isIdleCapped(s, T0 + 8 * H, data));
   });
 
-  test('10분 경과 시 보상 = 1.2G/s × 600s', () => {
-    assert.equal(pendingGold(state(0), T0 + 10 * MIN, ctx), 720);
+  test('시계가 뒤로 가면 보상 없음', () => {
+    assert.equal(pendingHunt(started(), T0 - H, data).gold, 0);
   });
 
-  test('최대 누적 시간(8시간)을 넘으면 더 쌓이지 않는다', () => {
-    const s = state(0);
-    const cap = 34560; // 1.2G/s × 8시간
-    assert.equal(pendingGold(s, T0 + 8 * HOUR, ctx), cap);
-    assert.equal(pendingGold(s, T0 + 30 * HOUR, ctx), cap);
-    assert.equal(isIdleCapped(s, T0 + 8 * HOUR, hunt), true);
-    assert.equal(isIdleCapped(s, T0 + 7 * HOUR, hunt), false);
+  test('정산 후 장비가 바뀌어도 지난 시간 보상은 그대로', async () => {
+    let s = settleHunt(started(), T0 + H, data);
+    const banked = s.hunt.banked;
+    const g = await giveItem(s, data, 'sword_t3');
+    s = equipItem(g.state, data, g.uid, 'mainHand').state;
+    assert.equal(pendingHunt(s, T0 + H, data).gold, banked);
   });
 
-  test('시계가 뒤로 가거나 시작 전(lastSettleAt=0)이면 보상 0', () => {
-    assert.equal(pendingGold(state(0), T0 - HOUR, ctx), 0);
-    const notStarted = state(0, { hunt: { zoneId: 'goblin_forest', lastSettleAt: 0, banked: 0 } });
-    assert.equal(pendingGold(notStarted, T0, ctx), 0);
-  });
-
-  test('정산 후 강화해도 지난 시간에는 이전 공격력이 적용된다', () => {
-    const s = settleHunt(state(0), T0 + 10 * MIN, ctx); // 720 정산
-    assert.equal(s.hunt.banked, 720);
-    const stronger = { ...s, weapons: { longsword: { level: 10, bestLevel: 10 } } };
-    const atk = getEquippedAttack(stronger, balance);
-    const expected = 720 + Math.floor(goldPerSecond(atk, zone('goblin_forest'), hunt) * 60);
-    assert.equal(pendingGold(stronger, T0 + 11 * MIN, ctx), expected);
-  });
-
-  test('보상 받기: 골드 증가, banked 초기화, 누적 통계', () => {
-    const r = claimHunt(state(0, { gold: 1000 }), T0 + 10 * MIN, ctx);
-    assert.equal(r.ok, true);
-    assert.equal(r.amount, 720);
-    assert.equal(r.state.gold, 1720);
+  test('받기: 골드 + 처치 수만큼의 드랍, 소수 처치는 남는다', () => {
+    const s = started();
+    const r = claimHunt(s, data, T0 + 2 * H, seededRng(1));
+    assert.ok(r.ok);
+    assert.equal(r.state.gold, s.gold + r.gold);
+    assert.ok(r.kills > 0);
+    assert.ok((r.state.hunt.bankedKills[zone0.id] ?? 0) < 1);
     assert.equal(r.state.hunt.banked, 0);
-    assert.equal(r.state.hunt.lastSettleAt, T0 + 10 * MIN);
-    assert.equal(r.state.stats.huntGold, 720);
-    assert.equal(claimHunt(r.state, T0 + 10 * MIN, ctx).reason, HUNT_REJECT.NOTHING_TO_CLAIM, '바로 다시 받으면 0');
+    assert.equal(r.state.stats.kills, r.kills);
+    assert.ok(Object.keys(r.materials).length > 0, '재료 드랍');
   });
 
-  test('사냥터 이동: 공격력 부족 시 거부, 이동 시 이전 보상 정산', () => {
-    assert.equal(moveZone(state(0), 'wolf_canyon', T0, ctx).reason, HUNT_REJECT.LOCKED);
-    assert.equal(moveZone(state(0), 'nowhere', T0, ctx).reason, HUNT_REJECT.UNKNOWN_ZONE);
-    const strong = state(20); // 공격력 9646 ≥ 800
-    const r = moveZone(strong, 'wolf_canyon', T0 + 10 * MIN, ctx);
-    assert.equal(r.ok, true);
-    assert.equal(r.state.hunt.zoneId, 'wolf_canyon');
-    assert.equal(r.state.hunt.banked, pendingGold(strong, T0 + 10 * MIN, ctx));
+  test('받을 것이 없으면 거절', () => {
+    assert.equal(claimHunt(started(), data, T0, seededRng(1)).reason, HUNT_REJECT.NOTHING_TO_CLAIM);
+  });
+
+  test('같은 시각에 두 번 받으면 두 번째는 거절 (중복 지급 없음)', () => {
+    const r1 = claimHunt(started(), data, T0 + H, seededRng(1));
+    const r2 = claimHunt(r1.state, data, T0 + H, seededRng(2));
+    assert.equal(r2.ok, false);
   });
 });
 
-describe('컨트롤러 - 사냥', () => {
-  function make({ now, mem = new MemoryStorage(), dev = false } = {}) {
-    let t = now ?? T0;
-    const clock = { now: () => t, advance: (ms) => (t += ms) };
-    const service = new LocalGameService({ balance, rates, rng: fixedRng(0) });
-    const c = new GameController({ balance, rates, store: new SaveStore(mem, balance), service, now: clock.now, devEnabled: dev });
-    c.init();
-    return { c, clock, mem };
-  }
-
-  test('첫 실행 시 지금부터 사냥 시작 (과거 보상 없음)', () => {
-    const { c } = make();
-    assert.equal(c.state.hunt.lastSettleAt, T0);
-    assert.equal(c.getHuntView().pending, 0);
+describe('드랍 테이블', () => {
+  test('시드가 같으면 같은 드랍', () => {
+    const s = started();
+    assert.deepEqual(rollDrops(s, data, zone0, 5000, seededRng(4)), rollDrops(s, data, zone0, 5000, seededRng(4)));
   });
 
-  test('앱을 닫았다 열어도(새로고침) 경과 시간만큼 보상이 쌓여 있다', () => {
-    const mem = new MemoryStorage();
-    make({ mem });
-    const { c } = make({ mem, now: T0 + 30 * MIN });
-    assert.equal(c.getHuntView().pending, 2160);
+  test('드랍 장비는 그 사냥터 단계의 장비', () => {
+    const d = rollDrops(started(), data, data.hunt.zones[2], 20000, seededRng(4));
+    assert.ok(d.equipment.length > 0);
+    for (const e of d.equipment) assert.equal(data.templates[e.templateId].tier, data.hunt.zones[2].drops.equipment.tier);
   });
 
-  test('보상 받기 연타 시 1회만 지급', async () => {
-    const { c, clock } = make();
-    clock.advance(10 * MIN);
-    const gold = c.state.gold;
-    const results = await Promise.all([c.claimHunt(), c.claimHunt(), c.claimHunt()]);
-    assert.equal(results.filter((r) => r.ok).length, 1);
-    assert.equal(results.filter((r) => r.reason === BUSY).length, 2);
-    assert.equal(c.state.gold, gold + 720);
+  test('재료 드랍 기댓값이 설정과 맞다 (표준편차 4배 이내)', () => {
+    const kills = 200000;
+    const d = rollDrops(started(), data, zone0, kills, seededRng(11));
+    for (const m of zone0.drops.materials) {
+      const hits = kills * m.chance;
+      const expected = hits * (m.min + m.max) / 2;
+      const tolerance = 4 * Math.sqrt(hits) * m.max;
+      assert.ok(Math.abs((d.materials[m.id] ?? 0) - expected) < tolerance, `${m.id}: ${d.materials[m.id]} vs ${expected}`);
+    }
   });
 
-  test('강화 성공 직전까지의 보상은 이전 공격력으로 정산된다', async () => {
-    const { c, clock } = make();
-    clock.advance(10 * MIN);
-    await c.enhance(); // +0 → +1 (공격력 100 → 112)
-    assert.equal(c.state.hunt.banked, 720);
-    assert.equal(c.state.hunt.lastSettleAt, T0 + 10 * MIN);
-    clock.advance(10 * MIN);
-    assert.equal(c.getHuntView().pending, 720 + Math.floor(goldPerSecond(112, zone('goblin_forest'), hunt) * 600));
+  test('도안은 미보유 도안만, 같은 도안은 한 번만', () => {
+    const z = data.hunt.zones[0];
+    const d = rollDrops(started(), data, z, 2_000_000, seededRng(3));
+    assert.equal(new Set(d.blueprints).size, d.blueprints.length);
+    for (const b of d.blueprints) assert.equal(data.templates[b].tier, z.drops.blueprint.tier);
   });
 
-  test('getHuntView: 사냥터 목록, 잠김 여부, 분당 골드', () => {
-    const { c } = make();
-    const v = c.getHuntView();
-    assert.equal(v.zone.id, 'goblin_forest');
-    assert.equal(v.zones.length, hunt.zones.length);
-    assert.equal(v.zones[0].unlocked, true);
-    assert.equal(v.zones[1].unlocked, false);
-    assert.equal(v.zones[0].goldPerMinute, 72);
+  test('이항분포 표본의 평균이 n·p 에 가깝다', () => {
+    const rng = seededRng(8);
+    for (const [n, p] of [[30, 0.3], [1000, 0.004], [100000, 0.1]]) {
+      let sum = 0;
+      for (let i = 0; i < 2000; i++) sum += binomial(rng, n, p);
+      assert.ok(Math.abs(sum / 2000 - n * p) / (n * p) < 0.05, `${n},${p}`);
+    }
   });
 
-  test('개발자: 사냥 시간 경과 시뮬레이션', () => {
-    const { c } = make({ dev: true });
-    c.devPassHuntTime(2);
-    assert.equal(c.getHuntView().pending, 8640);
+  test('자동 분해 설정 이하 희귀도는 받자마자 재료로 바뀐다', () => {
+    const s = { ...started(), settings: { autoDismantleBelow: 7 } };
+    const r = claimHunt(s, data, T0 + 8 * H, seededRng(5));
+    assert.ok(r.autoDismantled > 0);
+    assert.equal(r.items.length, 0);
+    assert.equal(Object.keys(r.state.items).length, 1);
+  });
+
+  test('사냥터마다 처치 수가 따로 쌓여, 낮은 사냥터 처치로 높은 사냥터 드랍을 받을 수 없다', () => {
+    let s = { ...started(), hunt: { ...started().hunt, bossCleared: [zone0.id] } };
+    s = moveZone(s, data, data.hunt.zones[1].id, T0 + H).state;
+    assert.ok(s.hunt.bankedKills[zone0.id] > 0);
+    assert.equal(s.hunt.bankedKills[data.hunt.zones[1].id] ?? 0, 0);
+  });
+});
+
+describe('사냥터 개방 / 보스', () => {
+  test('다음 사냥터는 이전 보스를 잡아야 열린다', () => {
+    const s = started();
+    assert.ok(isZoneUnlocked(s, data, zone0.id));
+    assert.equal(isZoneUnlocked(s, data, data.hunt.zones[1].id), false);
+    assert.equal(moveZone(s, data, data.hunt.zones[1].id, T0).reason, HUNT_REJECT.LOCKED);
+  });
+
+  test('보스에게 지면 재도전 대기, 이기면 보상과 다음 사냥터 개방 (한 번만)', async () => {
+    let s = started();
+    const lose = challengeBoss(s, data, zone0.id, T0, seededRng(1));
+    assert.ok(lose.ok && !lose.win);
+    assert.equal(challengeBoss(lose.state, data, zone0.id, T0 + 1000, seededRng(1)).reason, HUNT_REJECT.RETRY_WAIT);
+
+    // 강한 장비로 이긴다
+    const g = await giveItem(s, data, 'sword_t3', { rarity: 'legendary', enhance: 30 });
+    s = equipItem(g.state, data, g.uid, 'mainHand').state;
+    const win = challengeBoss(s, data, zone0.id, T0, seededRng(1));
+    assert.ok(win.win, JSON.stringify(win.battle));
+    assert.ok(isZoneUnlocked(win.state, data, data.hunt.zones[1].id));
+    assert.equal(win.state.gold, s.gold + zone0.boss.firstClear.gold);
+    for (const b of zone0.boss.firstClear.blueprints) assert.ok(win.state.blueprints.includes(b));
+    assert.equal(challengeBoss(win.state, data, zone0.id, T0, seededRng(1)).reason, HUNT_REJECT.ALREADY_CLEARED);
   });
 });

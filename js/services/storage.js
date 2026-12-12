@@ -41,7 +41,7 @@ export function encodeSave(state, now = Date.now()) {
 }
 
 /** 저장 문자열을 해석. 실패 시 null. */
-export function decodeSave(raw, balance) {
+export function decodeSave(raw, data) {
   if (typeof raw !== 'string' || raw.length === 0) return null;
   let env;
   try {
@@ -51,11 +51,11 @@ export function decodeSave(raw, balance) {
   }
   if (!env || typeof env !== 'object' || !Number.isInteger(env.v) || env.data === undefined) return null;
   if (checksum(JSON.stringify(env.data)) !== env.checksum) return null;
-  let data = env.data;
+  let payload = env.data;
   const notes = [];
   if (env.v < SAVE_VERSION) {
     try {
-      data = migrate(data, env.v);
+      payload = migrate(payload, env.v);
       notes.push(`migrated v${env.v}→v${SAVE_VERSION}`);
     } catch {
       return null;
@@ -63,15 +63,15 @@ export function decodeSave(raw, balance) {
   } else if (env.v > SAVE_VERSION) {
     notes.push(`newer save version v${env.v}`);
   }
-  const { state, repaired } = sanitizeState(data, balance);
+  const { state, repaired } = sanitizeState(payload, data);
   return { state, repaired, notes, savedAt: env.savedAt };
 }
 
 export class SaveStore {
   /** @param {Storage|null} backend localStorage 호환 객체 */
-  constructor(backend, balance) {
+  constructor(backend, data) {
     this.backend = backend;
-    this.balance = balance;
+    this.data = data;
   }
 
   _get(key) {
@@ -91,7 +91,7 @@ export class SaveStore {
    */
   load() {
     const mainRaw = this._get(STORAGE_KEYS.main);
-    const main = decodeSave(mainRaw, this.balance);
+    const main = decodeSave(mainRaw, this.data);
     if (main) return { ...main, source: 'main', corrupted: false };
 
     const corrupted = mainRaw !== null;
@@ -102,7 +102,7 @@ export class SaveStore {
         /* 무시 */
       }
     }
-    const backup = decodeSave(this._get(STORAGE_KEYS.backup), this.balance);
+    const backup = decodeSave(this._get(STORAGE_KEYS.backup), this.data);
     if (backup) return { ...backup, source: 'backup', corrupted };
 
     return { state: null, source: 'none', repaired: [], notes: [], corrupted };
@@ -113,7 +113,7 @@ export class SaveStore {
     if (!this.backend) return false;
     try {
       const prev = this._get(STORAGE_KEYS.main);
-      if (prev && decodeSave(prev, this.balance)) this._set(STORAGE_KEYS.backup, prev);
+      if (prev && decodeSave(prev, this.data)) this._set(STORAGE_KEYS.backup, prev);
       this._set(STORAGE_KEYS.main, encodeSave(state));
       return true;
     } catch {

@@ -1,22 +1,24 @@
 import { readFileSync } from 'node:fs';
+import { buildGameData } from '../js/core/data.js';
+import { seededRng } from '../js/core/random.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
 
-/** 실제 게임과 같이 hunt.json 을 balance.hunt 로 붙여서 반환 */
-export const loadBalance = () => ({ ...load('balance.json'), hunt: load('hunt.json') });
-export const loadRates = () => load('enhance_rates.json');
-
-/** 재현 가능한 난수 (mulberry32) */
-export function seededRng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+export function loadRaw() {
+  return {
+    balance: load('balance.json'),
+    items: load('items.json'),
+    options: load('options.json'),
+    combat: load('combat.json'),
+    rates: load('enhance_rates.json'),
+    hunt: load('hunt.json'),
   };
 }
+
+/** 실제 게임과 같은 GameData */
+export const loadData = () => buildGameData(loadRaw());
+
+export { seededRng };
 
 /** 고정 값 순서대로 반환하는 난수 */
 export function fixedRng(...values) {
@@ -40,4 +42,22 @@ export class MemoryStorage {
   removeItem(k) {
     this.map.delete(k);
   }
+}
+
+let reqSeq = 0;
+/** 테스트용 요청 객체 */
+export const req = (type, payload = {}) => ({ type, requestId: `t${++reqSeq}`, payload });
+
+/**
+ * 테스트용 장비 지급 (가방에 넣는다). 옵션 없이 만들고 싶으면 options: [] 를 넘긴다.
+ * @returns {{state, uid}}
+ */
+export async function giveItem(state, data, templateId, { rarity = 'common', enhance = 0, options, locked = false, damaged = false, pity } = {}) {
+  const { createItem } = await import('../js/core/items.js');
+  const uid = `e${state.nextUid}`;
+  let item = createItem(data, { templateId, rarityIdx: data.rarityIndex[rarity], uid, now: 1, source: 'test' }, seededRng(state.nextUid));
+  item = { ...item, enhance, bestEnhance: enhance, locked, damaged };
+  if (options) item.options = options;
+  if (pity) item.pity = pity;
+  return { uid, state: { ...state, nextUid: state.nextUid + 1, items: { ...state.items, [uid]: item } } };
 }

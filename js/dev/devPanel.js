@@ -30,7 +30,13 @@ export function mountDevPanel(controller, toast) {
         <button type="button" data-gold="10000000000">+100억</button>
       </div>
     </div>
-    <div class="dev-row"><span class="dev-label">강화 단계<br/><small>(장착 무기)</small></span>
+    <div class="dev-row"><span class="dev-label">재료</span>
+      <div class="dev-btns">
+        <button type="button" data-act="mats">모든 재료 +100</button>
+        <button type="button" data-act="unlock">도안·사냥터 전부 열기</button>
+      </div>
+    </div>
+    <div class="dev-row"><span class="dev-label">강화 단계<br/><small>(대장간 대상)</small></span>
       <div class="dev-btns">
         <input type="number" min="0" max="100" step="1" inputmode="numeric" data-input="level" />
         <button type="button" data-act="set-level">적용</button>
@@ -71,16 +77,18 @@ export function mountDevPanel(controller, toast) {
   const statsOut = panel.querySelector('[data-out="stats"]');
 
   const refresh = () => {
-    const v = controller.getView();
-    if (document.activeElement !== levelInput) levelInput.value = String(v.level);
-    if (document.activeElement !== smithInput) smithInput.value = String(v.smithLevel);
-    const s = v.stats;
+    const f = controller.getForge();
+    const top = controller.getTopBar();
+    if (document.activeElement !== levelInput) levelInput.value = String(f?.enhance ?? 0);
+    levelInput.max = String(f?.maxEnhance ?? 100);
+    if (document.activeElement !== smithInput) smithInput.value = String(top.smithLevel);
+    const s = controller.state.stats;
     statsOut.textContent = `시도 ${formatNumber(s.attempts)} · 성공 ${formatNumber(s.successes)} · 하락 ${formatNumber(s.downgrades)} · 최고 +${s.highestLevel}`;
   };
   controller.subscribe(refresh);
   refresh();
 
-  const busyMsg = () => toast('강화 진행 중에는 변경할 수 없습니다.');
+  const busyMsg = () => toast('처리 중에는 변경할 수 없습니다.');
 
   toggle.addEventListener('click', () => {
     panel.hidden = !panel.hidden;
@@ -101,20 +109,28 @@ export function mountDevPanel(controller, toast) {
       return;
     }
     switch (btn.dataset.act) {
+      case 'mats':
+        if (controller.devAddMaterials(100)) toast('모든 재료 +100');
+        else busyMsg();
+        break;
+      case 'unlock':
+        if (controller.devUnlockAll()) toast('모든 도안과 사냥터를 열었습니다.');
+        else busyMsg();
+        break;
       case 'close':
         panel.hidden = true;
         break;
       case 'set-level': {
         const lv = Number(levelInput.value);
         if (!Number.isFinite(lv)) return toast('숫자를 입력하세요.');
-        if (controller.devSetLevel(lv)) toast(`강화 단계 +${controller.getView().level} 로 변경`);
+        if (controller.devSetLevel(lv)) toast(`강화 단계 +${controller.getForge()?.enhance ?? 0} 로 변경`);
         else busyMsg();
         break;
       }
       case 'set-smith': {
         const lv = Number(smithInput.value);
         if (!Number.isFinite(lv)) return toast('숫자를 입력하세요.');
-        if (controller.devSetSmithLevel(lv)) toast(`대장장이 Lv.${controller.getView().smithLevel} 로 변경`);
+        if (controller.devSetSmithLevel(lv)) toast(`대장장이 Lv.${controller.getTopBar().smithLevel} 로 변경`);
         else busyMsg();
         break;
       }

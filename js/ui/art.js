@@ -159,6 +159,27 @@ function spearSvg(gemColor) {
   return svgWrap(defs, body);
 }
 
+function bowSvg(gemColor) {
+  const wood = nextId('bow');
+  const guard = nextId('guard');
+  const defs = hGrad(wood, ['#3a2010', '#9a6a3a', '#3a2010']) + vGrad(guard, GOLD);
+  const body = `
+  <path d="M70 10 C20 70 20 290 70 350" stroke="url(#${wood})" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M70 10 C26 70 26 290 70 350" stroke="#ffd9a0" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+  <path d="M70 12 L70 348" stroke="#e8e2d0" stroke-width="1.6"/>
+  <rect x="24" y="158" width="16" height="44" rx="4" fill="url(#${guard})" stroke="#4a2f08" stroke-width="1.2"/>
+  ${gem(32, 180, 5.5, gemColor)}
+  <path d="M66 6 L74 6 L70 16 Z M66 354 L74 354 L70 344 Z" fill="url(#${guard})"/>`;
+  return svgWrap(defs, body);
+}
+
+function daggerSvg(gemColor) {
+  return straightSword(gemColor, { bladeWidth: 18, tipLen: 26, guardHalf: 30 }).replace(
+    'class="art-weapon"',
+    'class="art-weapon art-dagger"',
+  );
+}
+
 const WEAPON_ART = {
   longsword: longswordSvg,
   battleaxe: battleaxeSvg,
@@ -166,7 +187,52 @@ const WEAPON_ART = {
   greatsword: greatswordSvg,
   runeblade: runebladeSvg,
   dragonfang: dragonfangSvg,
+  bow: bowSvg,
+  dagger: daggerSvg,
 };
+
+// ── 장비 아이콘 (정사각형 viewBox 0 0 48 48, 글자 없음). color = 희귀도 색 ──
+
+const ICON_SHAPES = {
+  longsword: 'M33 7l8 0 0 8-17 17-8-8zM14 26l8 8-3 3-2-2-5 5-3-3 5-5-2-2z',
+  greatsword: 'M31 5l12 0 0 12-18 18-12-12zM11 25l12 12-3 3-2-2-6 6-3-3 6-6-2-2z',
+  runeblade: 'M33 7l8 0 0 8-17 17-8-8zM14 26l8 8-3 3-2-2-5 5-3-3 5-5-2-2zM30 14l2 2-4 4-2-2z',
+  dragonfang: 'M40 6c-2 9-8 17-16 24l-6-6c7-8 14-15 22-18zM14 26l8 8-3 3-2-2-5 5-3-3 5-5-2-2z',
+  battleaxe: 'M10 40l20-20 3 3-20 20zM26 8c8 0 14 6 14 14l-6 2-10-10z',
+  spear: 'M41 7l-3 11-5-1-1-5zM8 40l24-24 2 2-24 24z',
+  bow: 'M12 6c18 4 30 16 30 30l-4 0C38 24 28 14 12 10zM12 8l28 28',
+  dagger: 'M32 10l6 0 0 6-12 12-6-6zM16 26l6 6-3 3-2-2-4 4-2-2 4-4-2-2z',
+  shield: 'M24 5l16 6c0 14-5 25-16 32C13 36 8 25 8 11z',
+  tome: 'M10 8h22a4 4 0 0 1 4 4v28H14a4 4 0 0 1-4-4zM14 36h22M18 14h12M18 20h10',
+  quiver: 'M16 12h14l-2 30h-10zM18 12l-4-7M23 12l0-8M28 12l4-7',
+  helmet: 'M8 28c0-11 7-19 16-19s16 8 16 19v6H30v-6h-12v6H8z',
+  armor: 'M14 8l6 3h8l6-3 8 7-5 7v18H15V22l-5-7z',
+  gloves: 'M14 42V24l-4-8 3-2 4 6V10h3v10h2V8h3v12h2V10h3v12l4-4 3 2-7 12v10z',
+  boots: 'M14 6h12v22l12 6v8H10v-8l4-4z',
+  belt: 'M5 20h38v8H5zM20 18h8v12h-8zM23 22h2v4h-2z',
+  ring: 'M24 18a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM24 22a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM19 8h10l3 6-8 6-8-6z',
+  necklace: 'M10 8c0 14 6 22 14 22s14-8 14-22M24 30l5 7-5 6-5-6z',
+};
+
+function itemIconSvg(art, color) {
+  const d = ICON_SHAPES[art] ?? ICON_SHAPES.longsword;
+  const g = nextId('ig');
+  return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="art-item"><defs>${vGrad(g, ['#f4f8fb', '#aeb8c2', '#59626c'])}</defs>
+  <path d="${d}" fill="url(#${g})" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" fill-rule="evenodd"/></svg>`;
+}
+
+function materialSvg(color) {
+  return `<svg viewBox="0 0 48 48" class="art-item"><path d="M14 10h20l8 12-18 18L6 22z" fill="${color}" stroke="#1a1008" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M6 22h36M14 10l10 30 10-30" stroke="#fff" stroke-opacity="0.45" stroke-width="1.3" fill="none"/></svg>`;
+}
+
+function characterSvg() {
+  return `<svg viewBox="0 0 200 320" class="art-character" aria-hidden="true">
+  <defs>${vGrad('chr', ['#3a2a1c', '#1c130c'])}</defs>
+  <circle cx="100" cy="52" r="30" fill="url(#chr)" stroke="#6b4a22" stroke-width="2"/>
+  <path d="M58 96 Q100 80 142 96 L156 190 L130 196 L128 300 L106 300 L100 214 L94 300 L72 300 L70 196 L44 190 Z" fill="url(#chr)" stroke="#6b4a22" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`;
+}
 
 // ── 사냥터 몬스터 (임시 그래픽, viewBox 0 0 200 200, 글자 없음) ──
 
@@ -267,6 +333,7 @@ const NAV_PATHS = {
   hunt: 'M5 3l9 9M19 3l-9 9M4 15l5 5M20 15l-5 5M7 18l-3 3M17 18l3 3',
   bag: 'M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2',
   codex: 'M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4zM5 18a2 2 0 0 1 2-2h11M9 8h5',
+  equip: 'M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6zM9 11h6M12 8v8',
   rank: 'M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z',
   hammer: 'M13 3l7 7-3 3-7-7zM11.5 8.5L3 17l3 3 8.5-8.5',
 };
@@ -294,12 +361,30 @@ function imgTag(src, cls) {
   return `<img src="${safe}" alt="" class="${cls}" draggable="false" />`;
 }
 
-/** 무기 그래픽: 에셋 경로가 있으면 이미지, 없으면 임시 SVG */
-export function weaponArt(weaponId, gemColor) {
-  const src = assetSrc('weapons', weaponId);
+/** 대장간 무대용 세로 그래픽. 세로 그래픽이 없는 장비는 null (정사각 아이콘을 쓴다) */
+export function forgeArt(art, gemColor) {
+  const src = assetSrc('weapons', art);
   if (src) return imgTag(src, 'art-weapon');
-  const fn = WEAPON_ART[weaponId] ?? longswordSvg;
-  return fn(gemColor);
+  const fn = WEAPON_ART[art];
+  return fn ? fn(gemColor) : null;
+}
+
+/** 장비 아이콘 (가방/장비창/도감). 이미지 경로가 있으면 이미지 */
+export function itemArt(art, color) {
+  const src = assetSrc('items', art);
+  if (src) return imgTag(src, 'art-item');
+  return itemIconSvg(art, color);
+}
+
+export function materialArt(id, color) {
+  const src = assetSrc('materials', id);
+  if (src) return imgTag(src, 'art-item');
+  return materialSvg(color);
+}
+
+export function characterArt() {
+  const src = assetSrc('props', 'character');
+  return src ? imgTag(src, 'art-character') : characterSvg();
 }
 
 export function anvilArt() {

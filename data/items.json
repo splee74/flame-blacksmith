@@ -1,0 +1,218 @@
+{
+  "_comment": "장비 정의. families × tiers 로 템플릿(templateId = family_tN)이 만들어진다. names 의 null 은 그 단계에 템플릿이 없다는 뜻. 기본 능력치는 1단계 기준이며 flat 능력치만 tiers[].statMult 와 희귀도 배율을 곱한다 (퍼센트 능력치는 고정).",
+
+  "slots": [
+    { "id": "mainHand", "name": "주무기",   "accepts": "mainHand" },
+    { "id": "offHand",  "name": "보조장비", "accepts": "offHand" },
+    { "id": "helmet",   "name": "투구",     "accepts": "helmet" },
+    { "id": "armor",    "name": "갑옷",     "accepts": "armor" },
+    { "id": "gloves",   "name": "장갑",     "accepts": "gloves" },
+    { "id": "boots",    "name": "신발",     "accepts": "boots" },
+    { "id": "ring1",    "name": "반지 1",   "accepts": "ring" },
+    { "id": "ring2",    "name": "반지 2",   "accepts": "ring" },
+    { "id": "necklace", "name": "목걸이",   "accepts": "necklace" },
+    { "id": "belt",     "name": "허리띠",   "accepts": "belt" }
+  ],
+
+  "_types_comment": "장비 유형 → 강화 분류(enhance_rates.json 의 categories). belt 는 방어구로 분류했다.",
+  "types": {
+    "mainHand": { "name": "주무기",   "category": "mainHand" },
+    "offHand":  { "name": "보조장비", "category": "gear" },
+    "helmet":   { "name": "투구",     "category": "gear" },
+    "armor":    { "name": "갑옷",     "category": "gear" },
+    "gloves":   { "name": "장갑",     "category": "gear" },
+    "boots":    { "name": "신발",     "category": "gear" },
+    "belt":     { "name": "허리띠",   "category": "gear" },
+    "ring":     { "name": "반지",     "category": "accessory" },
+    "necklace": { "name": "목걸이",   "category": "accessory" }
+  },
+
+  "_weaponTypes_comment": "occupiesOffHand: 양손 무기(보조장비 슬롯 차지). offHandAllowed: 함께 쓸 수 있는 보조장비 종류. attackInterval: 공격 1회에 걸리는 초.",
+  "weaponTypes": {
+    "sword":      { "name": "한손검",   "attackInterval": 1.0,  "occupiesOffHand": false, "offHandAllowed": ["shield", "offWeapon", "tome"] },
+    "axe":        { "name": "한손 도끼", "attackInterval": 1.1, "occupiesOffHand": false, "offHandAllowed": ["shield", "offWeapon", "tome"] },
+    "greatsword": { "name": "양손검",   "attackInterval": 1.4,  "occupiesOffHand": true,  "offHandAllowed": [] },
+    "spear":      { "name": "창",       "attackInterval": 1.25, "occupiesOffHand": true,  "offHandAllowed": [] },
+    "bow":        { "name": "활",       "attackInterval": 0.9,  "occupiesOffHand": false, "offHandAllowed": ["quiver"] },
+    "dagger":     { "name": "단검",     "attackInterval": 0.8,  "occupiesOffHand": false, "offHandAllowed": [] }
+  },
+  "_offHandKinds_comment": "보조장비 종류. withoutMainHand: 주무기가 없을 때 장착 가능 여부.",
+  "offHandKinds": {
+    "shield":    { "name": "방패",     "withoutMainHand": true },
+    "offWeapon": { "name": "보조 무기", "withoutMainHand": true },
+    "tome":      { "name": "마도서",   "withoutMainHand": true },
+    "quiver":    { "name": "화살통",   "withoutMainHand": false }
+  },
+
+  "rarities": [
+    { "id": "common",       "name": "일반", "color": "#b8b0a2", "statMult": 1.0,  "optionCount": 0, "unique": false },
+    { "id": "uncommon",     "name": "고급", "color": "#6fcf6a", "statMult": 1.1,  "optionCount": 1, "unique": false },
+    { "id": "rare",         "name": "희귀", "color": "#4fa8ff", "statMult": 1.22, "optionCount": 2, "unique": false },
+    { "id": "epic",         "name": "영웅", "color": "#b46cff", "statMult": 1.36, "optionCount": 3, "unique": false },
+    { "id": "legendary",    "name": "전설", "color": "#ffb02e", "statMult": 1.52, "optionCount": 4, "unique": false },
+    { "id": "mythic",       "name": "신화", "color": "#ff5a4a", "statMult": 1.7,  "optionCount": 4, "unique": true },
+    { "id": "transcendent", "name": "초월", "color": "#fff3b0", "statMult": 1.9,  "optionCount": 5, "unique": true },
+    { "id": "divine",       "name": "신급", "color": "#7af0ff", "statMult": 2.15, "optionCount": 5, "unique": true }
+  ],
+
+  "tiers": [
+    { "tier": 1, "itemLevel": 1,  "statMult": 1,   "smithLevel": 1,  "craftGold": 2000,      "craftMaterial": 5,   "craftEssence": 0 },
+    { "tier": 2, "itemLevel": 10, "statMult": 2.4, "smithLevel": 6,  "craftGold": 30000,     "craftMaterial": 15,  "craftEssence": 20 },
+    { "tier": 3, "itemLevel": 20, "statMult": 5.5, "smithLevel": 14, "craftGold": 300000,    "craftMaterial": 30,  "craftEssence": 80 },
+    { "tier": 4, "itemLevel": 35, "statMult": 12,  "smithLevel": 24, "craftGold": 2500000,   "craftMaterial": 50,  "craftEssence": 250 },
+    { "tier": 5, "itemLevel": 50, "statMult": 26,  "smithLevel": 36, "craftGold": 20000000,  "craftMaterial": 80,  "craftEssence": 700 },
+    { "tier": 6, "itemLevel": 70, "statMult": 56,  "smithLevel": 50, "craftGold": 150000000, "craftMaterial": 120, "craftEssence": 2000 }
+  ],
+
+  "_families_comment": "baseStats 의 첫 항목이 주능력치(강화로 증가). craftMult: 제작 비용 배율. art: 임시 그래픽 키 (단계별 배열 또는 문자열).",
+  "families": {
+    "sword": {
+      "type": "mainHand", "weaponType": "sword", "craftMult": 1.5,
+      "names": ["장검", "철 장검", "기사의 검", "미스릴 검", "룬 블레이드", "용아검"],
+      "baseStats": { "weaponAttack": 100 },
+      "art": ["longsword", "longsword", "longsword", "greatsword", "runeblade", "dragonfang"],
+      "description": "균형 잡힌 한손검. 방패, 보조 무기, 마도서와 함께 쓸 수 있다."
+    },
+    "axe": {
+      "type": "mainHand", "weaponType": "axe", "craftMult": 1.5,
+      "names": ["손도끼", "전투 도끼", "강철 도끼", "미스릴 도끼", "룬 도끼", "용골 도끼"],
+      "baseStats": { "weaponAttack": 118 },
+      "art": "battleaxe",
+      "description": "느리지만 묵직한 한손 도끼."
+    },
+    "greatsword": {
+      "type": "mainHand", "weaponType": "greatsword", "craftMult": 1.8,
+      "names": ["무거운 대검", "대검", "강철 대검", "미스릴 대검", "룬 대검", "용살 대검"],
+      "baseStats": { "weaponAttack": 175 },
+      "art": "greatsword",
+      "description": "두 손으로 휘두르는 거대한 검. 보조장비 슬롯을 차지한다."
+    },
+    "spear": {
+      "type": "mainHand", "weaponType": "spear", "craftMult": 1.8,
+      "names": ["사냥 창", "철창", "기사의 창", "미스릴 창", "룬 창", "용기병 창"],
+      "baseStats": { "weaponAttack": 158, "critChance": 3 },
+      "art": "spear",
+      "description": "긴 자루의 양손 창. 보조장비 슬롯을 차지한다."
+    },
+    "bow": {
+      "type": "mainHand", "weaponType": "bow", "craftMult": 1.5,
+      "names": ["사냥꾼의 활", "합성궁", "장궁", "엘프 활", "룬 활", "용힘줄 활"],
+      "baseStats": { "weaponAttack": 88 },
+      "art": "bow",
+      "description": "빠르게 쏘는 활. 보조장비는 화살통만 쓸 수 있다."
+    },
+    "shield": {
+      "type": "offHand", "offHandKind": "shield", "craftMult": 1,
+      "names": ["나무 방패", "철 방패", "기사의 방패", "미스릴 방패", "룬 방패", "용린 방패"],
+      "baseStats": { "defense": 22, "block": 8 },
+      "art": "shield",
+      "description": "공격을 막아 피해를 줄이는 방패."
+    },
+    "dagger": {
+      "type": "offHand", "offHandKind": "offWeapon", "weaponType": "dagger", "craftMult": 1.2,
+      "names": ["단검", "철 단검", "쌍날 단검", "미스릴 단검", "룬 단검", "용아 단검"],
+      "baseStats": { "weaponAttack": 58 },
+      "art": "dagger",
+      "description": "보조 손에 드는 단검. 주무기와 번갈아 공격한다(쌍수)."
+    },
+    "tome": {
+      "type": "offHand", "offHandKind": "tome", "craftMult": 1.2,
+      "names": ["견습 마도서", "불꽃 마도서", "서리 마도서", "번개 마도서", "룬 마도서", "용언 마도서"],
+      "baseStats": { "attack": 16, "maxHp": 40 },
+      "art": "tome",
+      "description": "모든 공격에 마력을 더하는 마도서."
+    },
+    "quiver": {
+      "type": "offHand", "offHandKind": "quiver", "craftMult": 1,
+      "names": ["가죽 화살통", "철촉 화살통", "기사의 화살통", "미스릴 화살통", "룬 화살통", "용깃 화살통"],
+      "baseStats": { "attack": 14, "attackSpeedPct": 6 },
+      "art": "quiver",
+      "description": "활 전용 보조장비. 공격 속도를 높인다."
+    },
+    "helmet": {
+      "type": "helmet", "craftMult": 1,
+      "names": ["가죽 두건", "철 투구", "강철 투구", "미스릴 투구", "룬 투구", "용린 투구"],
+      "baseStats": { "maxHp": 120, "defense": 8 },
+      "art": "helmet",
+      "description": "머리를 보호한다."
+    },
+    "armor": {
+      "type": "armor", "craftMult": 1.3,
+      "names": ["가죽 갑옷", "사슬 갑옷", "강철 판금 갑옷", "미스릴 갑옷", "룬 갑옷", "용린 갑옷"],
+      "baseStats": { "defense": 30, "maxHp": 150 },
+      "art": "armor",
+      "description": "몸통을 감싸는 갑옷."
+    },
+    "gloves": {
+      "type": "gloves", "craftMult": 1,
+      "names": ["가죽 장갑", "철 건틀릿", "강철 건틀릿", "미스릴 장갑", "룬 장갑", "용린 장갑"],
+      "baseStats": { "defense": 10, "critChance": 2 },
+      "art": "gloves",
+      "description": "손을 보호하고 정확한 일격을 돕는다."
+    },
+    "boots": {
+      "type": "boots", "craftMult": 1,
+      "names": ["가죽 장화", "철 장화", "강철 장화", "미스릴 장화", "룬 장화", "용린 장화"],
+      "baseStats": { "defense": 10, "dodge": 3 },
+      "art": "boots",
+      "description": "가볍게 움직여 공격을 피한다."
+    },
+    "belt": {
+      "type": "belt", "craftMult": 1,
+      "names": ["가죽 허리띠", "철 버클 허리띠", "강철 허리띠", "미스릴 허리띠", "룬 허리띠", "용린 허리띠"],
+      "baseStats": { "maxHp": 100, "defense": 6 },
+      "art": "belt",
+      "description": "체력을 받쳐 주는 허리띠."
+    },
+    "ring": {
+      "type": "ring", "craftMult": 1.1,
+      "names": ["구리 반지", "은 반지", "금 반지", "미스릴 반지", "룬 반지", "용안 반지"],
+      "baseStats": { "attack": 12 },
+      "art": "ring",
+      "description": "손가락에 끼는 반지. 두 개까지 낄 수 있다."
+    },
+    "necklace": {
+      "type": "necklace", "craftMult": 1.1,
+      "names": ["뼈 목걸이", "은 목걸이", "금 목걸이", "미스릴 목걸이", "룬 목걸이", "용심 목걸이"],
+      "baseStats": { "maxHp": 80, "critDamage": 10 },
+      "art": "necklace",
+      "description": "목에 거는 장신구."
+    }
+  },
+
+  "starterBlueprints": ["sword_t1", "axe_t1", "greatsword_t1", "spear_t1", "bow_t1", "shield_t1", "dagger_t1", "tome_t1", "quiver_t1", "helmet_t1", "armor_t1", "gloves_t1", "boots_t1", "belt_t1", "ring_t1", "necklace_t1"],
+  "starterItems": [{ "templateId": "sword_t1", "rarity": "common", "equip": "mainHand" }],
+
+  "_craftRarityWeights_comment": "제작 시 희귀도 가중치 (rarities 순서). 신급은 제작으로 나오지 않는다.",
+  "craftRarityWeights": [52, 28, 13, 5, 1.6, 0.35, 0.05, 0],
+  "craftSmithExp": 40,
+
+  "materials": {
+    "enhanceStone":    { "name": "강화석",   "color": "#9ec7ff", "description": "강화에 쓰는 돌." },
+    "essence":         { "name": "정수",     "color": "#d58cff", "description": "장비를 분해하면 얻는다. 높은 단계 제작에 쓴다." },
+    "mat_t1":          { "name": "철광석",   "color": "#9a8a7a" },
+    "mat_t2":          { "name": "은광석",   "color": "#c9d2da" },
+    "mat_t3":          { "name": "흑철",     "color": "#5a5f66" },
+    "mat_t4":          { "name": "미스릴",   "color": "#8fe3ff" },
+    "mat_t5":          { "name": "룬석",     "color": "#6f8dff" },
+    "mat_t6":          { "name": "용린",     "color": "#ff6a4a" },
+    "conversionStone": { "name": "변환석",   "color": "#5fe0b0", "description": "부가 옵션 하나를 다른 옵션으로 바꾼다." },
+    "refineStone":     { "name": "정련석",   "color": "#ffd36a", "description": "부가 옵션 하나의 수치를 다시 정한다. 낮은 확률로 등급이 오른다." },
+    "protectStone":    { "name": "보호석",   "color": "#7ab8ff", "description": "강화 실패 시 하락과 손상을 막는다." },
+    "restoreStone":    { "name": "복원석",   "color": "#ff9ad0", "description": "손상된 장비를 복구한다." }
+  },
+
+  "dismantle": {
+    "_comment": "분해 보상. essenceByRarity × 장비 단계, enhanceStonePerLevel × 강화 단계(내림)",
+    "essenceByRarity": [1, 2, 4, 8, 16, 32, 64, 128],
+    "materialByRarity": [1, 1, 2, 3, 4, 6, 8, 10],
+    "enhanceStonePerLevel": 0.5
+  },
+
+  "inherit": {
+    "ratio": 0.9,
+    "goldPerLevel": 2000
+  },
+
+  "historyLimit": 12
+}

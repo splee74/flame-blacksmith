@@ -1,15 +1,57 @@
 {
-  "_comment": "강화 확률표. level 은 '현재' 강화 단계(+N 에서 +N+1 로 시도). success 는 구간 시작~끝 값을 선형 보간합니다. 실패 시 downgradeChance 확률로 downgradeAmount 만큼 단계가 내려갑니다. overrides 로 특정 단계만 개별 지정할 수 있습니다.",
-  "bands": [
-    { "from": 0,  "to": 4,  "successFrom": 1.00,  "successTo": 1.00,  "downgradeChance": 0,    "downgradeAmount": 0 },
-    { "from": 5,  "to": 9,  "successFrom": 0.95,  "successTo": 0.75,  "downgradeChance": 0,    "downgradeAmount": 0 },
-    { "from": 10, "to": 14, "successFrom": 0.70,  "successTo": 0.56,  "downgradeChance": 0,    "downgradeAmount": 0 },
-    { "from": 15, "to": 20, "successFrom": 0.52,  "successTo": 0.40,  "downgradeChance": 0,    "downgradeAmount": 0 },
-    { "from": 21, "to": 30, "successFrom": 0.38,  "successTo": 0.25,  "downgradeChance": 0.30, "downgradeAmount": 1 },
-    { "from": 31, "to": 50, "successFrom": 0.24,  "successTo": 0.12,  "downgradeChance": 0.40, "downgradeAmount": 1 },
-    { "from": 51, "to": 70, "successFrom": 0.11,  "successTo": 0.06,  "downgradeChance": 0.50, "downgradeAmount": 1 },
-    { "from": 71, "to": 90, "successFrom": 0.055, "successTo": 0.03,  "downgradeChance": 0.60, "downgradeAmount": 1 },
-    { "from": 91, "to": 99, "successFrom": 0.025, "successTo": 0.01,  "downgradeChance": 0.70, "downgradeAmount": 1 }
-  ],
-  "overrides": {}
+  "_comment": "강화 설정. 분류(categories)별로 최대 단계, 능력치 증가율, 비용, 확률표를 둔다. bands 의 level 은 '현재' 단계(+N → +N+1 시도). success 는 구간 시작~끝을 선형 보간. 실패하면 downgradeChance 확률로 downgradeAmount 만큼 하락, 하락하지 않은 실패는 damageChance 확률로 손상. pityFailures: 그 단계에서 이만큼 실패하면 다음 시도는 반드시 성공 (0 = 천장 없음). stones: 시도 1회에 필요한 강화석.",
+  "categories": {
+    "mainHand": {
+      "name": "주무기",
+      "maxLevel": 100,
+      "statGrowthPerLevel": 0.04,
+      "cost": { "base": 300, "growthPerLevel": 0.135 },
+      "bands": [
+        { "from": 0, "to": 4, "successFrom": 1, "successTo": 1, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 0, "stones": 0 },
+        { "from": 5, "to": 9, "successFrom": 0.95, "successTo": 0.75, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 0, "stones": 0 },
+        { "from": 10, "to": 14, "successFrom": 0.7, "successTo": 0.56, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 0, "stones": 1 },
+        { "from": 15, "to": 20, "successFrom": 0.52, "successTo": 0.4, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 6, "stones": 1 },
+        { "from": 21, "to": 30, "successFrom": 0.38, "successTo": 0.25, "downgradeChance": 0.1, "downgradeAmount": 1, "damageChance": 0, "pityFailures": 10, "stones": 1 },
+        { "from": 31, "to": 50, "successFrom": 0.24, "successTo": 0.12, "downgradeChance": 0.12, "downgradeAmount": 1, "damageChance": 0.02, "pityFailures": 25, "stones": 2 },
+        { "from": 51, "to": 70, "successFrom": 0.11, "successTo": 0.06, "downgradeChance": 0.12, "downgradeAmount": 1, "damageChance": 0.03, "pityFailures": 50, "stones": 2 },
+        { "from": 71, "to": 90, "successFrom": 0.055, "successTo": 0.03, "downgradeChance": 0.12, "downgradeAmount": 1, "damageChance": 0.04, "pityFailures": 90, "stones": 3 },
+        { "from": 91, "to": 99, "successFrom": 0.025, "successTo": 0.01, "downgradeChance": 0.12, "downgradeAmount": 1, "damageChance": 0.05, "pityFailures": 180, "stones": 3 }
+      ],
+      "overrides": {}
+    },
+    "gear": {
+      "name": "보조장비·방어구",
+      "maxLevel": 30,
+      "statGrowthPerLevel": 0.05,
+      "cost": { "base": 400, "growthPerLevel": 0.28 },
+      "bands": [
+        { "from": 0, "to": 4, "successFrom": 1, "successTo": 1, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 0, "stones": 0 },
+        { "from": 5, "to": 9, "successFrom": 0.9, "successTo": 0.7, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 0, "stones": 1 },
+        { "from": 10, "to": 14, "successFrom": 0.65, "successTo": 0.5, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 5, "stones": 1 },
+        { "from": 15, "to": 19, "successFrom": 0.45, "successTo": 0.35, "downgradeChance": 0.15, "downgradeAmount": 1, "damageChance": 0, "pityFailures": 8, "stones": 1 },
+        { "from": 20, "to": 24, "successFrom": 0.32, "successTo": 0.22, "downgradeChance": 0.2, "downgradeAmount": 1, "damageChance": 0.02, "pityFailures": 14, "stones": 2 },
+        { "from": 25, "to": 29, "successFrom": 0.2, "successTo": 0.12, "downgradeChance": 0.25, "downgradeAmount": 1, "damageChance": 0.03, "pityFailures": 24, "stones": 2 }
+      ],
+      "overrides": {}
+    },
+    "accessory": {
+      "name": "장신구",
+      "maxLevel": 20,
+      "statGrowthPerLevel": 0.03,
+      "cost": { "base": 600, "growthPerLevel": 0.42 },
+      "bands": [
+        { "from": 0, "to": 2, "successFrom": 1, "successTo": 1, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 0, "stones": 0 },
+        { "from": 3, "to": 7, "successFrom": 0.85, "successTo": 0.6, "downgradeChance": 0, "downgradeAmount": 0, "damageChance": 0, "pityFailures": 4, "stones": 1 },
+        { "from": 8, "to": 12, "successFrom": 0.55, "successTo": 0.4, "downgradeChance": 0.15, "downgradeAmount": 1, "damageChance": 0, "pityFailures": 7, "stones": 1 },
+        { "from": 13, "to": 16, "successFrom": 0.35, "successTo": 0.25, "downgradeChance": 0.2, "downgradeAmount": 1, "damageChance": 0.02, "pityFailures": 12, "stones": 2 },
+        { "from": 17, "to": 19, "successFrom": 0.2, "successTo": 0.12, "downgradeChance": 0.25, "downgradeAmount": 1, "damageChance": 0.03, "pityFailures": 22, "stones": 2 }
+      ],
+      "overrides": {}
+    }
+  },
+  "_tierCostMultiplier_comment": "장비 단계(1~6)별 강화 골드 비용 배율",
+  "tierCostMultiplier": [1, 1.5, 2.2, 3.2, 4.5, 6.5],
+  "damagedStatMultiplier": 0.8,
+  "damagedBlocksEnhance": true,
+  "repairGoldMultiplier": 20
 }
