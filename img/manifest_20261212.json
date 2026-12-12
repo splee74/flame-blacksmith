@@ -1,0 +1,728 @@
+[
+  {
+    "path": "characters/npcs/forge_coordinator.png",
+    "source": "a_detailed_high_quality_3d_fantasy_rpg_character_r.png",
+    "status": "new",
+    "size": [
+      1254,
+      1254
+    ],
+    "transparent_pixels": 1121761,
+    "sha256": "78aa02cb412d3e2cc381a488000f7ceef99781aac8dce41c2c77f90e40ce275f"
+  },
+  {
+    "path": "monsters/lava_golem.png",
+    "source": "a_detailed_high_resolution_fantasy_monster_illust.png",
+    "status": "new",
+    "size": [
+      1254,
+      1254
+    ],
+    "transparent_pixels": 690624,
+    "sha256": "d70033ad7a5908223a8dfb72990d504b751968f96fc39e61d6cd041585467653"
+  },
+  {
+    "path": "variants/monsters/orc_highres.png",
+    "source": "a_high_detail_fantasy_creature_a_gruesome_orc_lik.png",
+    "status": "candidate",
+    "size": [
+      1199,
+      1312
+    ],
+    "transparent_pixels": 713901,
+    "sha256": "5a7a672665a8cd4867d1c03756c00551286a5604d7f4e9f560642db27cd99647"
+  },
+  {
+    "path": "variants/monsters/crystal_golem_highres.png",
+    "source": "a_detailed_high_quality_3d_fantasy_creature_chara.png",
+    "status": "candidate",
+    "size": [
+      1254,
+      1254
+    ],
+    "transparent_pixels": 664146,
+    "sha256": "1b1fc87a4acdc0321f689ad26b3263f5bebc09ce0ef16a9be07d5364d869bb3b"
+  },
+  {
+    "path": "monsters/moss_golem.png",
+    "source": "a_high_detail_fantasy_creature_render_on_a_transpa.png",
+    "status": "new",
+    "size": [
+      1214,
+      1295
+    ],
+    "transparent_pixels": 597373,
+    "sha256": "3322cfbc818bdb3307a1defefe463b36079f4bcf87b1db50f243e042b90d6673"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_01.png",
+    "source": "a_detailed_heroic_fantasy_blacksmith_character_on.png",
+    "status": "candidate",
+    "size": [
+      1024,
+      1536
+    ],
+    "transparent_pixels": 886378,
+    "sha256": "ec2dd9decca8190a85ecd3fa7472ce1e1569a176e7a25b726b2d360bea8099dd"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_02.png",
+    "source": "a_detailed_realistic_fantasy_game_character_render.png",
+    "status": "candidate",
+    "size": [
+      1011,
+      1556
+    ],
+    "transparent_pixels": 741119,
+    "sha256": "7e534254ab91fca8141631f1ba64c595267b4c80a806b1d49d5f2a5ce88750b7"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_03.png",
+    "source": "photo_realistic_fantasy_digital_3d_character_rend.png",
+    "status": "candidate",
+    "size": [
+      1043,
+      1508
+    ],
+    "transparent_pixels": 807332,
+    "sha256": "bf93e5ef702a86e50d409a7c22f7333089d3abf4be4e527ce71179101ab42b6d"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_04.png",
+    "source": "a_high_detail_fantasy_rpg_character_render_on_a_tr.png",
+    "status": "candidate",
+    "size": [
+      1024,
+      1536
+    ],
+    "transparent_pixels": 721151,
+    "sha256": "cf06a98f686d759ba13726cce8fe0004cadf1c6284ebd07b4d1e45100771348f"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_05.png",
+    "source": "a_high_detail_realistic_fantasy_3d_game_character.png",
+    "status": "candidate",
+    "size": [
+      1024,
+      1536
+    ],
+    "transparent_pixels": 731841,
+    "sha256": "9b826e303693f4ae9df9b59986c0d88ca0a42bb98fa22137edaedbcfdf314cb1"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_06.png",
+    "source": "a_high_detail_realistic_fantasy_3d_character_rend.png",
+    "status": "candidate",
+    "size": [
+      1024,
+      1536
+    ],
+    "transparent_pixels": 727641,
+    "sha256": "1d8caa5a6b219341b74c5d734153610255ba0f5240689043b1fba9c10f4fe3fe"
+  },
+  {
+    "path": "characters/blacksmith_candidates/smith_07.png",
+    "source": "a_highly_detailed_fantasy_3d_style_character_illus.png",
+    "status": "candidate",
+    "size": [
+      1254,
+      1254
+    ],
+    "transparent_pixels": 823869,
+    "sha256": "b48a6dab650669310d130ddc7fb48521a09336def021615788a431f92bd59108"
+  },
+  {
+    "path": "sources/hero_growth/assassin.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "source",
+    "size": [
+      1774,
+      887
+    ],
+    "transparent_pixels": 792020,
+    "sha256": "897c6763e84d89cba3dbbafdc2e0da2dea0568014915b869f454bd23731ab501"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_01.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 210073,
+    "sha256": "4143c6157e329bc4e65c6d8c4fce1866f101c336d89f39365a48e5bd6d7bdfec"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_02.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 210584,
+    "sha256": "061be4fcfa5d50c81185e65383403c2b32f11a642e043132cc6f6426a24f1886"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_03.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 206489,
+    "sha256": "1c1ea91b3228f5dfe72ef83e3fb5452b6361cf70cfe1c9ec68f1e2ffde59449e"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_04.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 205047,
+    "sha256": "c561321ec57c11d71aa8c5bf7f610de2bab2cdea2a6e9fbe58bcd138d9aae7f4"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_05.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 203868,
+    "sha256": "e0448e60870c3ed0d3dd9a8fb7c2af43a6a1874cb572710afb00635e5418eeb2"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_06.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 198075,
+    "sha256": "e81a42ad86af77af6d6306bf100aa959c32ba1d0bb64bff09169a83692050353"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_07.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 194989,
+    "sha256": "18c83c76677f670e859377800693d6f214812160a2e4f86949b7e2bff7a1815a"
+  },
+  {
+    "path": "characters/hero_growth/assassin/stage_08.png",
+    "source": "a_clean_composite_character_lineup_on_a_transparen.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 188734,
+    "sha256": "c2a94d53af54fb463080d99927e00f8f3d055b8a2979bd50460ce75a8a802b01"
+  },
+  {
+    "path": "sources/hero_growth/cleric.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "source",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent_pixels": 403557,
+    "sha256": "62185f12c8d1efe4e21cb3c5b629f19a16b88fca5a5211f6881cb812b742a8b3"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_01.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 179705,
+    "sha256": "0e6f86bcdc27bbdc44035e3f818bab051e100e075dad5d71ba3c0a82cfb4764e"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_02.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 172439,
+    "sha256": "f880794fb8c5583cf1c4b279fdc9da4b346226b799600074189889aa72fdc801"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_03.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 159728,
+    "sha256": "f57efbb2599d3b4be1d42cf475bda6167173818c61ce2b0bd86a6d8b5043b661"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_04.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 144486,
+    "sha256": "421de5de8801ccd373d686a70fae15a97c014e0b9061147f421bda8e63fad30c"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_05.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 149915,
+    "sha256": "39a0bc06ce5b595bcda9622e19f94b48500538a365ced643103b1a64d9b67489"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_06.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 125165,
+    "sha256": "2a1d6262f7d1d0f601a7caaaaa1f627cbd9fe5650aac52d88f1bc3463b77c2a9"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_07.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 108599,
+    "sha256": "a62147680d8ce23d813809505bd68cc15fb8c336e387af6b76fcabad8c0c9963"
+  },
+  {
+    "path": "characters/hero_growth/cleric/stage_08.png",
+    "source": "a_clean_composite_character_sheet_on_a_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 79905,
+    "sha256": "170a6e8c159b21ed4e9a050bd6c0eee46091d7b91488754cc034afa2e98a57aa"
+  },
+  {
+    "path": "sources/hero_growth/ranger.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "source",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent_pixels": 860504,
+    "sha256": "fca35d62e3623235e57deb88f82d2de96a0167146df17f273ea8e91454663963"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_01.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 200894,
+    "sha256": "dfadf07bf7e993ba7ef541eb5293aef892c945aadc0ef14851166e0683426bea"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_02.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 197965,
+    "sha256": "c985a07d167793c98562431caede1207da5b37f1262fa10e176ad1737fa1037a"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_03.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 191196,
+    "sha256": "0e7524309d855125bee618b490c89d57296508ec84b8d80ae321cbb6ced1a49e"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_04.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 180199,
+    "sha256": "16ff9d47df7845d52a0bb41f219b60c20db99e7b2f88f0e267516e7d2cd6b142"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_05.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 173751,
+    "sha256": "d508ff4f888525248fdc5542b360d0ee2d646c75312fe6df6e1ce2547f1b2a88"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_06.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 171426,
+    "sha256": "b1bf0a4b9b88b3a593003aefdb8a317807ccd64a43dad5c6ed8f8214f94c3c03"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_07.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 165389,
+    "sha256": "caf1128c905718c32721eb0a1e8fa6bc9c0a13fbb8d0b279fc5b41a0e47b8cf4"
+  },
+  {
+    "path": "characters/hero_growth/ranger/stage_08.png",
+    "source": "a_clean_composite_image_on_a_transparent_checkered.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 151446,
+    "sha256": "c701b784a25a634557e6c6d9b334d449dd0ebdf6864f78eb4f0c1319851c3db4"
+  },
+  {
+    "path": "sources/hero_growth/paladin.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "source",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent_pixels": 533566,
+    "sha256": "bc7cd0207b4e25ca29214f68b8ffd8f4a6957a1f85f7c3f700138ae9958be674"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_01.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 189412,
+    "sha256": "b587d70f3a575eb376d38f875be6485a59197a6e3ead9684d2bdce88652134de"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_02.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 185270,
+    "sha256": "84fb4c385c1b145ce89152f4b7c09611c02ac7e0a8ee840336455179191663f6"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_03.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 175784,
+    "sha256": "405a7bea9e2eb6890fb2909c0bf04ff4e64b974a7db2756ec824e69b6a70bd50"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_04.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 147071,
+    "sha256": "c0ff2e586c0995ce31bdb6996f4673cc053a263b74433ac9eff4cbd99a457491"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_05.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 149934,
+    "sha256": "25f4b4df14317ef502abcde847f2afef7f3f6131e18ba23731485961f578e3c8"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_06.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 131495,
+    "sha256": "4a77b5d3271ca4efd074374f829e45637244dd2efeeed05a526a8171c63b28ff"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_07.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 105866,
+    "sha256": "2eb267147fa1d900e8bdb54cea89c087bf08d1caed0804c478a168fbb95f9dbe"
+  },
+  {
+    "path": "characters/hero_growth/paladin/stage_08.png",
+    "source": "a_clean_composite_png_style_image_with_transparent.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 86663,
+    "sha256": "67148635f362c6c534e4121d6531d2adb5ba43459616059c5721da9e33767124"
+  },
+  {
+    "path": "sources/hero_growth/berserker.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "source",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent_pixels": 717181,
+    "sha256": "22efd6d28b3e0aa78f1244dcc0615714e45d5d138090111a8ce79d3ec9c11231"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_01.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 185565,
+    "sha256": "beddbd96db6f340ff8ebeba7a391e2cca8c4208b1cc622587585821afb0ea771"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_02.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 181222,
+    "sha256": "a28cde883df3d5fc3c3520f600d0fcc5647794f16c3136f43f80d76b6a8c2d74"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_03.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 174772,
+    "sha256": "56ab48b45e628168eda12e5d6ce86f24b2a9a126df71af71c5a4220fd0ee8289"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_04.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 162643,
+    "sha256": "9006ad38ead97e53bbea5d18cd7b55ca86d86717972cc4a53c75717dbe3dc820"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_05.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 166008,
+    "sha256": "41acd88aa97fdfadd8978b5c1ad3ed0c71c41dd5e3f26061b60d27e32681bb25"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_06.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 160458,
+    "sha256": "9bd224dc4a6e72edf2fc3b712d8287ec0551a7d638010bcb5d0164d1d23040d6"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_07.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 153260,
+    "sha256": "2981becb962b9320734bdbf25cecd530a651096babe840eeecf730fe1c71fcaf"
+  },
+  {
+    "path": "characters/hero_growth/berserker/stage_08.png",
+    "source": "a_clean_transparent_background_character_progressi.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 135047,
+    "sha256": "a486763d25b3b0d068dafa36b945364fb4045c8189d229a9e7d0c0b1759b6aaa"
+  },
+  {
+    "path": "sources/hero_growth/mage.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "source",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent_pixels": 769959,
+    "sha256": "f906d4680872442a2e44ca6052eae54d6ebce7972c8d0ddd22e3dafa86074e33"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_01.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 200053,
+    "sha256": "5144f0588044f28d2a0046fdfd7b8952c331ff62c57e5e5a2418236bacdf9a25"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_02.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 189280,
+    "sha256": "beee40f2e85f7e720f377cfb5ff0f328c08f297d3e96b562431de0c4a3b8d268"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_03.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 185001,
+    "sha256": "adddd64e4b35baaa5119cfadc673aa5ee22d05d8ff1eacd39986a508608274ed"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_04.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 180562,
+    "sha256": "0840f3182b4e96ceb1db175c33a8fc2189bf2acf82d5207ccc2a9a48d98672a6"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_05.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 180136,
+    "sha256": "8a76fd16e737dc1339b4a2fb57cc4764b40f9abc8894c0be31da0519225e13e5"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_06.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 162102,
+    "sha256": "3bfe5644fa69b38ea3c3c8d3b212dff0e6cc571e38f8e70aa73bdab29646faad"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_07.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 155626,
+    "sha256": "4843f0e1f4d4762dc76c6c956efc25921423d7859eab64cbeef5509ddcafacfe"
+  },
+  {
+    "path": "characters/hero_growth/mage/stage_08.png",
+    "source": "a_clean_transparent_background_composite_image_sho.png",
+    "status": "draft_crop_review_edges_and_tier",
+    "size": [
+      512,
+      512
+    ],
+    "transparent_pixels": 132302,
+    "sha256": "58675fd053689c1721d403e1ad6f14145ca994a47bfb19e11df1725d104ebca2"
+  }
+]

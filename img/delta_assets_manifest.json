@@ -1,0 +1,1128 @@
+[
+  {
+    "path": "forge_tools/hammers/hammer_iron.png",
+    "source": "a_detailed_realistic_3d_render_on_a_transparent_ba.png",
+    "size": [
+      965,
+      1288
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_steel.png",
+    "source": "png_style_isolated_high_detail_fantasy_warhammer.png",
+    "size": [
+      733,
+      1310
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_ancient.png",
+    "source": "a_detailed_3d_realistic_fantasy_hammer_on_a_transp.png",
+    "size": [
+      892,
+      1433
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_mithril.png",
+    "source": "a_high_detail_fantasy_war_hammer_on_a_transparent.png",
+    "size": [
+      892,
+      1392
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_dragon.png",
+    "source": "a_highly_detailed_fantasy_warhammer_maul_on_a_tran.png",
+    "size": [
+      1279,
+      1441
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_glacier.png",
+    "source": "a_detailed_high_detail_fantasy_ice_hammer_a_real.png",
+    "size": [
+      1173,
+      1420
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_abyss.png",
+    "source": "a_highly_detailed_fantasy_weapon_isolated_on_a_tra.png",
+    "size": [
+      1131,
+      1358
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/hammers/hammer_divine.png",
+    "source": "a_highly_detailed_fantasy_weapon_render_on_a_trans.png",
+    "size": [
+      1084,
+      1377
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: orientation / edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_iron.png",
+    "source": "a_detailed_high_resolution_realistic_3d_render_of.png",
+    "size": [
+      1608,
+      1141
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_steel.png",
+    "source": "a_highly_detailed_realistic_3d_anvil_on_a_transpar.png",
+    "size": [
+      1562,
+      1060
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_ancient.png",
+    "source": "a_detailed_3d_rendered_fantasy_anvil_on_a_transpar.png",
+    "size": [
+      1592,
+      1087
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_mithril.png",
+    "source": "a_highly_detailed_3d_rendered_fantasy_mithril_anvi.png",
+    "size": [
+      1589,
+      1104
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_dragon.png",
+    "source": "a_high_detail_realistic_3d_fantasy_anvil_on_a_tran.png",
+    "size": [
+      1585,
+      1093
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_glacier.png",
+    "source": "a_detailed_highly_realistic_fantasy_3d_anvil_gla.png",
+    "size": [
+      1569,
+      1156
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: edge glow"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_abyss.png",
+    "source": "a_clean_transparent_background_png_image_showing_e.png",
+    "size": [
+      476,
+      392
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution"
+  },
+  {
+    "path": "forge_tools/anvils/anvil_divine.png",
+    "source": "a_clean_transparent_background_png_image_showing_e.png",
+    "size": [
+      469,
+      385
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution"
+  },
+  {
+    "path": "ui/rarity_common.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      204,
+      196
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_uncommon.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      209,
+      215
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_rare.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      212,
+      215
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_epic.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      211,
+      215
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_legendary.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      223,
+      221
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_mythic.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      243,
+      236
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_transcendent.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      238,
+      237
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/rarity_divine.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      249,
+      240
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/slot_equipment.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      211,
+      204
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/slot_selected.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      214,
+      204
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/slot_locked.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      198,
+      182
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/slot_inventory.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      194,
+      189
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/button_enhance.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      273,
+      141
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/button_craft.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      268,
+      141
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/button_confirm.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      257,
+      137
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/button_cancel.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      255,
+      125
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/button_disabled.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      255,
+      125
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/bar_health.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      279,
+      109
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/bar_experience.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      281,
+      109
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/bar_mana.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      286,
+      126
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/bar_boss.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      316,
+      176
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/gauge_enhance.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      259,
+      110
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/gauge_pity.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      260,
+      112
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/panel_popup.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      269,
+      198
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/panel_equipment.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      269,
+      200
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/panel_quest.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      277,
+      209
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/divider.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      338,
+      94
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/button_close.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      146,
+      144
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/arrow_previous.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      97,
+      129
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/arrow_next.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      96,
+      129
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "ui/badge_notification.png",
+    "source": "a_clean_png_asset_sheet_on_a_transparent_checkerbo.png",
+    "size": [
+      133,
+      131
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: static UI crop; gauge fill baked in"
+  },
+  {
+    "path": "effects/slash_basic.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      264,
+      193
+    ],
+    "alpha": [
+      0,
+      252
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/slash_heavy.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      280,
+      210
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/slash_combo.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      280,
+      207
+    ],
+    "alpha": [
+      0,
+      250
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/slash_spin.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      280,
+      215
+    ],
+    "alpha": [
+      0,
+      252
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/ground_slam.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      280,
+      213
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/critical_hit.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      257,
+      207
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/fire_slash.png",
+    "source": "a_high_resolution_detailed_graphic_of_a_fiery_swe.png",
+    "size": [
+      1320,
+      1216
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "status": "review: glow / edge"
+  },
+  {
+    "path": "effects/fire_explosion.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      274,
+      209
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/fireball.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      280,
+      212
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/ice_arrow.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      280,
+      229
+    ],
+    "alpha": [
+      0,
+      252
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/ice_explosion.png",
+    "source": "a_high_detail_fantasy_ice_explosion_special_effect.png",
+    "size": [
+      1294,
+      1276
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: glow / edge"
+  },
+  {
+    "path": "effects/ice_storm.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      256,
+      210
+    ],
+    "alpha": [
+      0,
+      252
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/lightning_strike.png",
+    "source": "a_transparent_background_png_of_a_dramatic_blue_wh.png",
+    "size": [
+      1079,
+      1277
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: glow / edge"
+  },
+  {
+    "path": "effects/chain_lightning.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      271,
+      207
+    ],
+    "alpha": [
+      0,
+      251
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/holy_light.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      256,
+      213
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/holy_explosion.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      275,
+      208
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/dark_explosion.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      265,
+      192
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/abyss_vortex.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      260,
+      220
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/poison_cloud.png",
+    "source": "a_detailed_isolated_digital_effect_a_swirling_t.png",
+    "size": [
+      1295,
+      1274
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: glow / edge"
+  },
+  {
+    "path": "effects/shield.png",
+    "source": "a_transparent_background_png_graphic_a_glowing_bl.png",
+    "size": [
+      1273,
+      1309
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: glow / edge"
+  },
+  {
+    "path": "effects/heal.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      248,
+      220
+    ],
+    "alpha": [
+      0,
+      251
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/life_drain.png",
+    "source": "a_clean_transparent_background_png_sheet_with_30_h.png",
+    "size": [
+      258,
+      224
+    ],
+    "alpha": [
+      0,
+      252
+    ],
+    "status": "review: low resolution / edge"
+  },
+  {
+    "path": "effects/enhance_success.png",
+    "source": "a_high_detail_glowing_golden_magical_burst_energy.png",
+    "size": [
+      1275,
+      1336
+    ],
+    "alpha": [
+      0,
+      253
+    ],
+    "status": "review: glow / edge"
+  },
+  {
+    "path": "monsters/lizardman.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      388,
+      301
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/harpy.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      398,
+      308
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/giant_scorpion.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      398,
+      301
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/minotaur.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      393,
+      302
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/basilisk.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      358,
+      303
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/ogre.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      374,
+      305
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/ice_elemental.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      376,
+      294
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/lightning_wraith.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      371,
+      303
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/zombie.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      342,
+      301
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/imp.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      387,
+      298
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/gargoyle.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      381,
+      306
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "monsters/hellhound.png",
+    "source": "a_clean_composite_png_with_transparent_checkerboar.png",
+    "size": [
+      383,
+      306
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "status": "review: low resolution / possible clipping"
+  },
+  {
+    "path": "backgrounds/forge_artisan.png",
+    "source": "a_wide_highly_detailed_fantasy_concept_art_tripty.png",
+    "size": [
+      705,
+      724
+    ],
+    "alpha": null,
+    "status": "review: square scene, tier distinction"
+  },
+  {
+    "path": "backgrounds/forge_legendary.png",
+    "source": "a_wide_highly_detailed_fantasy_concept_art_tripty.png",
+    "size": [
+      758,
+      724
+    ],
+    "alpha": null,
+    "status": "review: square scene, tier distinction"
+  },
+  {
+    "path": "backgrounds/forge_divine.png",
+    "source": "a_wide_highly_detailed_fantasy_concept_art_tripty.png",
+    "size": [
+      684,
+      724
+    ],
+    "alpha": null,
+    "status": "review: square scene, tier distinction"
+  },
+  {
+    "path": "backgrounds/hunt_ancient_ruins.png",
+    "source": "a_highly_detailed_cinematic_fantasy_ruins_landsca.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": null,
+    "status": "usable"
+  },
+  {
+    "path": "backgrounds/hunt_skull_wasteland.png",
+    "source": "a_highly_detailed_realistic_fantasy_game_landscape.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": null,
+    "status": "usable"
+  },
+  {
+    "path": "backgrounds/hunt_ritual_cavern.png",
+    "source": "a_dark_fantasy_dungeon_cave_interior_a_wide_cine.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": null,
+    "status": "usable"
+  }
+]
