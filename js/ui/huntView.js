@@ -3,6 +3,7 @@
 // 그 계산에 맞춘 시각 연출일 뿐이다. 드랍(재료·장비·도안)은 '받기' 때 결정된다.
 import { BUSY } from '../game/controller.js';
 import { bossArt, monsterArt } from './art.js';
+import { imageBurst } from './effects.js';
 import { esc, formatCompact, formatNumber, formatSeconds } from './format.js';
 import { materialsText } from './itemSheet.js';
 import { currentScreen, onScreenShow } from './shell.js';
@@ -10,6 +11,7 @@ import { rejectText } from './widgets.js';
 
 const $ = (id) => document.getElementById(id);
 const TICK_MS = 100;
+const SLASHES = ['slash_basic', 'slash_combo', 'slash_heavy'];
 
 export class HuntView {
   constructor({ controller, toast }) {
@@ -204,7 +206,10 @@ export class HuntView {
     const cycle = z.ttk + this.controller.data.hunt.zones.find((x) => x.id === z.id).respawnSeconds;
     const phase = elapsed % cycle;
     el.hp.style.width = `${Math.max(0, 1 - phase / z.ttk) * 100}%`;
-    if (phase < this._prevPhase) this.spawnFx(`+${formatCompact(z.goldPerKill)} G`, 'gold');
+    if (phase < this._prevPhase) {
+      this.spawnFx(`+${formatCompact(z.goldPerKill)} G`, 'gold');
+      this.burstOnMonster('critical_hit', 1.1, 650);
+    }
     this._prevPhase = phase;
     const hit = Math.floor(elapsed);
     if (hit !== this._prevHit) {
@@ -222,8 +227,20 @@ export class HuntView {
     setTimeout(() => d.remove(), 1200);
   }
 
+  /** 몬스터 가운데에 이펙트 이미지 (scale: 몬스터 크기 대비) */
+  burstOnMonster(key, scale = 1, dur = 450, opts = {}) {
+    const a = this.el.fx.getBoundingClientRect();
+    const m = this.el.monster.getBoundingClientRect();
+    if (!a.width || !m.width) return; // 화면에 안 보일 때
+    imageBurst(this.el.fx, key, {
+      x: m.left + m.width / 2 - a.left, y: m.top + m.height * 0.5 - a.top, size: m.width * scale, dur, ...opts,
+    });
+  }
+
   hitFx(damage) {
     this.spawnFx(formatCompact(Math.floor(damage)), 'dmg');
+    const slash = SLASHES[Math.floor(Math.random() * SLASHES.length)];
+    this.burstOnMonster(slash, 1.05, 420, { rotate: Math.round((Math.random() - 0.5) * 50), flip: Math.random() < 0.5, cls: 'fx-slash' });
     const m = this.el.monster;
     m.classList.remove('hit');
     void m.offsetWidth;

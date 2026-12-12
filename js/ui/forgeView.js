@@ -224,6 +224,7 @@ export class ForgeView {
       const milestone = result.levelAfter % 10 === 0;
       fx.sparks({ count: milestone ? 44 : 28, power: milestone ? 1.4 : 1 });
       fx.goldenFlame();
+      fx.successBurst(milestone);
       fx.shake(milestone);
       const gain = (after?.curMain ?? before.curMain) - before.curMain;
       fx.floatText(`${before.mainStat.name} +${formatStat({ ...before.mainStat, value: gain })}`, 'up');

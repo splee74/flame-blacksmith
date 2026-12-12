@@ -1,4 +1,6 @@
-// 강화 연출 (CSS 애니메이션 + JS 파티클).
+// 강화 연출 (CSS 애니메이션 + JS 파티클 + 이펙트 이미지).
+
+import { effectImage } from '../config/assets.js';
 
 const reduceMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
@@ -16,6 +18,28 @@ function spawn(layer, cls, styles, life) {
   for (const [k, v] of Object.entries(styles)) el.style.setProperty(k, v);
   layer.appendChild(el);
   setTimeout(() => el.remove(), life);
+  return el;
+}
+
+/**
+ * 이펙트 이미지 한 번 터뜨리기. layer 기준 좌표 x, y 가 이미지 가운데.
+ * size: px, dur: ms, rotate: deg, flip: 좌우 반전
+ */
+export function imageBurst(layer, key, { x, y, size = 160, dur = 700, rotate = 0, flip = false, cls = '' } = {}) {
+  const src = effectImage(key);
+  if (!src || !layer) return null;
+  if (reduceMotion()) dur = Math.min(dur, 300);
+  const el = document.createElement('img');
+  el.src = src;
+  el.alt = '';
+  el.draggable = false;
+  el.className = `fx-img ${cls}`.trim();
+  Object.assign(el.style, { left: `${x}px`, top: `${y}px`, width: `${size}px`, height: `${size}px` });
+  el.style.setProperty('--rot', `${rotate}deg`);
+  el.style.setProperty('--flip', flip ? '-1' : '1');
+  el.style.setProperty('--dur', `${dur}ms`);
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), dur + 50);
   return el;
 }
 
@@ -59,6 +83,20 @@ export class Effects {
         },
         1100,
       );
+    }
+  }
+
+  /** 강화 성공 이미지: 무기 가운데에 황금 소용돌이, 10단위 달성이면 바닥에 빛 폭발 추가 */
+  successBurst(milestone = false) {
+    const s = this.stage.getBoundingClientRect();
+    const w = this.weaponWrap.getBoundingClientRect();
+    const size = Math.min(s.width * 0.95, w.height * 0.9, 420);
+    imageBurst(this.fxLayer, 'enhance_success', {
+      x: w.left + w.width / 2 - s.left, y: w.top + w.height * 0.45 - s.top, size, dur: 1100, cls: 'fx-success',
+    });
+    if (milestone) {
+      const { x, y } = this.impactPoint();
+      imageBurst(this.fxLayer, 'holy_explosion', { x, y, size: size * 0.9, dur: 1000, cls: 'fx-pop' });
     }
   }
 

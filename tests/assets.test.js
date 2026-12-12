@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  ASSETS, forgeBackground, forgeImage, forgeTools, itemImage, smithFigure, zoneImages,
+  ASSETS, effectImage, forgeBackground, forgeImage, forgeTools, itemImage, smithFigure, zoneImages,
 } from '../js/config/assets.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -37,6 +37,7 @@ test('assets.js 가 가리키는 이미지 파일이 모두 있다 (tools/build_
     paths.add(i.monster);
     paths.add(i.boss);
   }
+  for (const k of ['enhance_success', 'holy_explosion', 'critical_hit', 'slash_basic', 'slash_combo', 'slash_heavy']) paths.add(effectImage(k));
   paths.delete(null);
   const missing = [...paths].filter((p) => !existsSync(join(root, p)));
   assert.deepEqual(missing, []);

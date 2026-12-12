@@ -75,6 +75,15 @@ UI_ICONS = {
 }
 # 대장장이 인물 (등급 순서, data/balance.json smith.grades)
 SMITHS = ['smith_01', 'smith_03', 'smith_04', 'smith_05', 'smith_06']
+# 연출 이펙트 (결과 이름 → (원본, 크기)): 강화 성공, 사냥 타격
+EFFECTS = {
+    'enhance_success': ('effects/enhance_success.png', 512),
+    'holy_explosion': ('effects/holy_explosion.png', 384),
+    'critical_hit': ('effects/critical_hit.png', 256),
+    'slash_basic': ('effects/slash_basic.png', 256),
+    'slash_combo': ('effects/slash_combo.png', 256),
+    'slash_heavy': ('effects/slash_heavy.png', 256),
+}
 # 망치 원본 중 비스듬한 것 → 세우는 각도
 HAMMER_TILT = {'abyss': 32, 'divine': 32, 'dragon': 32, 'glacier': 32}
 MONSTERS = ['goblin', 'wolf', 'orc', 'lava_dragon', 'golem', 'spider']
@@ -177,6 +186,9 @@ def main():
         canvas.paste(im, ((cw - im.width) // 2, ch - im.height), im)
         total += save(canvas, f'forge/hammer_{s}.webp', 85)
         count += 2
+    for key, (rel, size) in EFFECTS.items():
+        total += save(square(trim(Image.open(SRC / rel).convert('RGBA')), size, 0.02), f'effects/{key}.webp', 85)
+        count += 1
     for i, name in enumerate(SMITHS):
         im = trim(Image.open(SRC / 'characters' / 'blacksmith_candidates' / f'{name}.png').convert('RGBA'))
         total += save(im.resize((round(im.width * 600 / im.height), 600), Image.LANCZOS), f'characters/smith_{i + 1}.webp', 85)

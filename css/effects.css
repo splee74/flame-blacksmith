@@ -138,3 +138,33 @@
 @media (prefers-reduced-motion: reduce) {
   .app.shake, .app.shake-strong { animation: none; }
 }
+
+/* 이펙트 이미지 (assets/game/effects/, js/ui/effects.js imageBurst) */
+.fx-img {
+  position: absolute; pointer-events: none; z-index: 5;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scaleX(var(--flip, 1));
+  mix-blend-mode: screen;
+  animation: fxBurst var(--dur, 700ms) ease-out both;
+}
+@keyframes fxBurst {
+  0% { opacity: 0; scale: 0.4; }
+  25% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.15; }
+}
+.fx-img.fx-success { animation-name: fxSuccess; }
+@keyframes fxSuccess {
+  0% { opacity: 0; scale: 0.3; }
+  30% { opacity: 1; scale: 1; }
+  70% { opacity: 0.9; scale: 1.05; }
+  100% { opacity: 0; scale: 1.2; }
+}
+.fx-img.fx-slash { animation-name: fxSlash; }
+@keyframes fxSlash {
+  0% { opacity: 0; scale: 0.7; translate: 18px -12px; }
+  30% { opacity: 1; scale: 1; translate: 0 0; }
+  100% { opacity: 0; scale: 1.05; translate: -10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-img { animation-name: fxFade !important; }
+  @keyframes fxFade { 0%, 100% { opacity: 0; } 30% { opacity: 1; } }
+}

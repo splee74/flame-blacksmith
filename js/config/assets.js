@@ -119,6 +119,14 @@ export function zoneImages(zoneId) {
   };
 }
 
+// 연출 이펙트 (assets/game/effects/). 목록에서 빼면 그 연출은 코드 효과만 남는다.
+const EFFECTS = new Set(['enhance_success', 'holy_explosion', 'critical_hit', 'slash_basic', 'slash_combo', 'slash_heavy']);
+
+/** 이펙트 이미지 경로. 없으면 null */
+export function effectImage(key) {
+  return EFFECTS.has(key) ? `assets/game/effects/${key}.webp` : null;
+}
+
 /** 경로가 지정된 에셋만 반환. 없으면 null. */
 export function assetSrc(group, key) {
   return ASSETS[group]?.[key]?.src ?? null;

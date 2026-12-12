@@ -1,4 +1,4 @@
-# 불꽃 대장장이 (Flame Blacksmith) — 프로토타입 v0.4.3 (V2.0 장비 시스템 · 이미지 적용)
+# 불꽃 대장장이 (Flame Blacksmith) — 프로토타입 v0.4.4 (V2.0 장비 시스템 · 이미지 적용)
 
 모바일 세로형 장비 강화·수집 RPG. 순수 HTML / CSS / JavaScript(ES Modules), 프레임워크 없음.
 장비 10칸, 8단계 희귀도, 부가 옵션, 강화·계승·제작, 능력치 기반 자동 사냥과 보스전이 있습니다.
@@ -201,9 +201,10 @@ tests/                     Node 내장 테스트 러너용 테스트
 | 사냥터 배경 | 고블린 숲=forest_ruins, 늑대 협곡=ancient_ruins, 오크 요새=orc_fortress, 저주받은 묘지=skull_wasteland, 화산 동굴=volcano, 용의 둥지=ritual_cavern | - |
 | 사냥터 몬스터 | 고블린·늑대·어린 용(카드형 시안, 가장자리 흐림), 오크(orc_highres)·화염 골렘(lava_golem)은 투명 배경 | 해골 기사는 코드 그래픽 |
 | 보스 초상 (보스 카드) | 오크 대족장=orc_warlord, 고룡 이그니스=fire_dragon. 새 이미지는 `img/bosses/<이름>.png` 에 넣고 변환한 뒤 `ZONES[].boss` 에 이름 적기 | 그 사냥터 몬스터 그래픽을 붉게 |
+| 연출 이펙트 | 강화 성공=enhance_success (+10 단위 달성 시 holy_explosion 추가), 사냥 타격=slash_basic·combo·heavy 중 무작위, 몬스터 처치=critical_hit | 코드 효과(불꽃·불티)만 |
 
 - 변환은 해 두었지만 아직 쓰지 않는 몬스터: basilisk, gargoyle, giant_scorpion, harpy, hellhound, ice_elemental, imp, lightning_wraith, lizardman, minotaur, moss_golem, ogre, zombie, crystal_golem (새 사냥터·보스용).
-- 아직 쓰지 않는 원본: abyss·divine 세트, ring2, effects(23종), ui(프레임·버튼·게이지 31종), 나머지 icons·materials·stones, 영웅 성장 48장, smith_02·07, NPC, 보스 시안 4종.
+- 아직 쓰지 않는 원본: abyss·divine 세트, ring2, 나머지 effects(17종), ui(프레임·버튼·게이지 31종), 나머지 icons·materials·stones, 영웅 성장 48장, smith_02·07, NPC, 보스 시안 4종.
 
 ## 저장 데이터 버전
 

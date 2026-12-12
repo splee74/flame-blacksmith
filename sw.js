@@ -7,7 +7,7 @@
 // 배포 시: 파일을 추가/삭제하면 PRECACHE 목록을 고친다 (tests/pwa.test.js 가 누락을 검사).
 //          VERSION 은 js/config/env.js 의 GAME_VERSION 과 같아야 한다 (테스트가 검사).
 
-const VERSION = '0.4.3';
+const VERSION = '0.4.4';
 const CACHE_PREFIX = 'flame-blacksmith-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 const NETWORK_TIMEOUT_MS = 4000;
