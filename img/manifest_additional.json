@@ -1,0 +1,592 @@
+[
+  {
+    "path": "backgrounds/forge_base.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "status": "opaque background",
+    "sha256": "454d58ab8291eff09daa6c1bda4bc2566ef0ad5c4a202e05e3b91be1b1d1c93f"
+  },
+  {
+    "path": "backgrounds/hunt_forest_ruins.png",
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "status": "opaque background",
+    "sha256": "0d5f3eb45b41127dad5e47b3f1e49ef62bf2bcbcb97eab09b0cb52c05a2e1197"
+  },
+  {
+    "path": "characters/blacksmith_base.png",
+    "size": [
+      1186,
+      1327
+    ],
+    "mode": "RGBA",
+    "status": "original; alpha and visual edges not certified",
+    "sha256": "b8dbfb6b918a5417afa081ea18e43f0472cfb338e84a5bdc1fb0d31412c464d7"
+  },
+  {
+    "path": "characters/blacksmith_thumbs_up.png",
+    "size": [
+      1302,
+      1208
+    ],
+    "mode": "RGBA",
+    "status": "original; alpha and visual edges not certified",
+    "sha256": "a1a08781849a7dac94d6983018fe4d4125d0eeb34f8a11d7b8f52e70ebb150aa"
+  },
+  {
+    "path": "sources/heroes.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "81d9fdedd306a22703760fdb6336979a832d5af2e6620dcd7b4c3c877b731c59"
+  },
+  {
+    "path": "sources/bosses.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "628bbb5e123b7389ddafb164f551a3687ab31fe6c06e8bff0bb11f7bb92f9bf4"
+  },
+  {
+    "path": "sources/monsters.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "c6dda42668c4c699dee263e4c32d07ac13df8bd524579303bcd206a356c195ea"
+  },
+  {
+    "path": "sources/npcs.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "e1e6dfc7a34af8db918240af87bb3fcd1589e685d715e63e4f9c497a11814b20"
+  },
+  {
+    "path": "sources/iron_cards.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "47f1ef1c481ecd845fa1e73faca59a0261107be8a09c7adcd1c31cff7b5e63d7"
+  },
+  {
+    "path": "sources/steel_cards.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "dc96f127ac8bc55b3a1a4f070a10a6e74974cafb750793ea2c003f7cbde76b67"
+  },
+  {
+    "path": "sources/ancient_cards.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "14882031a5b1f3a082a2f22767ede5c3f0824263e546d9ce5a4e46c36b2063ef"
+  },
+  {
+    "path": "sources/mithril_cards.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "fb84882606e62a27411104b91345525e961a042cc72796bd6364afd36d2206df"
+  },
+  {
+    "path": "sources/dragon_cards.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "d1f416767a9e33f92769774c553c36e48ea14c54d56c9271a9518f9af6537ad2"
+  },
+  {
+    "path": "sources/glacier_cards.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "status": "source sheet or concept",
+    "sha256": "d56c70e5eca75181f5558be163fa218e3aa20ee7bd81ea0f3a31b75e486d5a73"
+  },
+  {
+    "path": "concepts/overview_1.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "status": "source sheet or concept",
+    "sha256": "e05addc4aa1025b9fe9503804d7acb96f5ed41ba0b4dc1586f04cada6374ae91"
+  },
+  {
+    "path": "concepts/overview_2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "status": "source sheet or concept",
+    "sha256": "bbf87a994a5ba2ca6b55052c5f46145cb129a63aabcb7fe6f4447c184930bb6d"
+  },
+  {
+    "path": "sources/hunt_regions.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "status": "source sheet or concept",
+    "sha256": "02dc3cba1c2e241d4132f318c1e2cfa5407b31615c9712816da21af4f3de1a97"
+  },
+  {
+    "path": "previews/heroes/paladin.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "0ed7db586ba56f00039c6eeef00c380fa926c512377703c2bed3a739c707437e"
+  },
+  {
+    "path": "previews/heroes/berserker.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "923a55bc231b3a027b10e7aa6a0d755c7d4ea352465f0fdf81a3b8aa0713d341"
+  },
+  {
+    "path": "previews/heroes/assassin.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "496506a58187eb969520635a5f7f81b2f297f5098426ce2784ff4eca934ab07e"
+  },
+  {
+    "path": "previews/heroes/ranger.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "dd50fd5e2f194b91834497bb04b48e3ffa62db75c14cce3c63a76b55fc946baa"
+  },
+  {
+    "path": "previews/heroes/mage.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "488c7cd671f38a422744731d466f0b69a9836bc85fbc93b15830d5dd9c311ddd"
+  },
+  {
+    "path": "previews/heroes/cleric.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "db143293745350ba6af0dd83c2c468c53e13670cdfb549160dd74d366d0d28d3"
+  },
+  {
+    "path": "previews/bosses/orc_warlord.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "18ebc73d2f41a57cf30bf6bc8f232e50fb55972d7ce2c490f9b52477b9d3b7cf"
+  },
+  {
+    "path": "previews/bosses/crystal_golem.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "f121bb9d98e4446bbdfcf1888c10b13e21d9c88850519294989e3186c2538a3a"
+  },
+  {
+    "path": "previews/bosses/fire_dragon.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "bc79751e0b3ccac44fd46d21149bfa2071d2c76608db1039430e9f5aef6c07ff"
+  },
+  {
+    "path": "previews/bosses/ice_queen.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "971d13f5f372bc8edcfb785a365c6e3f42284c6916bda5eec972da3886cc4dc8"
+  },
+  {
+    "path": "previews/bosses/abyss_lord.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "4c5052a47a0484c4070fbde42548eaec150fdd1259bbdd6ac099f85b8e6e3529"
+  },
+  {
+    "path": "previews/bosses/celestial_guardian.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "c128d1dd92a14316620753157ee261fba90590d6efb576230bc1f01501eb254f"
+  },
+  {
+    "path": "previews/monsters/wolf.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "7e8add9b7ba3923aef7dfb12f0a0ebb788f33c215e39a185e667a0fb60cf4535"
+  },
+  {
+    "path": "previews/monsters/orc.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "9802b6d75f574e351c4e5ae9eefa25801a88f5342094bc642c6e55a2d040f646"
+  },
+  {
+    "path": "previews/monsters/golem.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "4cef370ce9a94a58e1484561ea6e8163a9447489397c5a99fe03f3ee2598e72b"
+  },
+  {
+    "path": "previews/monsters/goblin.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "f13d08786963f379f8b5497e003fa8802dca37dc0ebe564a462155dfbae22d58"
+  },
+  {
+    "path": "previews/monsters/spider.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "6e633edb5df28fd60d07d88cfe038e8394c5f15c991b5ec42c1b164be18e4a48"
+  },
+  {
+    "path": "previews/monsters/lava_dragon.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "30a54576591bf7a0e132bd906b318c78d4893de07e96f3300517830bfee34baa"
+  },
+  {
+    "path": "previews/npcs/smith_master.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "b59293d08a8437b5ea1a661504951bcea74cacc7a8b19daaf4b31f0130ffff69"
+  },
+  {
+    "path": "previews/npcs/craftswoman.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "b0a8132a6cc7e9614412f0cd7cb7d17cae984ba48861d0950af573cdfb80f8fb"
+  },
+  {
+    "path": "previews/npcs/merchant.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "16b7c0ad64c49fe7ca209d97849b0ee21743f8d6bdc3266958dbff317f271096"
+  },
+  {
+    "path": "previews/npcs/elf_mage.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "27948dc1e878965bde29a498e43d43d317d87a38ee1be74c4a4f73b6f622b537"
+  },
+  {
+    "path": "previews/npcs/commander.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "26a52c8cb5fec0741e7955d238d9352e3d18b99e48792959e3e1e28437d26ef2"
+  },
+  {
+    "path": "previews/npcs/alchemist.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "2c3c8cf447ae4f1ca91f0b1534cf6dcf728792b6bfe410075d938293fc60d87c"
+  },
+  {
+    "path": "backgrounds/hunt_mine.png",
+    "size": [
+      768,
+      337
+    ],
+    "mode": "RGB",
+    "status": "cropped opaque background",
+    "sha256": "cf2d39aa5c709e7a60da2735ed6c41ab903d51271509040bbc51ce8acdd06f20"
+  },
+  {
+    "path": "backgrounds/hunt_orc_fortress.png",
+    "size": [
+      768,
+      337
+    ],
+    "mode": "RGB",
+    "status": "cropped opaque background",
+    "sha256": "df635d3827a14b0000eb59eb47bbb69e80c51d169c9a235cb3550f54e6c55938"
+  },
+  {
+    "path": "backgrounds/hunt_glacier.png",
+    "size": [
+      768,
+      342
+    ],
+    "mode": "RGB",
+    "status": "cropped opaque background",
+    "sha256": "688f529a69f12a2a46feb422ffd75d4e820a067911a5b6913587292d94cf8278"
+  },
+  {
+    "path": "backgrounds/hunt_volcano.png",
+    "size": [
+      768,
+      342
+    ],
+    "mode": "RGB",
+    "status": "cropped opaque background",
+    "sha256": "eeb59b0da21fb0bff12a21e2db8b6e342303cace9755bcf61754f7b932e3e858"
+  },
+  {
+    "path": "backgrounds/hunt_divine_temple.png",
+    "size": [
+      768,
+      345
+    ],
+    "mode": "RGB",
+    "status": "cropped opaque background",
+    "sha256": "4effdb90f05b5194e33b98449834d0a0b405198eff7daf3831f720a2e7d09e22"
+  },
+  {
+    "path": "backgrounds/hunt_abyss.png",
+    "size": [
+      768,
+      345
+    ],
+    "mode": "RGB",
+    "status": "cropped opaque background",
+    "sha256": "85a39d8e88cf26e1d01994decb5644169b7e9a3f8151093f862896380844d635"
+  },
+  {
+    "path": "previews/weapon_cards/iron_bow.png",
+    "size": [
+      294,
+      368
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "8e7d388ac8fb42721020e9504727a325a2db2cb9e0a204473d8ce46cef1cf7ac"
+  },
+  {
+    "path": "previews/weapon_cards/iron_staff.png",
+    "size": [
+      290,
+      368
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "895900c4778e1deb57077869a4c455d1a472367699b41b40a9b84ef23dc78173"
+  },
+  {
+    "path": "previews/weapon_cards/steel_bow.png",
+    "size": [
+      302,
+      402
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "4a7c08dcddc5156f1c141796b768418484138ecdec33866d224b82da2dec76b8"
+  },
+  {
+    "path": "previews/weapon_cards/steel_staff.png",
+    "size": [
+      291,
+      402
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "37db36bd456d9d334eb3936ab82c490c1106e5c84e5db7835e9123872a68e7d1"
+  },
+  {
+    "path": "previews/weapon_cards/ancient_bow.png",
+    "size": [
+      304,
+      396
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "18a4255b6cb6d62c74798f3e812d7397a3db7c11ca001ac54bb9986033eed876"
+  },
+  {
+    "path": "previews/weapon_cards/ancient_staff.png",
+    "size": [
+      298,
+      396
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "02f88a75259a1cc8010458b2d5f079c4b0a0a24385a2d4c753696493fd2d5a7c"
+  },
+  {
+    "path": "previews/weapon_cards/mithril_bow.png",
+    "size": [
+      301,
+      412
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "727c9ad3effa6de6eec4b61e65f579ddc674f17be1bf44045edf3cddf230212b"
+  },
+  {
+    "path": "previews/weapon_cards/mithril_staff.png",
+    "size": [
+      294,
+      412
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "f1dbde737f188e01fad80e95b66ea5dd66625574b4204804d208d12cf623ddaa"
+  },
+  {
+    "path": "previews/weapon_cards/dragon_bow.png",
+    "size": [
+      298,
+      451
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "dc463f019ad09c24d69989930fb202d7af1dd97ab8229054c01a62b8b6dd6e93"
+  },
+  {
+    "path": "previews/weapon_cards/dragon_staff.png",
+    "size": [
+      297,
+      451
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "5d8c6db191fce514f8e7c9250b21a46cba4a7e96682d66c515b413a418e35226"
+  },
+  {
+    "path": "previews/weapon_cards/glacier_bow.png",
+    "size": [
+      301,
+      415
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "6cc6f8de41dc7e3b5380afe51f48172fdf204aa3fbeb9c0025e76802e403335b"
+  },
+  {
+    "path": "previews/weapon_cards/glacier_staff.png",
+    "size": [
+      294,
+      415
+    ],
+    "mode": "RGB",
+    "status": "cropped preview; background retained",
+    "sha256": "70da4c79858813e2291db6623182e316f22caec5e960608845d498c79769335b"
+  }
+]

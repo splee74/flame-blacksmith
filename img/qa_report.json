@@ -1,0 +1,482 @@
+[
+  {
+    "path": "img/weapons/iron_sword.png",
+    "transparentPixelsPercent": 92.7,
+    "opaquePixelsPercent": 5.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/iron_helmet.png",
+    "transparentPixelsPercent": 58.7,
+    "opaquePixelsPercent": 39.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/iron_armor.png",
+    "transparentPixelsPercent": 58.6,
+    "opaquePixelsPercent": 39.4,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/iron_shield.png",
+    "transparentPixelsPercent": 64.1,
+    "opaquePixelsPercent": 34.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/iron_gloves.png",
+    "transparentPixelsPercent": 51.9,
+    "opaquePixelsPercent": 44.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/iron_boots.png",
+    "transparentPixelsPercent": 57.7,
+    "opaquePixelsPercent": 39.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/iron_ring1.png",
+    "transparentPixelsPercent": 48.3,
+    "opaquePixelsPercent": 47.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/iron_ring2.png",
+    "transparentPixelsPercent": 54.3,
+    "opaquePixelsPercent": 33.4,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/iron_necklace.png",
+    "transparentPixelsPercent": 87.6,
+    "opaquePixelsPercent": 9.6,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/iron_belt.png",
+    "transparentPixelsPercent": 55.9,
+    "opaquePixelsPercent": 40.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/steel_sword.png",
+    "transparentPixelsPercent": 93.3,
+    "opaquePixelsPercent": 5.3,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/steel_helmet.png",
+    "transparentPixelsPercent": 62.7,
+    "opaquePixelsPercent": 35.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/steel_armor.png",
+    "transparentPixelsPercent": 59.0,
+    "opaquePixelsPercent": 39.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/steel_shield.png",
+    "transparentPixelsPercent": 65.8,
+    "opaquePixelsPercent": 32.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/steel_gloves.png",
+    "transparentPixelsPercent": 47.4,
+    "opaquePixelsPercent": 49.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/steel_boots.png",
+    "transparentPixelsPercent": 61.0,
+    "opaquePixelsPercent": 36.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/steel_ring1.png",
+    "transparentPixelsPercent": 48.1,
+    "opaquePixelsPercent": 49.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/steel_ring2.png",
+    "transparentPixelsPercent": 52.2,
+    "opaquePixelsPercent": 33.6,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/steel_necklace.png",
+    "transparentPixelsPercent": 85.6,
+    "opaquePixelsPercent": 11.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/steel_belt.png",
+    "transparentPixelsPercent": 51.2,
+    "opaquePixelsPercent": 46.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/ancient_sword.png",
+    "transparentPixelsPercent": 91.6,
+    "opaquePixelsPercent": 6.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/ancient_helmet.png",
+    "transparentPixelsPercent": 63.6,
+    "opaquePixelsPercent": 31.6,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/ancient_armor.png",
+    "transparentPixelsPercent": 66.6,
+    "opaquePixelsPercent": 29.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/ancient_shield.png",
+    "transparentPixelsPercent": 72.5,
+    "opaquePixelsPercent": 25.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/ancient_gloves.png",
+    "transparentPixelsPercent": 53.6,
+    "opaquePixelsPercent": 40.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/ancient_boots.png",
+    "transparentPixelsPercent": 61.4,
+    "opaquePixelsPercent": 34.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/ancient_ring1.png",
+    "transparentPixelsPercent": 45.0,
+    "opaquePixelsPercent": 43.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/ancient_ring2.png",
+    "transparentPixelsPercent": 51.0,
+    "opaquePixelsPercent": 37.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/ancient_necklace.png",
+    "transparentPixelsPercent": 80.2,
+    "opaquePixelsPercent": 12.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/ancient_belt.png",
+    "transparentPixelsPercent": 59.5,
+    "opaquePixelsPercent": 36.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/mithril_sword.png",
+    "transparentPixelsPercent": 93.6,
+    "opaquePixelsPercent": 4.8,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/mithril_helmet.png",
+    "transparentPixelsPercent": 67.1,
+    "opaquePixelsPercent": 30.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/mithril_armor.png",
+    "transparentPixelsPercent": 66.3,
+    "opaquePixelsPercent": 31.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/mithril_shield.png",
+    "transparentPixelsPercent": 69.0,
+    "opaquePixelsPercent": 29.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/mithril_gloves.png",
+    "transparentPixelsPercent": 62.4,
+    "opaquePixelsPercent": 34.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/mithril_boots.png",
+    "transparentPixelsPercent": 66.4,
+    "opaquePixelsPercent": 30.6,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/mithril_ring1.png",
+    "transparentPixelsPercent": 50.4,
+    "opaquePixelsPercent": 44.8,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/mithril_ring2.png",
+    "transparentPixelsPercent": 53.4,
+    "opaquePixelsPercent": 33.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/mithril_necklace.png",
+    "transparentPixelsPercent": 84.0,
+    "opaquePixelsPercent": 12.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/mithril_belt.png",
+    "transparentPixelsPercent": 47.7,
+    "opaquePixelsPercent": 46.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/dragon_sword.png",
+    "transparentPixelsPercent": 91.6,
+    "opaquePixelsPercent": 6.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/dragon_helmet.png",
+    "transparentPixelsPercent": 68.2,
+    "opaquePixelsPercent": 28.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/dragon_armor.png",
+    "transparentPixelsPercent": 65.8,
+    "opaquePixelsPercent": 31.8,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/dragon_shield.png",
+    "transparentPixelsPercent": 72.7,
+    "opaquePixelsPercent": 26.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/dragon_gloves.png",
+    "transparentPixelsPercent": 54.3,
+    "opaquePixelsPercent": 40.3,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/dragon_boots.png",
+    "transparentPixelsPercent": 59.5,
+    "opaquePixelsPercent": 37.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/dragon_ring1.png",
+    "transparentPixelsPercent": 57.7,
+    "opaquePixelsPercent": 38.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/dragon_ring2.png",
+    "transparentPixelsPercent": 50.7,
+    "opaquePixelsPercent": 37.8,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/dragon_necklace.png",
+    "transparentPixelsPercent": 81.2,
+    "opaquePixelsPercent": 14.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/dragon_belt.png",
+    "transparentPixelsPercent": 55.0,
+    "opaquePixelsPercent": 41.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/glacier_sword.png",
+    "transparentPixelsPercent": 92.1,
+    "opaquePixelsPercent": 6.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/glacier_helmet.png",
+    "transparentPixelsPercent": 66.1,
+    "opaquePixelsPercent": 30.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/glacier_armor.png",
+    "transparentPixelsPercent": 62.9,
+    "opaquePixelsPercent": 34.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/glacier_shield.png",
+    "transparentPixelsPercent": 74.7,
+    "opaquePixelsPercent": 23.4,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/glacier_gloves.png",
+    "transparentPixelsPercent": 53.6,
+    "opaquePixelsPercent": 40.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/glacier_boots.png",
+    "transparentPixelsPercent": 57.1,
+    "opaquePixelsPercent": 38.8,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/glacier_ring1.png",
+    "transparentPixelsPercent": 58.8,
+    "opaquePixelsPercent": 37.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/glacier_ring2.png",
+    "transparentPixelsPercent": 54.5,
+    "opaquePixelsPercent": 32.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/glacier_necklace.png",
+    "transparentPixelsPercent": 87.1,
+    "opaquePixelsPercent": 9.6,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/glacier_belt.png",
+    "transparentPixelsPercent": 52.4,
+    "opaquePixelsPercent": 40.2,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/abyss_sword.png",
+    "transparentPixelsPercent": 88.4,
+    "opaquePixelsPercent": 8.3,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/abyss_helmet.png",
+    "transparentPixelsPercent": 63.0,
+    "opaquePixelsPercent": 31.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/abyss_armor.png",
+    "transparentPixelsPercent": 52.4,
+    "opaquePixelsPercent": 42.3,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/abyss_shield.png",
+    "transparentPixelsPercent": 60.2,
+    "opaquePixelsPercent": 36.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/abyss_gloves.png",
+    "transparentPixelsPercent": 46.3,
+    "opaquePixelsPercent": 43.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/abyss_boots.png",
+    "transparentPixelsPercent": 58.8,
+    "opaquePixelsPercent": 36.7,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/abyss_ring1.png",
+    "transparentPixelsPercent": 49.2,
+    "opaquePixelsPercent": 43.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/abyss_ring2.png",
+    "transparentPixelsPercent": 48.9,
+    "opaquePixelsPercent": 43.4,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/abyss_necklace.png",
+    "transparentPixelsPercent": 76.2,
+    "opaquePixelsPercent": 15.3,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/abyss_belt.png",
+    "transparentPixelsPercent": 56.2,
+    "opaquePixelsPercent": 37.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/weapons/divine_sword.png",
+    "transparentPixelsPercent": 80.7,
+    "opaquePixelsPercent": 13.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/helmets/divine_helmet.png",
+    "transparentPixelsPercent": 51.4,
+    "opaquePixelsPercent": 37.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/armors/divine_armor.png",
+    "transparentPixelsPercent": 49.1,
+    "opaquePixelsPercent": 41.9,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/shields/divine_shield.png",
+    "transparentPixelsPercent": 41.3,
+    "opaquePixelsPercent": 51.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/gloves/divine_gloves.png",
+    "transparentPixelsPercent": 55.6,
+    "opaquePixelsPercent": 37.5,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/boots/divine_boots.png",
+    "transparentPixelsPercent": 46.4,
+    "opaquePixelsPercent": 45.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/divine_ring1.png",
+    "transparentPixelsPercent": 49.4,
+    "opaquePixelsPercent": 41.1,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/rings/divine_ring2.png",
+    "transparentPixelsPercent": 50.1,
+    "opaquePixelsPercent": 38.4,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/necklaces/divine_necklace.png",
+    "transparentPixelsPercent": 72.7,
+    "opaquePixelsPercent": 17.0,
+    "status": "format_pass"
+  },
+  {
+    "path": "img/belts/divine_belt.png",
+    "transparentPixelsPercent": 68.1,
+    "opaquePixelsPercent": 26.5,
+    "status": "format_pass"
+  }
+]

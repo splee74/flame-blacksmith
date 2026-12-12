@@ -1,0 +1,1202 @@
+[
+  {
+    "tier": "iron",
+    "slot": "sword",
+    "path": "img/weapons/iron_sword.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      186,
+      595
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "helmet",
+    "path": "img/helmets/iron_helmet.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      232,
+      319
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "armor",
+    "path": "img/armors/iron_armor.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      244,
+      363
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "shield",
+    "path": "img/shields/iron_shield.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      234,
+      385
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "gloves",
+    "path": "img/gloves/iron_gloves.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      245,
+      284
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "boots",
+    "path": "img/boots/iron_boots.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      231,
+      334
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "ring1",
+    "path": "img/rings/iron_ring1.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      228,
+      219
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "ring2",
+    "path": "img/rings/iron_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      84
+    ],
+    "sourceObjectSize": [
+      74,
+      62
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "iron",
+    "slot": "necklace",
+    "path": "img/necklaces/iron_necklace.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      224,
+      362
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "iron",
+    "slot": "belt",
+    "path": "img/belts/iron_belt.png",
+    "source": "a_clean_high_detail_digital_asset_sheet_on_transp.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      238,
+      162
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "sword",
+    "path": "img/weapons/steel_sword.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      162,
+      576
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "helmet",
+    "path": "img/helmets/steel_helmet.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      226,
+      336
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "armor",
+    "path": "img/armors/steel_armor.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      244,
+      388
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "shield",
+    "path": "img/shields/steel_shield.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      239,
+      409
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "gloves",
+    "path": "img/gloves/steel_gloves.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      227,
+      282
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "boots",
+    "path": "img/boots/steel_boots.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      233,
+      352
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "ring1",
+    "path": "img/rings/steel_ring1.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      239,
+      200
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "ring2",
+    "path": "img/rings/steel_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      83
+    ],
+    "sourceObjectSize": [
+      75,
+      65
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "steel",
+    "slot": "necklace",
+    "path": "img/necklaces/steel_necklace.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      244,
+      358
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "steel",
+    "slot": "belt",
+    "path": "img/belts/steel_belt.png",
+    "source": "a_clean_high_detail_game_asset_sheet_a_transpare.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      245,
+      222
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "sword",
+    "path": "img/weapons/ancient_sword.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      187,
+      605
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "helmet",
+    "path": "img/helmets/ancient_helmet.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      220,
+      339
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "armor",
+    "path": "img/armors/ancient_armor.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      239,
+      427
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "shield",
+    "path": "img/shields/ancient_shield.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      242,
+      488
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "gloves",
+    "path": "img/gloves/ancient_gloves.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      242,
+      284
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "boots",
+    "path": "img/boots/ancient_boots.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      227,
+      365
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "ring1",
+    "path": "img/rings/ancient_ring1.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      229,
+      244
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "ring2",
+    "path": "img/rings/ancient_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      82
+    ],
+    "sourceObjectSize": [
+      79,
+      67
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "ancient",
+    "slot": "necklace",
+    "path": "img/necklaces/ancient_necklace.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      225,
+      369
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "ancient",
+    "slot": "belt",
+    "path": "img/belts/ancient_belt.png",
+    "source": "a_clean_composite_png_style_asset_sheet_on_a_trans.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      241,
+      329
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "sword",
+    "path": "img/weapons/mithril_sword.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      190,
+      601
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "helmet",
+    "path": "img/helmets/mithril_helmet.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      234,
+      376
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "armor",
+    "path": "img/armors/mithril_armor.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      244,
+      429
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "shield",
+    "path": "img/shields/mithril_shield.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      242,
+      426
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "gloves",
+    "path": "img/gloves/mithril_gloves.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      240,
+      334
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "boots",
+    "path": "img/boots/mithril_boots.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      233,
+      380
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "ring1",
+    "path": "img/rings/mithril_ring1.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      229,
+      239
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "ring2",
+    "path": "img/rings/mithril_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      81
+    ],
+    "sourceObjectSize": [
+      80,
+      66
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "mithril",
+    "slot": "necklace",
+    "path": "img/necklaces/mithril_necklace.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      224,
+      420
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "mithril",
+    "slot": "belt",
+    "path": "img/belts/mithril_belt.png",
+    "source": "a_clean_composite_inventory_style_image_a_grid_of.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      243,
+      235
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "sword",
+    "path": "img/weapons/dragon_sword.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      191,
+      601
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "helmet",
+    "path": "img/helmets/dragon_helmet.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      238,
+      367
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "armor",
+    "path": "img/armors/dragon_armor.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      244,
+      425
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "shield",
+    "path": "img/shields/dragon_shield.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      245,
+      458
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "gloves",
+    "path": "img/gloves/dragon_gloves.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      230,
+      288
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "boots",
+    "path": "img/boots/dragon_boots.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      235,
+      337
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "ring1",
+    "path": "img/rings/dragon_ring1.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      218,
+      268
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "ring2",
+    "path": "img/rings/dragon_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      82
+    ],
+    "sourceObjectSize": [
+      82,
+      69
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "dragon",
+    "slot": "necklace",
+    "path": "img/necklaces/dragon_necklace.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      244,
+      390
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "dragon",
+    "slot": "belt",
+    "path": "img/belts/dragon_belt.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_sheet_a_g.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      245,
+      283
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "sword",
+    "path": "img/weapons/glacier_sword.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      208,
+      606
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "helmet",
+    "path": "img/helmets/glacier_helmet.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      226,
+      342
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "armor",
+    "path": "img/armors/glacier_armor.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      241,
+      372
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "shield",
+    "path": "img/shields/glacier_shield.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      241,
+      470
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "gloves",
+    "path": "img/gloves/glacier_gloves.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      235,
+      267
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "boots",
+    "path": "img/boots/glacier_boots.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      237,
+      311
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "ring1",
+    "path": "img/rings/glacier_ring1.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      226,
+      269
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "ring2",
+    "path": "img/rings/glacier_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      79
+    ],
+    "sourceObjectSize": [
+      82,
+      68
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "glacier",
+    "slot": "necklace",
+    "path": "img/necklaces/glacier_necklace.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      244,
+      621
+    ],
+    "sourceObjectSize": [
+      223,
+      445
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "glacier",
+    "slot": "belt",
+    "path": "img/belts/glacier_belt.png",
+    "source": "a_clean_png_style_spritesheet_asset_collage_an_ov.png",
+    "sourceCropSize": [
+      245,
+      621
+    ],
+    "sourceObjectSize": [
+      234,
+      219
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "sword",
+    "path": "img/weapons/abyss_sword.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      444
+    ],
+    "sourceObjectSize": [
+      177,
+      410
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "helmet",
+    "path": "img/helmets/abyss_helmet.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      444
+    ],
+    "sourceObjectSize": [
+      265,
+      379
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "armor",
+    "path": "img/armors/abyss_armor.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      354,
+      444
+    ],
+    "sourceObjectSize": [
+      334,
+      383
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "shield",
+    "path": "img/shields/abyss_shield.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      443
+    ],
+    "sourceObjectSize": [
+      319,
+      396
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "gloves",
+    "path": "img/gloves/abyss_gloves.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      444
+    ],
+    "sourceObjectSize": [
+      299,
+      306
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "boots",
+    "path": "img/boots/abyss_boots.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      444
+    ],
+    "sourceObjectSize": [
+      298,
+      381
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "ring1",
+    "path": "img/rings/abyss_ring1.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      443
+    ],
+    "sourceObjectSize": [
+      271,
+      302
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "ring2",
+    "path": "img/rings/abyss_ring2.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      354,
+      443
+    ],
+    "sourceObjectSize": [
+      290,
+      312
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "necklace",
+    "path": "img/necklaces/abyss_necklace.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      443
+    ],
+    "sourceObjectSize": [
+      311,
+      357
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "abyss",
+    "slot": "belt",
+    "path": "img/belts/abyss_belt.png",
+    "source": "a_clean_high_detail_fantasy_game_asset_composite_o.png",
+    "sourceCropSize": [
+      355,
+      443
+    ],
+    "sourceObjectSize": [
+      324,
+      261
+    ],
+    "note": "원본 장비 시트에서 분리"
+  },
+  {
+    "tier": "divine",
+    "slot": "sword",
+    "path": "img/weapons/divine_sword.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      135,
+      82
+    ],
+    "sourceObjectSize": [
+      121,
+      82
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "helmet",
+    "path": "img/helmets/divine_helmet.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      135,
+      82
+    ],
+    "sourceObjectSize": [
+      96,
+      82
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "armor",
+    "path": "img/armors/divine_armor.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      137,
+      82
+    ],
+    "sourceObjectSize": [
+      110,
+      82
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "shield",
+    "path": "img/shields/divine_shield.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      134,
+      82
+    ],
+    "sourceObjectSize": [
+      85,
+      82
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "gloves",
+    "path": "img/gloves/divine_gloves.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      123,
+      82
+    ],
+    "sourceObjectSize": [
+      101,
+      82
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "boots",
+    "path": "img/boots/divine_boots.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      82
+    ],
+    "sourceObjectSize": [
+      95,
+      82
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "ring1",
+    "path": "img/rings/divine_ring1.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      123,
+      82
+    ],
+    "sourceObjectSize": [
+      89,
+      75
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "ring2",
+    "path": "img/rings/divine_ring2.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      122,
+      82
+    ],
+    "sourceObjectSize": [
+      80,
+      67
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "necklace",
+    "path": "img/necklaces/divine_necklace.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      134,
+      82
+    ],
+    "sourceObjectSize": [
+      110,
+      80
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  },
+  {
+    "tier": "divine",
+    "slot": "belt",
+    "path": "img/belts/divine_belt.png",
+    "source": "a_high_resolution_game_asset_sheet_composite_on_tr.png",
+    "sourceCropSize": [
+      120,
+      82
+    ],
+    "sourceObjectSize": [
+      108,
+      60
+    ],
+    "note": "통합 카탈로그에서 분리한 저해상도 보완 이미지 (확대)"
+  }
+]
