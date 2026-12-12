@@ -96,7 +96,7 @@ export class HuntView {
     const z = v.zone;
     if (!z) return;
     if (z.id !== this._zoneKey) {
-      el.monster.innerHTML = monsterArt(z.art, z.images.monster);
+      el.monster.innerHTML = monsterArt(z.art, z.images.monster, z.images.monsterCard);
       el.arena.style.backgroundImage = z.images.background ? `url("${z.images.background}")` : '';
       el.arena.classList.toggle('has-image', !!z.images.background);
       this._zoneKey = z.id;
@@ -154,7 +154,7 @@ export class HuntView {
             : '<span class="need">지금 능력치로는 이길 수 없습니다</span>';
         return `
       <article class="wcard zone ${z.current ? 'equipped' : ''} ${z.unlocked ? '' : 'locked'}" data-id="${z.id}">
-        <div class="zone-art${z.unlocked ? '' : ' silhouette'}">${monsterArt(z.art, z.images.monster)}</div>
+        <div class="zone-art${z.unlocked ? '' : ' silhouette'}">${monsterArt(z.art, z.images.monster, z.images.monsterCard)}</div>
         <div class="wcard-body">
           <div class="wcard-title"><strong>${esc(z.name)}</strong>${z.cleared ? '<span class="wcard-grade" style="--grade-color:#8fe07a">보스 처치</span>' : ''}</div>
           <div class="wcard-stats"><span>${esc(z.monster.name)} Lv.${z.monster.level}</span><span>처치당 <b>${formatCompact(z.goldPerKill)}</b>G</span></div>

@@ -1,6 +1,6 @@
 {
   "name": "flame-blacksmith",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "private": true,
   "description": "불꽃 대장장이 - 모바일 세로형 장비 강화·수집 RPG (프로토타입)",
   "type": "module",

@@ -1,5 +1,6 @@
 // 장비창: 가운데 인물 + 둘레 10칸 + 능력치 판넬.
-import { characterArt, itemArt } from './art.js';
+import { smithFigure } from '../config/assets.js';
+import { itemArt } from './art.js';
 import { esc, formatNumber } from './format.js';
 import { openItemSheet } from './itemSheet.js';
 import { closeSheet, currentScreen, onScreenShow, openSheet } from './shell.js';
@@ -18,7 +19,6 @@ export class EquipView {
   }
 
   mount() {
-    $('paperdoll-figure').innerHTML = characterArt();
     onScreenShow('equip', () => this.render());
     this.controller.subscribe(() => {
       if (currentScreen() === 'equip') this.render();
@@ -34,6 +34,11 @@ export class EquipView {
   }
 
   render() {
+    const fig = smithFigure(this.controller.getTopBar().smithGradeIndex);
+    if (fig !== this._fig) {
+      $('paperdoll-figure').innerHTML = `<img src="${fig}" alt="" class="art-character" draggable="false" />`;
+      this._fig = fig;
+    }
     const v = this.controller.getEquipment();
     const doll = $('paperdoll');
     for (const old of doll.querySelectorAll('.slot')) old.remove();

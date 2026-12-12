@@ -36,7 +36,47 @@ BACKGROUNDS = {
     'hunt_volcano': ('backgrounds/hunt_volcano.png', 768),
     'hunt_glacier': ('backgrounds/hunt_glacier.png', 768),
     'hunt_divine_temple': ('backgrounds/hunt_divine_temple.png', 768),
+    'hunt_ancient_ruins': ('backgrounds/hunt_ancient_ruins.png', 960),
+    'hunt_ritual_cavern': ('backgrounds/hunt_ritual_cavern.png', 960),
+    'hunt_skull_wasteland': ('backgrounds/hunt_skull_wasteland.png', 960),
+    # 대장간 배경 (대장장이 등급별)
+    'forge_artisan': ('backgrounds/forge_artisan.png', 900),
+    'forge_legendary': ('backgrounds/forge_legendary.png', 900),
+    'forge_divine': ('backgrounds/forge_divine.png', 900),
 }
+# 투명 배경 몬스터 (원본 경로, 결과 이름). 카드형 시안(MONSTERS)보다 우선.
+MONSTER_CUTOUTS = [
+    ('monsters/lava_golem.png', 'lava_golem'),
+    ('variants/monsters/orc_highres.png', 'orc_cutout'),
+    ('variants/monsters/crystal_golem_highres.png', 'crystal_golem'),
+] + [(f'monsters/{n}.png', n) for n in [
+    'basilisk', 'gargoyle', 'giant_scorpion', 'harpy', 'hellhound', 'ice_elemental', 'imp',
+    'lightning_wraith', 'lizardman', 'minotaur', 'moss_golem', 'ogre', 'zombie']]
+# 재료 (data/items.json materials 의 key → 원본)
+MATERIALS = {
+    'enhanceStone': 'stones/promotion.png',
+    'essence': 'materials/lightning_crystal.png',
+    'mat_t1': 'materials/iron_ore.png',
+    'mat_t2': 'materials/silver_ore.png',
+    'mat_t3': 'materials/steel_ingot.png',
+    'mat_t4': 'materials/mithril_ore.png',
+    'mat_t5': 'materials/ice_crystal.png',
+    'mat_t6': 'materials/dragon_scale.png',
+    'conversionStone': 'stones/transmutation.png',
+    'refineStone': 'stones/refinement.png',
+    'protectStone': 'stones/protection.png',
+    'restoreStone': 'stones/restoration.png',
+}
+# 화면 아이콘 (결과 이름 → 원본): 상단 재화, 하단 메뉴
+UI_ICONS = {
+    'gold': 'icons/gold.png', 'gem': 'icons/gems.png',
+    'nav_forge': 'icons/forge.png', 'nav_hunt': 'icons/hunt.png', 'nav_equip': 'icons/equipment.png',
+    'nav_bag': 'icons/inventory.png', 'nav_codex': 'icons/codex.png', 'nav_rank': 'icons/ranking.png',
+}
+# 대장장이 인물 (등급 순서, data/balance.json smith.grades)
+SMITHS = ['smith_01', 'smith_03', 'smith_04', 'smith_05', 'smith_06']
+# 망치 원본 중 비스듬한 것 → 세우는 각도
+HAMMER_TILT = {'abyss': 32, 'divine': 32, 'dragon': 32, 'glacier': 32}
 MONSTERS = ['goblin', 'wolf', 'orc', 'lava_dragon', 'golem', 'spider']
 # 보스: 시안(previews/bosses) + img/bosses/*.png (같은 이름이면 img/bosses 가 우선)
 BOSS_PREVIEWS = ['orc_warlord', 'fire_dragon']
@@ -105,6 +145,41 @@ def main():
             im = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width + side) // 2, (im.height + side) // 2))
             im = im.resize((BOSS_SIZE, BOSS_SIZE), Image.LANCZOS)
         total += save(im, f'bosses/{name}.webp', 82)
+        count += 1
+    for rel, name in MONSTER_CUTOUTS:
+        im = trim(Image.open(SRC / rel).convert('RGBA'))
+        total += save(square(im, MONSTER_SIZE, 0.02), f'monsters/{name}.webp', 82)
+        count += 1
+    for key, rel in MATERIALS.items():
+        total += save(square(trim(Image.open(SRC / rel).convert('RGBA')), 160), f'materials/{key}.webp')
+        count += 1
+    for key, rel in UI_ICONS.items():
+        total += save(square(trim(Image.open(SRC / rel).convert('RGBA')), 128, 0.02), f'icons/{key}.webp')
+        count += 1
+    for s in SETS:
+        # 모루: 2:1 캔버스 아래쪽에 맞춤 (윗면이 코드의 --anvil-top 근처에 오도록)
+        im = trim(Image.open(SRC / 'forge_tools' / 'anvils' / f'anvil_{s}.png').convert('RGBA'))
+        cw, ch = 480, 240
+        k = min(cw / im.width, ch * 0.86 / im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        canvas = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+        canvas.paste(im, ((cw - im.width) // 2, ch - im.height), im)
+        total += save(canvas, f'forge/anvil_{s}.webp', 85)
+        # 망치: 머리가 위, 손잡이 끝이 아래 가운데 (120:140 캔버스)
+        im = Image.open(SRC / 'forge_tools' / 'hammers' / f'hammer_{s}.png').convert('RGBA')
+        if s in HAMMER_TILT:
+            im = im.rotate(HAMMER_TILT[s], resample=Image.BICUBIC, expand=True)
+        im = trim(im)
+        cw, ch = 240, 280
+        k = min(cw / im.width, ch / im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        canvas = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+        canvas.paste(im, ((cw - im.width) // 2, ch - im.height), im)
+        total += save(canvas, f'forge/hammer_{s}.webp', 85)
+        count += 2
+    for i, name in enumerate(SMITHS):
+        im = trim(Image.open(SRC / 'characters' / 'blacksmith_candidates' / f'{name}.png').convert('RGBA'))
+        total += save(im.resize((round(im.width * 600 / im.height), 600), Image.LANCZOS), f'characters/smith_{i + 1}.webp', 85)
         count += 1
     im = trim(Image.open(SRC / 'characters' / 'blacksmith_thumbs_up.png').convert('RGBA'))
     total += save(im.resize((round(im.width * 600 / im.height), 600), Image.LANCZOS), 'characters/blacksmith.webp', 85)

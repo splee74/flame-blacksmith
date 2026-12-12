@@ -510,3 +510,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
     animation: none !important;
   }
 }
+
+/* 이미지 에셋 (assets/game/) */
+.hammer:has(img) { width: min(27cqw, 128px, 40cqh); }
+.hammer img { width: 100%; height: auto; display: block; }
+.nav-icon:has(.art-nav) { width: 30px; height: 30px; margin-top: -3px; }
+.art-nav { width: 100%; height: 100%; display: block; object-fit: contain; filter: saturate(0.7) brightness(0.85); transition: filter 0.2s, transform 0.2s; }
+.nav-item.active .art-nav { filter: none; transform: scale(1.08); }
+.nav-item[data-soon] .nav-icon:has(.art-nav) { width: 24px; height: 24px; margin-top: 0; }

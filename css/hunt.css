@@ -108,3 +108,8 @@
 .hunt-monster.hit .art-monster-img { animation: monsterHit 0.25s ease; }
 .zone-art .art-monster-img { border-radius: 8px; -webkit-mask-image: none; mask-image: none; }
 .zone-art.silhouette .art-monster-img { filter: brightness(0) drop-shadow(0 0 1px rgba(255, 200, 120, 0.5)); opacity: 0.7; }
+/* 투명 배경 몬스터는 마스크 없이 그림자만 */
+.art-monster-img.cutout {
+  border-radius: 0; object-fit: contain; -webkit-mask-image: none; mask-image: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.6));
+}

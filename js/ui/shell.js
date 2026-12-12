@@ -1,5 +1,5 @@
 // 상단 바, 하단 메뉴, 하단 시트, 토스트 등 공통 UI.
-import { emblemSvg, iconArt, navIconSvg } from './art.js';
+import { emblemSvg, iconArt, navArt, navIconSvg } from './art.js';
 import { formatCompact, formatNumber } from './format.js';
 
 const $ = (id) => document.getElementById(id);
@@ -67,7 +67,9 @@ export function navigate(menu) {
 
 export function mountNav() {
   const nav = $('bottom-nav');
-  for (const icon of document.querySelectorAll('[data-icon]')) icon.innerHTML = navIconSvg(icon.dataset.icon);
+  for (const icon of document.querySelectorAll('[data-icon]')) {
+    icon.innerHTML = icon.classList.contains('nav-icon') ? navArt(icon.dataset.icon) : navIconSvg(icon.dataset.icon);
+  }
   nav.addEventListener('click', (e) => {
     const item = e.target.closest('.nav-item');
     if (item) navigate(item.dataset.menu);

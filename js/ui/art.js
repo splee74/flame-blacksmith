@@ -274,8 +274,14 @@ const MONSTER_SHAPES = {
 };
 
 /** 사냥터 몬스터. 이미지가 있으면 이미지 (가장자리를 흐리게 처리), 없으면 코드 그래픽 */
-export function monsterArt(art, image = null) {
-  return image ? imgTag(image, 'art-monster-img') : monsterSvg(art);
+export function monsterArt(art, image = null, card = true) {
+  return image ? imgTag(image, card ? 'art-monster-img' : 'art-monster-img cutout') : monsterSvg(art);
+}
+
+/** 하단 메뉴 아이콘. 이미지가 있으면 이미지, 없으면 선 아이콘 */
+export function navArt(name) {
+  const src = assetSrc('nav', name);
+  return src ? imgTag(src, 'art-nav') : navIconSvg(name);
 }
 
 /** 보스 초상. 이미지가 없으면 그 사냥터 몬스터 그래픽을 보스 색으로 */
@@ -397,8 +403,13 @@ export function characterArt() {
   return src ? imgTag(src, 'art-character') : characterSvg();
 }
 
-export function anvilArt() {
-  const src = assetSrc('props', 'anvil');
+/** 대장간 망치. 이미지가 없으면 코드 그래픽 */
+export function hammerArt(image = null) {
+  return image ? imgTag(image, 'art-hammer') : hammerSvg();
+}
+
+export function anvilArt(image = null) {
+  const src = image ?? assetSrc('props', 'anvil');
   return src ? imgTag(src, 'art-anvil') : anvilSvg();
 }
 

@@ -1,4 +1,4 @@
-# 불꽃 대장장이 (Flame Blacksmith) — 프로토타입 v0.4.2 (V2.0 장비 시스템 · 이미지 적용)
+# 불꽃 대장장이 (Flame Blacksmith) — 프로토타입 v0.4.3 (V2.0 장비 시스템 · 이미지 적용)
 
 모바일 세로형 장비 강화·수집 RPG. 순수 HTML / CSS / JavaScript(ES Modules), 프레임워크 없음.
 장비 10칸, 8단계 희귀도, 부가 옵션, 강화·계승·제작, 능력치 기반 자동 사냥과 보스전이 있습니다.
@@ -185,24 +185,25 @@ tests/                     Node 내장 테스트 러너용 테스트
 
 ## 이미지
 
-원본은 `img/` 에 두고, 게임은 `assets/game/` 의 WebP 만 읽습니다 (원본 약 123MB → 약 1.9MB).
-원본을 바꾸거나 추가하면 `python tools/build_images.py` 를 다시 실행합니다. 이미지 안에는 글자를 넣지 않습니다 (이름·수치는 코드가 표시).
-
-연결 규칙은 `js/config/assets.js` 에 있습니다.
+원본은 `img/` 에 두고, 게임은 `assets/game/` 의 WebP 만 읽습니다 (원본 약 234MB → 약 4MB).
+원본을 바꾸거나 추가하면 `python tools/build_images.py` 를 다시 실행합니다 (Pillow 필요). 이미지 안에는 글자를 넣지 않습니다.
+연결 규칙은 `js/config/assets.js` 에 있고, `tests/assets.test.js` 가 연결된 파일이 모두 있는지 검사합니다.
 
 | 대상 | 연결 | 이미지가 없을 때 |
 | --- | --- | --- |
 | 장비 아이콘 | 단계 1~6 → iron, steel, ancient, mithril, glacier, dragon 세트. 계열 sword, shield, helmet, armor, gloves, boots, belt, ring(ring1), necklace | 도끼·대검·창·활·단검·마도서·화살통은 코드 그래픽 |
 | 대장간 세로 무기 | sword 계열 | 정사각 아이콘 또는 코드 그래픽 |
-| 대장간 배경 | forge_base | - |
-| 장비창 인물 | blacksmith_thumbs_up | - |
-| 사냥터 배경 | 고블린 숲=forest_ruins, 늑대 협곡=mine, 오크 요새=orc_fortress, 저주받은 묘지=abyss, 화산 동굴=volcano, 용의 둥지=glacier | - |
-| 사냥터 몬스터 | 고블린, 늑대, 오크, 어린 용(lava_dragon) | 해골 기사·화염 골렘은 코드 그래픽 |
+| 대장간 모루·망치 | 강화 중인 장비의 단계 세트 (forge_tools/anvils, hammers) | - |
+| 대장간 배경 | 대장장이 등급: 견습·숙련=forge_base, 장인=forge_artisan, 명장=forge_legendary, 전설의 명장=forge_divine | - |
+| 장비창 인물 | 대장장이 등급: smith_01, 03, 04, 05, 06 (blacksmith_candidates) | - |
+| 재료 | 강화석=promotion, 정수=lightning_crystal, 철광석=iron_ore, 은광석=silver_ore, 흑철=steel_ingot, 미스릴=mithril_ore, 룬석=ice_crystal, 용린=dragon_scale, 변환석=transmutation, 정련석=refinement, 보호석=protection, 복원석=restoration | - |
+| 상단 재화·하단 메뉴 | icons/gold, gems, forge, hunt, equipment, inventory, codex, ranking | 선 아이콘(SVG) |
+| 사냥터 배경 | 고블린 숲=forest_ruins, 늑대 협곡=ancient_ruins, 오크 요새=orc_fortress, 저주받은 묘지=skull_wasteland, 화산 동굴=volcano, 용의 둥지=ritual_cavern | - |
+| 사냥터 몬스터 | 고블린·늑대·어린 용(카드형 시안, 가장자리 흐림), 오크(orc_highres)·화염 골렘(lava_golem)은 투명 배경 | 해골 기사는 코드 그래픽 |
 | 보스 초상 (보스 카드) | 오크 대족장=orc_warlord, 고룡 이그니스=fire_dragon. 새 이미지는 `img/bosses/<이름>.png` 에 넣고 변환한 뒤 `ZONES[].boss` 에 이름 적기 | 그 사냥터 몬스터 그래픽을 붉게 |
 
-- 몬스터 원본은 투명 배경이 아닌 카드형 시안이라, 화면에서는 가장자리를 원형으로 흐리게 지워 표시합니다.
-- 아직 쓰지 않는 원본: abyss·divine 장비 세트, ring2, 보스 시안 4종(abyss_lord, celestial_guardian, crystal_golem, ice_queen)·영웅·NPC 시안, 활·지팡이 카드, 대장장이 기본 자세, divine_temple 배경.
-- 재료·아이콘(`materials`, `icons`)과 모루(`props.anvil`)는 여전히 `ASSETS` 의 `src` 로 바꿀 수 있습니다 (`null` 이면 코드 그래픽).
+- 변환은 해 두었지만 아직 쓰지 않는 몬스터: basilisk, gargoyle, giant_scorpion, harpy, hellhound, ice_elemental, imp, lightning_wraith, lizardman, minotaur, moss_golem, ogre, zombie, crystal_golem (새 사냥터·보스용).
+- 아직 쓰지 않는 원본: abyss·divine 세트, ring2, effects(23종), ui(프레임·버튼·게이지 31종), 나머지 icons·materials·stones, 영웅 성장 48장, smith_02·07, NPC, 보스 시안 4종.
 
 ## 저장 데이터 버전
 
@@ -242,6 +243,6 @@ TWA 는 `/.well-known/assetlinks.json` 이 **도메인 최상위**에 있어야 
 
 - **서버 검증 없음**: 모든 판정이 기기 안에서 이뤄지고 저장 데이터 위변조를 막지 못합니다. 랭킹·유료 재화 연결 전 서버 판정 전환이 필요합니다.
 - 사냥 보상은 기기 시계를 기준으로 합니다. 시계를 앞으로 돌리면 최대 8시간분을 미리 받을 수 있습니다.
-- 그래픽 일부는 아직 임시(코드로 그린 SVG)입니다: 검 이외의 무기, 마도서·화살통, 재료, 해골 기사·화염 골렘, 보스. 장비 원본 16개는 작은 원본을 확대한 것이라 출시 전 교체가 필요합니다 (`img/README_KO.txt`).
+- 그래픽 일부는 아직 임시(코드로 그린 SVG)입니다: 검 이외의 무기, 마도서·화살통, 해골 기사, 보스 4종. 장비 원본 16개는 작은 원본을 확대한 것이라 출시 전 교체가 필요합니다 (`img/README_KO.txt`).
 - 시뮬레이터 봇은 단순한 규칙(장착 개선, 남는 골드로 강화, 이길 것 같을 때 보스 도전)으로 움직입니다. 실제 유저 행동과 다를 수 있으므로 결과는 상대 비교용입니다.
 - 이미 열려 있는 탭에서 새로고침하면 JS 파일은 잠시(최대 약 10분) 이전 버전이 쓰일 수 있습니다.

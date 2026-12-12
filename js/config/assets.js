@@ -38,6 +38,26 @@ export const ASSETS = {
 
 ASSETS.backgrounds.forge.src = 'assets/game/backgrounds/forge.webp';
 ASSETS.props.character.src = 'assets/game/characters/blacksmith.webp';
+for (const k of Object.keys(ASSETS.materials)) ASSETS.materials[k].src = `assets/game/materials/${k}.webp`;
+ASSETS.icons.gold.src = 'assets/game/icons/gold.webp';
+ASSETS.icons.gem.src = 'assets/game/icons/gem.webp';
+// 하단 메뉴 아이콘 (index.html 의 data-icon). 없는 key 는 선 아이콘(SVG)
+ASSETS.nav = Object.fromEntries(['forge', 'hunt', 'equip', 'bag', 'codex', 'rank'].map((k) => [k, { src: `assets/game/icons/nav_${k}.webp` }]));
+
+// ── 대장장이 등급별 (data/balance.json smith.grades 순서: 견습·숙련·장인·명장·전설의 명장) ──
+const FORGE_BACKGROUNDS = ['forge', 'forge', 'forge_artisan', 'forge_legendary', 'forge_divine'];
+const SMITH_FIGURES = 5; // assets/game/characters/smith_1~5.webp
+
+/** 대장간 배경 (등급 번호 0~) */
+export function forgeBackground(gradeIndex) {
+  const k = FORGE_BACKGROUNDS[Math.min(Math.max(gradeIndex, 0), FORGE_BACKGROUNDS.length - 1)];
+  return `assets/game/backgrounds/${k}.webp`;
+}
+
+/** 장비창 가운데 대장장이 인물 (등급 번호 0~) */
+export function smithFigure(gradeIndex) {
+  return `assets/game/characters/smith_${Math.min(Math.max(gradeIndex, 0), SMITH_FIGURES - 1) + 1}.webp`;
+}
 
 // ── 장비 이미지 (assets/game/ 은 tools/build_images.py 가 img/ 원본으로 만든다) ──
 // 장비 단계(1~6) → 이미지 세트. 남는 세트(abyss, divine)는 나중 단계용.
@@ -61,6 +81,14 @@ export function itemImage(family, tier) {
   return k ? `assets/game/items/${k}.webp` : null;
 }
 
+/** 대장간 모루·망치 (강화 중인 장비의 단계 세트). 없으면 null */
+export function forgeTools(tier) {
+  const set = ITEM_SETS[tier - 1];
+  return set
+    ? { anvil: `assets/game/forge/anvil_${set}.webp`, hammer: `assets/game/forge/hammer_${set}.webp` }
+    : { anvil: null, hammer: null };
+}
+
 /** 대장간 무대용 세로 이미지 경로. 없으면 null */
 export function forgeImage(family, tier) {
   const k = FORGE_PARTS.has(family) ? itemSet(family, tier) : null;
@@ -71,12 +99,14 @@ export function forgeImage(family, tier) {
 // 보스 이미지: img/bosses/<이름>.png 를 넣고 tools/build_images.py 실행 → 아래 boss 에 <이름> 을 적는다.
 const ZONES = {
   goblin_forest: { background: 'hunt_forest_ruins', monster: 'goblin', boss: null }, // 고블린 족장
-  wolf_canyon: { background: 'hunt_mine', monster: 'wolf', boss: null }, // 늑대 우두머리
-  orc_fortress: { background: 'hunt_orc_fortress', monster: 'orc', boss: 'orc_warlord' }, // 오크 대족장
-  cursed_graveyard: { background: 'hunt_abyss', monster: null, boss: null }, // 묘지기 리치
-  volcano_cave: { background: 'hunt_volcano', monster: null, boss: null }, // 용암 거인
-  dragon_lair: { background: 'hunt_glacier', monster: 'lava_dragon', boss: 'fire_dragon' }, // 고룡 이그니스
+  wolf_canyon: { background: 'hunt_ancient_ruins', monster: 'wolf', boss: null }, // 늑대 우두머리
+  orc_fortress: { background: 'hunt_orc_fortress', monster: 'orc_cutout', boss: 'orc_warlord' }, // 오크 대족장
+  cursed_graveyard: { background: 'hunt_skull_wasteland', monster: null, boss: null }, // 묘지기 리치
+  volcano_cave: { background: 'hunt_volcano', monster: 'lava_golem', boss: null }, // 용암 거인
+  dragon_lair: { background: 'hunt_ritual_cavern', monster: 'lava_dragon', boss: 'fire_dragon' }, // 고룡 이그니스
 };
+// 카드형 시안(배경이 불투명)이라 가장자리를 흐리게 처리해야 하는 몬스터
+const CARD_MONSTERS = new Set(['goblin', 'wolf', 'orc', 'lava_dragon', 'golem', 'spider']);
 
 /** 사냥터 이미지 경로 { background, monster, boss } (없는 항목은 null) */
 export function zoneImages(zoneId) {
@@ -84,6 +114,7 @@ export function zoneImages(zoneId) {
   return {
     background: z.background ? `assets/game/backgrounds/${z.background}.webp` : null,
     monster: z.monster ? `assets/game/monsters/${z.monster}.webp` : null,
+    monsterCard: CARD_MONSTERS.has(z.monster),
     boss: z.boss ? `assets/game/bosses/${z.boss}.webp` : null,
   };
 }

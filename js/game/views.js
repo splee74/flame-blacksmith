@@ -81,6 +81,7 @@ export function topBarView(state, data) {
     smithExp: state.smith.exp,
     smithExpToNext: getSmithExpToNext(state.smith.level, data.balance),
     smithGrade: getSmithGrade(state.smith.level, data.balance).name,
+    smithGradeIndex: data.balance.smith.grades.indexOf(getSmithGrade(state.smith.level, data.balance)),
     devModified: state.meta.devModified,
   };
 }

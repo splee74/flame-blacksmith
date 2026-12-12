@@ -1,7 +1,8 @@
 // 대장간 화면: 장비 강화 + 제작 시트 + 강화 대상 선택.
 import { ENHANCE_OUTCOME } from '../core/enhance.js';
 import { BUSY } from '../game/controller.js';
-import { anvilArt, backgroundSrc, forgeArt, hammerSvg, itemArt } from './art.js';
+import { forgeBackground, forgeTools } from '../config/assets.js';
+import { anvilArt, forgeArt, hammerArt, itemArt } from './art.js';
 import { wait } from './effects.js';
 import { esc, formatCompact, formatNumber, formatPercent, formatStat } from './format.js';
 import { openItemSheet } from './itemSheet.js';
@@ -58,13 +59,6 @@ export class ForgeView {
 
   mount() {
     const { el } = this;
-    el.anvil.innerHTML = anvilArt();
-    el.hammer.innerHTML = hammerSvg();
-    const bg = backgroundSrc();
-    if (bg) {
-      el.forgeBg.style.backgroundImage = `url("${bg}")`;
-      el.forgeBg.classList.add('has-image');
-    }
     el.btn.addEventListener('click', () => this.onEnhance());
     el.protectToggle.addEventListener('change', () => {
       this.protect = el.protectToggle.checked;
@@ -82,9 +76,27 @@ export class ForgeView {
     this.render();
   }
 
+  /** 배경(대장장이 등급)과 모루·망치(강화 중인 장비 단계) */
+  renderScene(tier) {
+    const { el } = this;
+    const bg = forgeBackground(this.controller.getTopBar().smithGradeIndex);
+    if (bg !== this._bg) {
+      el.forgeBg.style.backgroundImage = `url("${bg}")`;
+      el.forgeBg.classList.add('has-image');
+      this._bg = bg;
+    }
+    const tools = forgeTools(tier ?? 1);
+    if (tools.anvil !== this._anvil) {
+      el.anvil.innerHTML = anvilArt(tools.anvil);
+      el.hammer.innerHTML = hammerArt(tools.hammer);
+      this._anvil = tools.anvil;
+    }
+  }
+
   render() {
     const v = this.controller.getForge();
     const { el } = this;
+    this.renderScene(v?.tier);
     if (!v) {
       el.name.textContent = '장비 없음';
       el.btn.disabled = true;
