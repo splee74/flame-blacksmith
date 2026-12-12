@@ -7,7 +7,7 @@
 
 export const BUILD_MODE = 'production'; // 'development' | 'production'
 
-export const GAME_VERSION = '0.4.1';
+export const GAME_VERSION = '0.4.2';
 
 /**
  * 개발자 모드 활성 여부.
