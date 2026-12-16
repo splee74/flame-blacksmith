@@ -50,15 +50,11 @@ export class Effects {
 
   /** 망치 내려치기. 타격 시점(ms)에 resolve 되는 Promise 반환 */
   async hammerStrike() {
-    // 오른쪽 → 왼쪽 → 오른쪽… 번갈아 내려친다 (두 동작 모두 약 320ms 에 타격)
-    this.strikeLeft = !this.strikeLeft;
-    const cls = this.strikeLeft ? 'strike-l' : 'strike-r';
-    const ms = this.strikeLeft ? 800 : 640;
-    this.hammer.classList.remove('strike-l', 'strike-r');
-    restartClass(this.hammer, cls);
+    // 천천히 들어 올렸다가 빠르게 내려친다 (css/effects.css hammerStrike: 860ms 중 약 500ms 에 타격)
+    restartClass(this.hammer, 'strike');
     clearTimeout(this.strikeTimer);
-    this.strikeTimer = setTimeout(() => this.hammer.classList.remove(cls), ms);
-    await wait(reduceMotion() ? 50 : 320);
+    this.strikeTimer = setTimeout(() => this.hammer.classList.remove('strike'), 860);
+    await wait(reduceMotion() ? 50 : 500);
   }
 
   impactPoint() {

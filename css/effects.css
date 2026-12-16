@@ -1,42 +1,28 @@
 /* 강화 연출 */
 
 /* 망치질 */
-/* 망치는 오른쪽과 왼쪽에서 번갈아 내려친다. 타격 순간은 두 동작 모두 약 320ms.
-   --mirror: 오른쪽 자리에서 무기 가운데를 기준으로 반대편(왼쪽)까지의 거리 (right 9% → 82cqw - 자기 너비) */
-.hammer { --mirror: calc(-82cqw + 100%); }
-.hammer.strike-r { animation: hammerStrikeR 640ms linear both; }
-.hammer.strike-l { animation: hammerStrikeL 800ms linear both; }
-@keyframes hammerStrikeR {
-  0% { transform: translate(0, 0) scaleX(1) rotate(28deg); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  /* 크게 뒤로 젖힘 */
-  34% { transform: translate(-1cqw, -9cqh) scaleX(1) rotate(66deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
-  /* 내려침 */
-  50% { transform: translate(-2cqw, 0) scaleX(1) rotate(-50deg); animation-timing-function: ease-out; }
-  57% { transform: translate(-1cqw, -2.5cqh) scaleX(1) rotate(-30deg); animation-timing-function: ease-in; }
-  64% { transform: translate(-2cqw, 0) scaleX(1) rotate(-46deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
-  100% { transform: translate(0, 0) scaleX(1) rotate(28deg); }
-}
-@keyframes hammerStrikeL {
-  0% { transform: translate(0, 0) scaleX(1) rotate(28deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
-  /* 무기 위로 넘어가며 반대편에서 젖힘 */
-  18% { transform: translate(calc(var(--mirror) / 2), -16cqh) scaleX(0.2) rotate(60deg); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
-  29% { transform: translate(calc(var(--mirror) + 1cqw), -9cqh) scaleX(-1) rotate(66deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
-  /* 내려침 */
-  40% { transform: translate(calc(var(--mirror) + 2cqw), 0) scaleX(-1) rotate(-50deg); animation-timing-function: ease-out; }
-  46% { transform: translate(calc(var(--mirror) + 1cqw), -2.5cqh) scaleX(-1) rotate(-30deg); animation-timing-function: ease-in; }
-  52% { transform: translate(calc(var(--mirror) + 2cqw), 0) scaleX(-1) rotate(-46deg); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
-  /* 제자리로 돌아감 */
-  78% { transform: translate(calc(var(--mirror) / 2), -12cqh) scaleX(0.2) rotate(40deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
-  100% { transform: translate(0, 0) scaleX(1) rotate(28deg); }
+/* 천천히 들어 올렸다가(약 420ms) 빠르게 내려친다(약 80ms). 타격 순간은 약 500ms
+   (js/ui/effects.js 의 hammerStrike 대기 시간과 맞춘다) */
+.hammer.strike { animation: hammerStrike 860ms linear both; }
+@keyframes hammerStrike {
+  0% { transform: translate(0, 0) rotate(28deg); animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  /* 천천히 크게 젖힘 */
+  49% { transform: translate(-1cqw, -9cqh) rotate(68deg); animation-timing-function: cubic-bezier(0.75, 0, 1, 0.7); }
+  /* 빠르게 내려침 */
+  58% { transform: translate(-2cqw, 0) rotate(-50deg); animation-timing-function: ease-out; }
+  /* 튕김 */
+  64% { transform: translate(-1cqw, -2.5cqh) rotate(-32deg); animation-timing-function: ease-in; }
+  70% { transform: translate(-2cqw, 0) rotate(-46deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  100% { transform: translate(0, 0) rotate(28deg); }
 }
 /* 대기 중에는 살짝 들썩인다 */
-.hammer:not(.strike-r):not(.strike-l) { animation: hammerIdle 2.4s ease-in-out infinite; }
+.hammer:not(.strike) { animation: hammerIdle 2.4s ease-in-out infinite; }
 @keyframes hammerIdle {
   0%, 100% { transform: rotate(28deg); }
   50% { transform: translateY(-1.2cqh) rotate(34deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hammer:not(.strike-r):not(.strike-l) { animation: none; }
+  .hammer:not(.strike) { animation: none; }
 }
 
 /* 화면 진동 */
