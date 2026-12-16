@@ -166,6 +166,45 @@ export function confirmTap(key, btn) {
   return false;
 }
 
+// ───────── 알림창 (버튼을 눌러야 닫힘) ─────────
+let noticeDone = null;
+
+/**
+ * 알림창을 띄우고, 누른 버튼('confirm' | 'cancel')으로 resolve 한다.
+ * 연속 터치로 바로 닫히지 않도록 처음 잠깐은 버튼이 눌리지 않고, 바깥을 눌러도 닫히지 않는다.
+ * @param {{title: string, html: string, confirm?: string, cancel?: string, lockMs?: number}} opt
+ */
+export function showNotice({ title, html, confirm = '', cancel = '확인', lockMs = 700 }) {
+  noticeDone?.('cancel');
+  const box = $('notice');
+  const ok = $('notice-ok');
+  const no = $('notice-cancel');
+  $('notice-title').textContent = title;
+  $('notice-text').innerHTML = html;
+  ok.textContent = confirm;
+  ok.hidden = !confirm;
+  no.textContent = cancel;
+  ok.disabled = no.disabled = true;
+  box.hidden = false;
+  const unlock = setTimeout(() => {
+    ok.disabled = no.disabled = false;
+    no.focus();
+  }, lockMs);
+  return new Promise((resolve) => {
+    noticeDone = (choice) => {
+      clearTimeout(unlock);
+      box.hidden = true;
+      noticeDone = null;
+      resolve(choice);
+    };
+  });
+}
+
+function mountNotice() {
+  $('notice-ok').addEventListener('click', () => noticeDone?.('confirm'));
+  $('notice-cancel').addEventListener('click', () => noticeDone?.('cancel'));
+}
+
 // ───────── 휴대폰 뒤로 버튼 ─────────
 // 방문 기록에 '가드' 항목을 하나 쌓아 두고, 뒤로 버튼이 그것을 꺼내면(popstate) 차례대로 처리한다:
 //   열린 시트 닫기 → 대장간이 아니면 대장간으로 이동 → 대장간이면 종료 확인창.
@@ -192,6 +231,7 @@ function showExit(show) {
 }
 
 export function mountBackGuard() {
+  mountNotice();
   guarded = history.state?.fbGuard === true; // 새로고침하면 가드 항목 위에서 다시 시작한다
   const arm = (e) => {
     if (!exitOpen() && !e.target.closest?.('#exit-confirm')) armGuard();
@@ -206,7 +246,10 @@ export function mountBackGuard() {
     }
     guarded = false;
     if (exitOpen()) return;
-    if (sheetStack.length) {
+    if (noticeDone) {
+      noticeDone('cancel');
+      armGuard();
+    } else if (sheetStack.length) {
       closeSheet();
       armGuard();
     } else if (currentMenu !== 'forge') {

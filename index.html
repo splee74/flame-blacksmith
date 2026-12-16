@@ -13,11 +13,11 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/style.css?v=0.4.6" />
-  <link rel="stylesheet" href="css/effects.css?v=0.4.6" />
-  <link rel="stylesheet" href="css/collection.css?v=0.4.6" />
-  <link rel="stylesheet" href="css/hunt.css?v=0.4.6" />
-  <link rel="stylesheet" href="css/gear.css?v=0.4.6" />
+  <link rel="stylesheet" href="css/style.css?v=0.4.7" />
+  <link rel="stylesheet" href="css/effects.css?v=0.4.7" />
+  <link rel="stylesheet" href="css/collection.css?v=0.4.7" />
+  <link rel="stylesheet" href="css/hunt.css?v=0.4.7" />
+  <link rel="stylesheet" href="css/gear.css?v=0.4.7" />
 </head>
 <body>
   <div id="app" class="app">
@@ -248,6 +248,18 @@
           <button type="button" class="sheet-close" id="sheet-close" aria-label="닫기">✕</button>
         </header>
         <div class="sheet-body" id="sheet-body"></div>
+      </section>
+    </div>
+
+    <!-- 알림창 (장비 손상 등). 버튼을 눌러야 닫힌다 -->
+    <div class="exit-backdrop" id="notice" hidden>
+      <section class="exit-box notice-box" role="alertdialog" aria-modal="true" aria-labelledby="notice-title" aria-describedby="notice-text">
+        <h2 id="notice-title"></h2>
+        <p id="notice-text"></p>
+        <div class="exit-btns">
+          <button type="button" class="wcard-btn" id="notice-cancel"></button>
+          <button type="button" class="wcard-btn danger" id="notice-ok"></button>
+        </div>
       </section>
     </div>
 

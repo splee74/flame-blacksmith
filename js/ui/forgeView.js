@@ -6,7 +6,7 @@ import { anvilArt, forgeArt, hammerArt, itemArt } from './art.js';
 import { wait } from './effects.js';
 import { esc, formatCompact, formatNumber, formatPercent, formatStat } from './format.js';
 import { openItemSheet } from './itemSheet.js';
-import { closeSheet, confirmTap, openSheet, refreshSheet } from './shell.js';
+import { closeSheet, confirmTap, openSheet, refreshSheet, showNotice } from './shell.js';
 import { itemTile, rejectText } from './widgets.js';
 
 const $ = (id) => document.getElementById(id);
@@ -209,6 +209,17 @@ export class ForgeView {
       this.playResult(result, before);
       if (!this.controller.lastSaveOk) this.toast('저장에 실패했습니다. 저장 공간을 확인해 주세요.');
       await wait(450);
+      if (result.damaged) {
+        // 손상: 안내창을 띄워 연속 강화를 막는다 (창을 닫을 때까지 강화 버튼 잠금)
+        await wait(350);
+        const choice = await showNotice({
+          title: '장비 손상',
+          html: `<b>${esc(before.name)}</b>이(가) 손상되었습니다.<br />복원석으로 수리해야 다시 강화할 수 있습니다.`,
+          confirm: '수리하기',
+          cancel: '확인',
+        });
+        if (choice === 'confirm') openItemSheet(this.ctx, before.uid);
+      }
     } catch (err) {
       this.toast('강화 처리 중 문제가 발생했습니다.');
       throw err;
@@ -231,14 +242,17 @@ export class ForgeView {
       fx.floatText(`${before.mainStat.name} +${formatStat({ ...before.mainStat, value: gain })}`, 'up');
       fx.showBanner(`${result.pityUsed ? '천장! ' : ''}강화 성공! +${result.levelAfter}`, 'success');
     } else if (result.outcome === ENHANCE_OUTCOME.DOWNGRADE) {
+      fx.failBurst(true);
       fx.smoke();
       fx.sparks({ count: 8, colors: ['#ff4a3a', '#7a1a10'], power: 0.6 });
       fx.shake(true);
       fx.floatText(`-${result.levelBefore - result.levelAfter}단계`, 'down');
       fx.showBanner(`강화 실패 · +${result.levelBefore} → +${result.levelAfter}`, 'downgrade');
     } else {
+      fx.failBurst(result.damaged);
       fx.smoke();
       fx.sparks({ count: 6, colors: ['#ff6a4a', '#5a1a10'], power: 0.5 });
+      if (result.damaged) fx.shake(true);
       fx.floatText(result.damaged ? '손상' : '실패', 'fail');
       const text = result.damaged ? '강화 실패 · 장비 손상' : result.protectUsed ? '강화 실패 · 보호석이 지켰습니다' : '강화 실패';
       fx.showBanner(text, result.damaged ? 'downgrade' : 'fail');

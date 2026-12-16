@@ -102,6 +102,44 @@ export class Effects {
     }
   }
 
+  /**
+   * 강화 실패: 어두운 폭발 + 금속 파편 + 무기가 움찔. heavy(하락·손상)면 불꽃 폭발과 강한 진동을 더한다.
+   */
+  failBurst(heavy = false) {
+    const s = this.stage.getBoundingClientRect();
+    const { x, y } = this.impactPoint();
+    const size = Math.min(s.width * (heavy ? 0.8 : 0.62), heavy ? 340 : 270);
+    imageBurst(this.fxLayer, 'dark_explosion', { x, y: y - size * 0.18, size, dur: 950, cls: 'fx-fail' });
+    if (heavy) imageBurst(this.fxLayer, 'fire_explosion', { x, y: y - size * 0.22, size: size * 0.85, dur: 850, cls: 'fx-fail-hot' });
+    this.shards(heavy ? 16 : 9);
+    restartClass(this.weaponWrap, heavy ? 'fail-hit-heavy' : 'fail-hit');
+    setTimeout(() => this.weaponWrap.classList.remove('fail-hit', 'fail-hit-heavy'), 900);
+  }
+
+  /** 금속 파편: 튀어 올랐다가 떨어진다 */
+  shards(count = 10) {
+    if (reduceMotion()) count = Math.min(count, 4);
+    const { x, y } = this.impactPoint();
+    for (let i = 0; i < count; i++) {
+      const dir = (Math.random() - 0.5) * 2;
+      spawn(
+        this.fxLayer,
+        'shard',
+        {
+          left: `${x + dir * 14}px`,
+          top: `${y}px`,
+          '--dx': `${dir * (50 + Math.random() * 90)}px`,
+          '--up': `${-(40 + Math.random() * 70)}px`,
+          '--rot': `${(Math.random() - 0.5) * 720}deg`,
+          '--w': `${4 + Math.random() * 6}px`,
+          '--h': `${3 + Math.random() * 4}px`,
+          '--dur': `${700 + Math.random() * 400}ms`,
+        },
+        1200,
+      );
+    }
+  }
+
   goldenFlame() {
     const { x, y } = this.impactPoint();
     for (let i = 0; i < 9; i++) {

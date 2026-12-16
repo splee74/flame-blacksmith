@@ -75,7 +75,7 @@ UI_ICONS = {
 }
 # 대장장이 인물 (등급 순서, data/balance.json smith.grades)
 SMITHS = ['smith_01', 'smith_03', 'smith_04', 'smith_05', 'smith_06']
-# 연출 이펙트 (결과 이름 → (원본, 크기)): 강화 성공, 사냥 타격
+# 연출 이펙트 (결과 이름 → (원본, 크기)): 강화 성공·실패, 사냥 타격
 EFFECTS = {
     'enhance_success': ('effects/enhance_success.png', 512),
     'holy_explosion': ('effects/holy_explosion.png', 384),
@@ -83,6 +83,9 @@ EFFECTS = {
     'slash_basic': ('effects/slash_basic.png', 256),
     'slash_combo': ('effects/slash_combo.png', 256),
     'slash_heavy': ('effects/slash_heavy.png', 256),
+    # 강화 실패
+    'dark_explosion': ('effects/dark_explosion.png', 384),
+    'fire_explosion': ('effects/fire_explosion.png', 384),
 }
 # 활: 단계별 카드 시안(previews/weapon_cards, 어두운 배경)을 오려서 쓴다. divine 은 투명 원본.
 BOW_CARDS = ['iron', 'steel', 'ancient', 'mithril', 'glacier', 'dragon']

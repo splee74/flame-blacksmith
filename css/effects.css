@@ -141,6 +141,60 @@
   100% { opacity: 0; transform: translateX(-50%) translateY(-8px); }
 }
 
+/* 강화 실패: 금속 파편 (튀어 올랐다가 떨어짐) */
+.shard {
+  position: absolute;
+  width: var(--w); height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  clip-path: polygon(0 30%, 40% 0, 100% 20%, 85% 100%, 20% 85%);
+  background: linear-gradient(135deg, #e8e4dc, #7d7468 55%, #3a332c);
+  box-shadow: 0 0 4px rgba(255, 120, 60, 0.6);
+  animation: shardX var(--dur) linear forwards, shardY var(--dur) cubic-bezier(0.3, 0, 0.7, 1) forwards;
+}
+@keyframes shardX {
+  0% { translate: 0 0; rotate: 0deg; opacity: 1; }
+  80% { opacity: 1; }
+  100% { translate: var(--dx) 0; rotate: var(--rot); opacity: 0; }
+}
+/* 위로 튄 뒤 중력으로 떨어짐: Y 는 margin-top 으로 따로 움직인다 */
+@keyframes shardY {
+  0% { margin-top: 0; }
+  35% { margin-top: var(--up); }
+  100% { margin-top: 70px; }
+}
+
+/* 강화 실패: 무기가 움찔하며 어두워짐 */
+.weapon-wrap.fail-hit { animation: failHit 650ms ease-out; }
+.weapon-wrap.fail-hit-heavy { animation: failHitHeavy 850ms ease-out; }
+@keyframes failHit {
+  0% { translate: 0 0; filter: none; }
+  10% { translate: -5px 3px; filter: brightness(0.45) saturate(0.3) drop-shadow(0 0 12px #7a2cff); }
+  25% { translate: 4px -2px; }
+  40% { translate: -3px 1px; filter: brightness(0.6) saturate(0.5) drop-shadow(0 0 8px #7a2cff); }
+  60% { translate: 2px 0; }
+  100% { translate: 0 0; filter: none; }
+}
+@keyframes failHitHeavy {
+  0% { translate: 0 0; filter: none; }
+  8% { translate: -8px 5px; filter: brightness(0.35) saturate(0.2) drop-shadow(0 0 16px #ff3a1a); }
+  18% { translate: 7px -4px; }
+  30% { translate: -6px 3px; filter: brightness(0.5) sepia(0.6) hue-rotate(-30deg) drop-shadow(0 0 12px #ff3a1a); }
+  45% { translate: 4px -2px; }
+  60% { translate: -2px 1px; }
+  100% { translate: 0 0; filter: none; }
+}
+.fx-img.fx-fail { mix-blend-mode: normal; animation-name: fxFail; }
+.fx-img.fx-fail-hot { animation-name: fxFail; animation-delay: 60ms; }
+@keyframes fxFail {
+  0% { opacity: 0; scale: 0.35; }
+  18% { opacity: 1; scale: 1.05; }
+  45% { opacity: 0.85; scale: 1; }
+  100% { opacity: 0; scale: 1.1; translate: 0 -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weapon-wrap.fail-hit, .weapon-wrap.fail-hit-heavy { animation: none; }
+}
+
 /* 골드 부족 시 버튼 흔들기 */
 .enhance-btn.nudge { animation: nudge 360ms ease; }
 @keyframes nudge {
