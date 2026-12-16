@@ -105,7 +105,8 @@ export class ForgeView {
 
     const artKey = `${v.art}|${v.rarity.color}|${v.image}`;
     if (artKey !== this._artKey) {
-      const tall = forgeArt(v.art, v.rarity.color, v.forgeImage);
+      // 세로 이미지가 없고 아이콘 이미지만 있으면(활 등) 코드 그래픽 대신 아이콘 이미지를 쓴다
+      const tall = v.forgeImage || !v.image ? forgeArt(v.art, v.rarity.color, v.forgeImage) : null;
       el.weapon.innerHTML = tall ?? `<div class="forge-icon">${itemArt(v.art, v.rarity.color, v.image)}</div>`;
       el.weaponWrap.classList.toggle('square', !tall);
       this._artKey = artKey;

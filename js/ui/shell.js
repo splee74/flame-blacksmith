@@ -165,3 +165,75 @@ export function confirmTap(key, btn) {
   }
   return false;
 }
+
+// ───────── 휴대폰 뒤로 버튼 ─────────
+// 방문 기록에 '가드' 항목을 하나 쌓아 두고, 뒤로 버튼이 그것을 꺼내면(popstate) 차례대로 처리한다:
+//   열린 시트 닫기 → 대장간이 아니면 대장간으로 이동 → 대장간이면 종료 확인창.
+// 종료 확인창이 떠 있는 동안에는 가드를 다시 쌓지 않으므로, 뒤로 버튼을 한 번 더 누르면 실제로 종료된다.
+// (크롬은 사용자 입력 없이 쌓은 기록을 뒤로 버튼에서 건너뛰므로, 가드는 화면을 터치할 때 쌓는다)
+let guarded = false;
+
+function armGuard() {
+  if (guarded) return;
+  history.pushState({ fbGuard: true }, '');
+  guarded = true;
+}
+
+function exitOpen() {
+  return !$('exit-confirm').hidden;
+}
+
+function showExit(show) {
+  $('exit-confirm').hidden = !show;
+  if (show) {
+    $('exit-text').innerHTML = '불꽃 대장장이를 종료하시겠습니까?<br /><small>진행 상황은 자동으로 저장됩니다.</small>';
+    $('exit-cancel').focus();
+  }
+}
+
+export function mountBackGuard() {
+  guarded = history.state?.fbGuard === true; // 새로고침하면 가드 항목 위에서 다시 시작한다
+  const arm = (e) => {
+    if (!exitOpen() && !e.target.closest?.('#exit-confirm')) armGuard();
+  };
+  document.addEventListener('pointerdown', arm, true);
+  document.addEventListener('keydown', arm, true);
+
+  window.addEventListener('popstate', (e) => {
+    if (e.state?.fbGuard) {
+      guarded = true; // 앞으로 가기로 가드에 돌아옴
+      return;
+    }
+    guarded = false;
+    if (exitOpen()) return;
+    if (sheetStack.length) {
+      closeSheet();
+      armGuard();
+    } else if (currentMenu !== 'forge') {
+      navigate('forge');
+      armGuard();
+    } else {
+      showExit(true);
+    }
+  });
+
+  const cancel = () => {
+    showExit(false);
+    armGuard();
+  };
+  $('exit-cancel').addEventListener('click', cancel);
+  $('exit-confirm').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) cancel();
+  });
+  $('exit-ok').addEventListener('click', () => {
+    // 앱(홈 화면 설치)에서는 창을 닫고, 브라우저에서는 이전 페이지로 나간다.
+    window.close();
+    history.back();
+    // 둘 다 막힌 환경이면 뒤로 버튼으로 종료하도록 안내 (확인창이 떠 있는 동안은 가드가 없다)
+    setTimeout(() => {
+      if (document.visibilityState === 'visible' && exitOpen()) {
+        $('exit-text').innerHTML = '휴대폰의 <b>뒤로 버튼</b>을 한 번 더 누르면 종료됩니다.';
+      }
+    }, 400);
+  });
+}

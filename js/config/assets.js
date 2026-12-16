@@ -65,8 +65,10 @@ const ITEM_SETS = ['iron', 'steel', 'ancient', 'mithril', 'glacier', 'dragon'];
 // 장비 계열(data/items.json families) → 이미지 이름. 없는 계열은 코드 그래픽을 쓴다.
 const ITEM_PARTS = {
   sword: 'sword', shield: 'shield', helmet: 'helmet', armor: 'armor', gloves: 'gloves',
-  boots: 'boots', belt: 'belt', ring: 'ring', necklace: 'necklace',
+  boots: 'boots', belt: 'belt', ring: 'ring', necklace: 'necklace', bow: 'bow',
 };
+// 원본이 한 장뿐인 계열: 모든 단계에 같은 이미지
+const SINGLE_PARTS = { quiver: 'divine_quiver', tome: 'divine_tome' };
 // 대장간 무대에 세워 보여줄 세로 이미지가 있는 계열
 const FORGE_PARTS = new Set(['sword']);
 
@@ -77,7 +79,7 @@ function itemSet(family, tier) {
 
 /** 장비 아이콘 경로 (가방·장비창·도감). 없으면 null */
 export function itemImage(family, tier) {
-  const k = itemSet(family, tier);
+  const k = SINGLE_PARTS[family] ?? itemSet(family, tier);
   return k ? `assets/game/items/${k}.webp` : null;
 }
 

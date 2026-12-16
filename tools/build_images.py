@@ -8,7 +8,7 @@
 
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'img'
@@ -84,6 +84,14 @@ EFFECTS = {
     'slash_combo': ('effects/slash_combo.png', 256),
     'slash_heavy': ('effects/slash_heavy.png', 256),
 }
+# 활: 단계별 카드 시안(previews/weapon_cards, 어두운 배경)을 오려서 쓴다. divine 은 투명 원본.
+BOW_CARDS = ['iron', 'steel', 'ancient', 'mithril', 'glacier', 'dragon']
+# 투명 원본이 한 장뿐인 보조장비 (결과 이름 → 원본). 모든 단계에 같은 그림을 쓴다.
+SINGLE_ITEMS = {
+    'divine_bow': 'weapons/divine_bow.png',
+    'divine_quiver': 'shields/divine_quiver.png',
+    'divine_tome': 'shields/divine_spellbook.png',
+}
 # 망치 원본 중 비스듬한 것 → 세우는 각도
 HAMMER_TILT = {'abyss': 32, 'divine': 32, 'dragon': 32, 'glacier': 32}
 MONSTERS = ['goblin', 'wolf', 'orc', 'lava_dragon', 'golem', 'spider']
@@ -111,6 +119,40 @@ def square(im, size, margin=0.06):
     return canvas.resize((size, size), Image.LANCZOS)
 
 
+def cut_card(im):
+    """카드 시안에서 테두리를 잘라내고, 가장자리와 이어진 어두운 무채색 배경을 투명하게 만든다.
+    활시위(가는 선)에 막히지 않도록 배경 마스크를 넓혀서 채운 뒤 원래 마스크와 겹치는 곳만 지운다."""
+    w, h = im.size
+    m = int(w * 0.07)
+    im = im.convert('RGB').crop((m, m, w - m, h - m))
+    W, H = im.size
+    px = im.load()
+    like = Image.new('L', (W, H), 0)
+    lp = like.load()
+    for y in range(H):
+        for x in range(W):
+            r, g, b = px[x, y]
+            hi, lo = max(r, g, b), min(r, g, b)
+            if (hi < 85 and hi - lo < 30) or (hi < 70 and hi - lo < 60):
+                lp[x, y] = 255
+    grown = like.filter(ImageFilter.MaxFilter(5))
+    for p in [(x, 0) for x in range(W)] + [(x, H - 1) for x in range(W)] + \
+             [(0, y) for y in range(H)] + [(W - 1, y) for y in range(H)]:
+        if grown.getpixel(p) == 255:
+            ImageDraw.floodfill(grown, p, 128)
+    gp = grown.load()
+    alpha = Image.new('L', (W, H), 255)
+    ap = alpha.load()
+    for y in range(H):
+        for x in range(W):
+            if gp[x, y] == 128 and lp[x, y] == 255:
+                ap[x, y] = 0
+    alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    out = im.convert('RGBA')
+    out.putalpha(alpha)
+    return out
+
+
 def save(im, rel, quality=82):
     path = OUT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -133,6 +175,13 @@ def main():
                 tall = im.resize((round(w * FORGE_HEIGHT / h), FORGE_HEIGHT), Image.LANCZOS)
                 total += save(tall, f'forge/{s}_{name}.webp', 85)
                 count += 1
+    for s in BOW_CARDS:
+        im = trim(cut_card(Image.open(SRC / 'previews' / 'weapon_cards' / f'{s}_bow.png')))
+        total += save(square(im, ICON_SIZE), f'items/{s}_bow.webp')
+        count += 1
+    for name, rel in SINGLE_ITEMS.items():
+        total += save(square(trim(Image.open(SRC / rel).convert('RGBA')), ICON_SIZE), f'items/{name}.webp')
+        count += 1
     for key, (rel, width) in BACKGROUNDS.items():
         im = Image.open(SRC / rel).convert('RGB')
         if im.width > width:

@@ -129,3 +129,25 @@
   .wcard-title strong { font-size: 14px; }
   .wcard-btn { min-width: 56px; padding: 4px 7px; }
 }
+
+/* 종료 확인 (휴대폰 뒤로 버튼) */
+.exit-backdrop {
+  position: absolute; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  animation: fadeIn 0.15s ease;
+}
+.exit-box {
+  width: min(84%, 320px);
+  padding: 18px 16px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(180deg, #2a1c12, #120b07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+.exit-box h2 { margin: 0 0 8px; font-family: var(--font-title); font-size: 20px; color: var(--gold-hi); }
+.exit-box p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.exit-box small { color: var(--text-dim); font-size: 12px; }
+.exit-btns { display: flex; gap: 8px; }
+.exit-btns .wcard-btn { flex: 1; padding: 9px 0; font-size: 14px; }

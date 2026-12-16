@@ -11,7 +11,7 @@ import { EquipView } from './ui/equipView.js';
 import { ForgeView } from './ui/forgeView.js';
 import { formatNumber } from './ui/format.js';
 import { HuntView } from './ui/huntView.js';
-import { mountNav, mountSheet, mountTopBar, refreshSheet, toast } from './ui/shell.js';
+import { mountBackGuard, mountNav, mountSheet, mountTopBar, refreshSheet, toast } from './ui/shell.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -42,6 +42,7 @@ async function boot() {
   mountTopBar(controller);
   mountNav();
   mountSheet();
+  mountBackGuard();
   const effects = new Effects({
     app: $('app'),
     stage: $('stage'),
